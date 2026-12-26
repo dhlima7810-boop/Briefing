@@ -330,6 +330,44 @@
   .bx-k { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--iris-soft); margin-bottom: 8px; }
   .bx-v { font-size: 16px; line-height: 1.6; color: var(--text); }
   .bx-meta { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+  /* each news item: what happened · what is known · why it matters · what is still uncertain, with its sources */
+  .bx-n.bx-open > .bx-acc-body { max-height: 2600px; }
+  .bx-n-grid.bx-four { row-gap: 26px; }
+  .bx-known { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .bx-known li { font-size: 16px; line-height: 1.55; color: var(--text); }
+  .bx-kind { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 9999px; padding: 2px 8px; margin-right: 8px; vertical-align: 2px; }
+  .bx-kind.k-fato { color: var(--mint); } .bx-kind.k-relato { color: var(--saffron); } .bx-kind.k-alegacao { color: var(--rose); } .bx-kind.k-analise { color: var(--iris-soft); }
+  .bx-known .by { color: var(--dim); font-size: 13px; }
+  .bx-unc .bx-k { color: var(--rose); }
+  .bx-upd { border-left: 2px solid var(--saffron); padding: 4px 0 4px 16px; margin: 0 0 22px; max-width: 720px; }
+  .bx-upd .bx-k { color: var(--saffron); }
+  .bx-n-flag { display: inline-flex; gap: 8px; align-items: center; margin-left: 10px; vertical-align: 1px; }
+  .bx-n-flag .bx-badge { font-size: 10px; padding: 2px 8px; letter-spacing: .08em; }
+  .bx-srcs { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+  .bx-srcs a { color: var(--iris-soft); text-decoration: none; border-bottom: 1px solid rgba(169, 139, 255, .35); text-transform: none; letter-spacing: 0; font-size: 13px; }
+  .bx-srcs a:hover { color: var(--bone); }
+  .bx-srcs .t { color: var(--dim); font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 12px; margin-left: 4px; }
+  .bx-m-src { font-size: 12px; color: var(--dim); padding-top: 10px; }
+  .bx-m-src a { color: var(--iris-soft); text-decoration: none; border-bottom: 1px solid rgba(169, 139, 255, .35); }
+
+  /* ---------- the essentials (3 to 5 points + time) ---------- */
+  .bx-ess-sec { padding-top: 40px; padding-bottom: 40px; }
+  .bx-ess-time { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 6px 0 26px; font-size: 14px; color: var(--muted); }
+  .bx-ess-time b { color: var(--bone); font-weight: 600; }
+  .bx-ess-play { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--hair); background: none; color: var(--bone); border-radius: 9999px; padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .bx-ess-play:hover { border-color: rgba(255, 255, 255, .35); }
+  .bx-ess-play svg { width: 14px; height: 14px; }
+  .bx-ess { list-style: none; margin: 0; padding: 0; counter-reset: ess; border-top: 1px solid var(--hair); max-width: 940px; }
+  .bx-ess li { border-bottom: 1px solid var(--hair); }
+  .bx-ess button { counter-increment: ess; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; width: 100%; padding: 18px 0; background: none; border: 0; cursor: pointer; text-align: left; color: var(--bone); font-size: clamp(17px, 1.7vw, 20px); line-height: 1.45; }
+  .bx-ess button::before { content: counter(ess, decimal-leading-zero); font-size: 18px; color: var(--iris-soft); font-variant-numeric: tabular-nums; }
+  .bx-ess .go { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+  .bx-ess button:hover .go { color: var(--iris-soft); }
+  .bx-ess-foot { font-size: 13px; color: var(--dim); margin-top: 14px; }
+  @media (max-width: 760px) {
+    .bx-ess button { grid-template-columns: 32px minmax(0, 1fr); }
+    .bx-ess .go { display: none; }
+  }
   @media (max-width: 760px) {
     .bx-acc-head { grid-template-columns: 40px minmax(0, 1fr) 20px; gap: 12px; }
     .bx-n-body { padding-left: 52px; }
@@ -570,6 +608,16 @@
       </div>
     </div>
   </header>
+
+  <section class="bx-sec bx-reveal bx-ess-sec" id="resumo">
+    <div class="bx-wrap">
+      <p class="bx-label"><span class="n">00</span> O essencial</p>
+      <h2 class="bx-h2">Hoje, em poucos pontos</h2>
+      <div class="bx-ess-time" id="bx-ess-time"></div>
+      <ol class="bx-ess bx-step" id="bx-ess" data-source="brief"></ol>
+      <p class="bx-ess-foot">Toque num ponto para ver os detalhes, as fontes e a análise.</p>
+    </div>
+  </section>
 
   <section class="bx-sec bx-reveal" id="clima">
     <div class="bx-aura" data-aura="clima" aria-hidden="true"></div>
@@ -1456,6 +1504,14 @@
       more.append(document.createTextNode('Por que isso aconteceu '), chev());
       const why = el('div', 'bx-acc-body bx-m-why');
       why.append(mark(el('p', '', r.why), { 'data-field': 'why' }));
+      if (r.source || r.as_of) {
+        const src = el('p', 'bx-m-src');
+        src.append(document.createTextNode('Fonte: '));
+        if (r.url && /^https:\/\//.test(r.url)) { const a = el('a', '', r.source || 'link'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.addEventListener('click', (e) => e.stopPropagation()); src.append(a); }
+        else src.append(document.createTextNode(r.source || ''));
+        if (r.as_of) src.append(document.createTextNode(' · ' + r.as_of));
+        why.append(src);
+      }
       row.append(more, why);
       row.addEventListener('click', () => {
         const open = row.classList.toggle('bx-open');
@@ -1467,7 +1523,80 @@
   };
 
   /* ================= news ================= */
+  // fact, report, claim, analysis: each line of "what is known" says which one it is
+  const normKind = (k) => String(k || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const KIND = { fato: ['k-fato', 'Fato'], relato: ['k-relato', 'Relato'], alegacao: ['k-alegacao', 'Alegação'], analise: ['k-analise', 'Análise'] };
   const openNews = new Set([0]);
+  // the words Idris says for a news item (same as news_speech in gen/voz_jarvis.py — keep identical)
+  const endDot = (t) => { t = String(t || '').trim(); return !t || /[.!?…]$/.test(t) ? t : t + '.'; };
+  const newsSpeech = (r) => {
+    const out = [endDot(r.headline)];
+    if (r.since && r.changed) out.push('Esse assunto continua desde o briefing de ' + r.since + '. O que mudou: ' + endDot(r.changed));
+    else {
+      out.push(endDot(r.what));
+      const known = arr(r.known).filter((k) => k && k.text).map((k) => endDot(k.text));
+      if (known.length) out.push('O que se sabe: ' + known.join(' '));
+    }
+    out.push('Por que importa: ' + endDot(r.why));
+    if (r.uncertain) out.push('O que ainda é incerto: ' + endDot(r.uncertain));
+    return out.filter(Boolean).join(' ');
+  };
+  // the essentials: 3 to 5 points written each morning (brief.json); without it, the five headlines
+  const essentials = () => {
+    const b = dash.data('brief'), w = dash.data('weather');
+    // never yesterday's essentials with today's data: brief.json carries the day it was written for
+    const fresh = b.status === 'ok' && b.data.length && w.status === 'ok' && w.data.length && String(b.data[0].date) === String(w.data[0].date);
+    const pts = fresh ? arr(b.data[0].points).filter((p) => p && p.text).slice(0, 5) : [];
+    if (pts.length >= 3) return { pts, written: true };
+    const n = dash.data('news');
+    return { pts: n.status === 'ok' ? n.data.slice(0, 5).map((r) => ({ text: r.headline, ref: r.id })) : [], written: false };
+  };
+  const ESS_ORD = ['Primeiro', 'Segundo', 'Terceiro', 'Quarto', 'Quinto'];
+  const ESS_NUM = { 3: 'três', 4: 'quatro', 5: 'cinco' };
+  // same as essential_speech in gen/voz_jarvis.py — keep identical
+  const essentialSpeech = (pts) => 'Antes de tudo, o essencial de hoje, em ' + (ESS_NUM[pts.length] || pts.length) + ' pontos. ' + pts.map((p, i) => ESS_ORD[i] + ': ' + endDot(p.text)).join(' ');
+  const countWords = (t) => (String(t || '').match(/\S+/g) || []).length;
+  const WPM = 150; // the recorded voices read about 150 words a minute
+  const mins = (w) => Math.max(1, Math.round(w / WPM));
+  const drawResumo = () => {
+    const box = document.getElementById('bx-ess'), time = document.getElementById('bx-ess-time');
+    const { pts } = essentials();
+    if (!pts.length) { placeholder(box, dash.data('news')); time.replaceChildren(); return; }
+    box.replaceChildren();
+    const news = dash.data('news');
+    pts.forEach((p) => {
+      const li = el('li'), btn = el('button');
+      btn.type = 'button';
+      btn.append(el('span', '', p.text), el('span', 'go', 'Ver detalhes'));
+      btn.addEventListener('click', () => {
+        const ref = String(p.ref || '').trim();
+        const i = news.status === 'ok' ? news.data.findIndex((r) => r.id === ref) : -1;
+        let target = null;
+        if (i >= 0) {
+          target = root.querySelector('[data-step="n' + i + '"]');
+          if (target && !target.classList.contains('bx-open')) target.querySelector('.bx-acc-head').click();
+        } else {
+          const sec = { clima: 'clima', mercado: 'mercado', noticias: 'noticias', ia: 'ia', dossie: 'dossie', geopolitica: 'geopolitica' }[normKind(ref).replace(/[^a-z]/g, '')];
+          target = sec ? document.getElementById(sec) : document.getElementById('noticias');
+        }
+        if (target) target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+      });
+      li.append(btn); box.append(li);
+    });
+    // reading time: from today's recorded script when there is one, else from the texts on the page
+    const nar = dash.data('narration');
+    let full = 0;
+    if (nar.status === 'ok' && nar.data.length) full = nar.data.filter((u) => u.kind === 'brief').reduce((a, u) => a + countWords(u.text), 0);
+    else ['market', 'news', 'ai_news', 'dossier', 'dossier_full', 'geopolitics'].forEach((id) => { const r = dash.data(id); if (r.status === 'ok') full += countWords(JSON.stringify(r.data).replace(/"[a-z_]+":/g, ' ')); });
+    const ess = countWords(essentialSpeech(pts));
+    time.replaceChildren();
+    const t1 = el('span'); t1.append(el('b', '', 'Essencial: ' + mins(ess) + ' min'));
+    const t2 = el('span', '', 'Briefing completo: cerca de ' + mins(full) + ' min');
+    const play = el('button', 'bx-ess-play');
+    play.type = 'button';
+    play.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4 L16 10 L6 16 Z" fill="currentColor"/></svg>Ouvir só o essencial';
+    time.append(t1, t2, play);
+  };
   let newsFilter = 'Todas';
   const drawNews = () => {
     const box = document.getElementById('bx-news');
@@ -1502,17 +1631,49 @@
       head.type = 'button';
       head.setAttribute('aria-expanded', openNews.has(i) ? 'true' : 'false');
       const mid = el('span');
-      mid.append(mark(el('span', 'bx-n-tag', r.tag), { 'data-field': 'tag' }), mark(el('span', 'bx-n-head', r.headline), { 'data-field': 'headline' }));
+      const tagLine = mark(el('span', 'bx-n-tag', r.tag), { 'data-field': 'tag' });
+      const flags = el('span', 'bx-n-flag');
+      if (r.status) flags.append(badge(r.status));
+      if (r.since && r.changed) flags.append(el('span', 'bx-badge rep', 'Continua'));
+      if (flags.childNodes.length) tagLine.append(flags);
+      mid.append(tagLine, mark(el('span', 'bx-n-head', r.headline), { 'data-field': 'headline' }));
       head.append(el('span', 'bx-n-idx bx-num', String(i + 1).padStart(2, '0')), mid, chev());
       const body = el('div', 'bx-acc-body');
       const inner = el('div', 'bx-n-body');
-      const grid = el('div', 'bx-n-grid');
+      const known = arr(r.known).filter((k) => k && k.text);
+      const grid = el('div', 'bx-n-grid' + (known.length || r.uncertain ? ' bx-four' : ''));
       const a = el('div'); a.append(el('p', 'bx-k', 'O que aconteceu'), mark(el('p', 'bx-v', r.what), { 'data-field': 'what' }));
+      grid.append(a);
+      if (known.length) {
+        const k = el('div'), ul = el('ul', 'bx-known');
+        known.forEach((x) => {
+          const li = el('li'), kind = KIND[normKind(x.kind)] || null;
+          if (kind) li.append(el('span', 'bx-kind ' + kind[0], kind[1]));
+          li.append(document.createTextNode(x.text));
+          if (x.source) li.append(document.createTextNode(' '), el('span', 'by', '(' + x.source + ')'));
+          ul.append(li);
+        });
+        k.append(el('p', 'bx-k', 'O que se sabe'), ul);
+        grid.append(k);
+      }
       const b = el('div'); b.append(el('p', 'bx-k', 'Por que importa'), mark(el('p', 'bx-v', r.why), { 'data-field': 'why' }));
-      grid.append(a, b);
+      grid.append(b);
+      if (r.uncertain) { const u = el('div', 'bx-unc'); u.append(el('p', 'bx-k', 'O que ainda é incerto'), mark(el('p', 'bx-v', r.uncertain), { 'data-field': 'uncertain' })); grid.append(u); }
       const meta = el('p', 'bx-meta');
-      meta.append(mark(el('span', '', r.source), { 'data-field': 'source' }), document.createTextNode(' · '), mark(el('span', '', r.date), { 'data-field': 'date' }));
-      inner.append(mark(el('p', 'bx-n-sum', r.summary), { 'data-field': 'summary' }), grid, meta);
+      const srcs = arr(r.sources).filter((x) => x && x.name);
+      if (srcs.length) {
+        meta.classList.add('bx-srcs');
+        meta.append(document.createTextNode('Fontes'));
+        srcs.forEach((x) => {
+          const w = el('span');
+          if (x.url && /^https:\/\//.test(x.url)) { const l = el('a', '', x.name); l.href = x.url; l.target = '_blank'; l.rel = 'noopener noreferrer'; w.append(l); } else w.append(document.createTextNode(x.name));
+          if (x.published) w.append(el('span', 't', x.published));
+          meta.append(w);
+        });
+      } else meta.append(mark(el('span', '', r.source), { 'data-field': 'source' }), document.createTextNode(' · '), mark(el('span', '', r.date), { 'data-field': 'date' }));
+      inner.append(mark(el('p', 'bx-n-sum', r.summary), { 'data-field': 'summary' }));
+      if (r.since && r.changed) { const u = el('div', 'bx-upd'); u.append(el('p', 'bx-k', 'O que mudou desde o briefing de ' + r.since), el('p', 'bx-v', r.changed)); inner.append(u); }
+      inner.append(grid, meta);
       body.append(inner);
       item.append(head, body);
       head.addEventListener('click', () => {
@@ -2018,6 +2179,7 @@
       const memo = dash.data('dossier_full'), g = dash.data('geopolitics'), f = dash.data('forces');
       const weekend = [0, 6].includes(new Date().getDay());
       sec('topo', 'Abertura', [{ el: q('#topo'), text: greet() + ', Dheryck. Aqui é o seu briefing de ' + todayLong.toLowerCase() + '. Vou direto ao ponto, e com calma. Se quiser perguntar algo, é só falar.' }]);
+      part(() => { const e = essentials(); if (e.pts.length >= 3) sec('resumo', 'O essencial', [{ el: q('#bx-ess'), text: essentialSpeech(e.pts) }]); });
       part(() => {
         if (w.status === 'ok' && w.data.length) {
           const d0 = w.data[0];
@@ -2031,7 +2193,7 @@
         if (m.status === 'ok') sec('mercado', 'Mercado', m.data.map((r, i) => ({ el: q('[data-step="m' + i + '"]'), text: (i === 0 ? 'Agora, o mercado. E hoje ele conta uma história. ' : '') + r.label + ': ' + r.value + ', ' + deltaWords(r) + '. ' + r.why })));
       });
       part(() => {
-        if (n.status === 'ok') sec('noticias', 'Notícias', n.data.map((r, i) => ({ el: q('[data-step="n' + i + '"]'), text: (i === 0 ? 'Vamos às cinco notícias que mais pesam hoje. ' : '') + (ORD[i] || 'Próxima') + '. ' + r.headline + '. ' + r.what + ' Por que importa: ' + r.why })));
+        if (n.status === 'ok') sec('noticias', 'Notícias', n.data.map((r, i) => ({ el: q('[data-step="n' + i + '"]'), text: (i === 0 ? 'Vamos às cinco notícias que mais pesam hoje. ' : '') + (ORD[i] || 'Próxima') + '. ' + newsSpeech(r) })));
       });
       part(() => {
         if (ai.status === 'ok') {
@@ -2339,6 +2501,12 @@
       b.addEventListener('click', (e) => { e.stopPropagation(); root.classList.add('bx-awake'); unlock(); if (!startAt(lab.closest('.bx-sec'))) say('Esta parte ainda não tem leitura hoje.', null, null); });
       lab.appendChild(b);
     });
+    root.addEventListener('click', (e) => {
+      if (!e.target.closest('.bx-ess-play')) return;
+      e.stopPropagation(); root.classList.add('bx-awake'); unlock();
+      const S = buildScript().filter((x) => x.id === 'topo' || x.id === 'resumo');
+      if (S.some((x) => x.id === 'resumo')) { saved = null; play(S, 'briefing'); } else say('O resumo de hoje ainda não está pronto.', null, null);
+    });
     // while the briefing is being read, tapping a block jumps the reading there
     root.addEventListener('click', (e) => {
       if (mode !== 'briefing' || state !== 'playing') return;
@@ -2373,7 +2541,7 @@
       const part = (fn) => { try { fn(); } catch (e) { console.error(e); } };
       const m = dash.data('market'), n = dash.data('news'), ai = dash.data('ai_news'), dd = dash.data('dossier'), memo = dash.data('dossier_full'), g = dash.data('geopolitics'), f = dash.data('forces');
       part(() => { if (m.status === 'ok') m.data.forEach((r, i) => add(r.label + ': ' + r.value + ', ' + deltaWords(r) + '. ' + r.why, q('[data-step="m' + i + '"]'), 'm' + i)); });
-      part(() => { if (n.status === 'ok') n.data.forEach((r, i) => add(r.headline + '. ' + r.what + ' Por que importa: ' + r.why, q('[data-step="n' + i + '"]'), 'n' + i, r.headline)); });
+      part(() => { if (n.status === 'ok') n.data.forEach((r, i) => add(newsSpeech(r), q('[data-step="n' + i + '"]'), 'n' + i, r.headline)); });
       part(() => { if (ai.status === 'ok') ai.data.forEach((r, i) => add(r.actor + '. ' + r.headline + '. ' + statusWords(r) + r.summary + ' ' + r.detail + ' Como aplicar: ' + r.apply, q('[data-step="ai' + i + '"]'), 'ai' + i, r.headline)); });
       part(() => { if (dd.status === 'ok') dd.data.forEach((r, i) => { add('Bloco ' + r.block + ', ' + r.country + '. ' + r.summary, q('[data-step="d' + i + '"]'), 'd' + i); arr(r.events).forEach((e, j) => add(e.date + '. ' + e.headline + '. ' + e.detail, q('[data-step="d' + i + '"]'), 'd' + i + 'e' + j, e.headline)); }); });
       part(() => { if (memo.status === 'ok') memo.data.slice().sort((a, b) => a.order - b.order).forEach((r, i) => add(r.title + '. ' + r.body, q('[data-step="c' + i + '"]'), 'c' + i)); });
@@ -2785,6 +2953,7 @@
     safe(drawTicker);
     safe(drawWeather);
     safe(drawMarket);
+    safe(drawResumo);
     safe(drawNews);
     safe(drawAI);
     safe(drawDossier);

@@ -87,7 +87,7 @@ RULES = """REGRAS DE PESQUISA
 - Cada número e cada notícia ligados à fonte original, com data e hora. "Confirmado" só depois de conferir em fonte primária ou em 2 veículos independentes.
 - Não repita o que já saiu nos briefings anteriores (os dados de ontem vêm abaixo). Se o assunto continua, diga só o que mudou. Repita um fato antigo apenas quando for preciso para entender outro.
 - Separe fato de interpretação. Sem previsões de preço e sem recomendação de investimento. Política com tom equilibrado.
-- Os textos serão lidos em voz alta pelo Idris: frases curtas (até 25 palavras), com vírgulas e pontos. Escreva em português do Brasil."""
+- Os textos serão lidos em voz alta pelo Ryck: frases curtas (até 25 palavras), com vírgulas e pontos. Escreva em português do Brasil."""
 
 SPEC = {
     'market': 'market — 4 linhas, ids "usd", "ibov", "btc", "selic": id, label ("Dólar (USD/BRL)", "Ibovespa", "Bitcoin", "Selic"), value (texto formatado, ex.: "R$ 5,444", "167.921,80 pts", "US$ 78.404", "13,75% a.a."), delta (ex.: "+1,05%", "-0,75%", "estável"), trend ("up", "down" ou "flat"), note (uma frase com a data do fechamento), why (2 a 4 frases com o motivo do movimento), source, url (https da fonte original do número: B3, Banco Central, CoinMarketCap…), as_of (data e hora do número, "DD/MM/AAAA HH:MM").',
@@ -306,7 +306,7 @@ def main():
             errs = check(sets, data)
             if errs: failed.append(g); log(f'[{g}] mock inválido: {errs[:3]}')
             else: results.update(data)
-        # optional: terms Idris can explain, and ready answers to likely questions
+        # optional: terms Ryck can explain, and ready answers to likely questions
         for opt, label in (('glossary', 'glossario'), ('faq', 'perguntas'), ('brief', 'essencial')):
             gp = os.path.join(a.mock, opt + '.json')
             if not a.only and os.path.exists(gp):

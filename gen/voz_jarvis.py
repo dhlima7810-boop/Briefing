@@ -23,7 +23,7 @@ WEEKDAYS = ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'se
 
 # words the Portuguese phonemizer would say wrong, spelled the way a Brazilian says them
 SAY = [
-    (r'\bbriefing\b', 'brífin'), (r'\bBriefing\b', 'Brífin'), (r'\bDheryck\b', 'Dérik'), (r'\bZyra\b', 'Záira'), (r'\bIdris\b', 'Ídris'),
+    (r'\bbriefing\b', 'brífin'), (r'\bBriefing\b', 'Brífin'), (r'\bDheryck\b', 'Dérik'), (r'\bZyra\b', 'Záira'), (r'\bRyck\b', 'Rique'),
     (r'\bOpenAI\b', 'Ópen Ei Ai'), (r'\bChatGPT\b', 'Tchat G P T'), (r'\bGPT\b', 'G P T'),
     (r'\bDeepMind\b', 'Dip Maind'), (r'\bGoogle\b', 'Gúgou'), (r'\bGitHub\b', 'Guit Rãb'),
     (r'\bApple\b', 'Épou'), (r'\bAnthropic\b', 'Ântropic'), (r'\bClaude\b', 'Clód'),
@@ -40,7 +40,7 @@ SAY = [
 ]
 
 # ElevenLabs already says English names right; it only needs these
-SAY_EL = [(r'\bZyra\b', 'Záira'), (r'\bIdris\b', 'Ídris'), (r'\bDheryck\b', 'Dérik'), (r'\bIA\b', 'I A'), (r'\bEUA\b', 'Estados Unidos'),
+SAY_EL = [(r'\bZyra\b', 'Záira'), (r'\bRyck\b', 'Rique'), (r'\bDheryck\b', 'Dérik'), (r'\bIA\b', 'I A'), (r'\bEUA\b', 'Estados Unidos'),
           (r'\bpts\b', 'pontos'), (r'\bp\.p\.', 'pontos percentuais')]
 
 def speakable(s, say=None):
@@ -97,7 +97,7 @@ def status_words(r):
     return f"Segundo {r.get('source', '')}. "
 
 def limpa_leitura(s):
-    """O texto da conclusão às vezes já começa com "Leitura do dia:"; o Idris fala o rótulo uma vez só."""
+    """O texto da conclusão às vezes já começa com "Leitura do dia:"; o Ryck fala o rótulo uma vez só."""
     s = re.sub(r'^\s*(a\s+)?leitura do dia\s*[:.\u2013\u2014-]\s*', '', str(s or ''), flags=re.I)
     return s[:1].upper() + s[1:]
 

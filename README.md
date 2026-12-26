@@ -1,6 +1,6 @@
 # Briefing Diário
 
-Painel pessoal com o resumo da manhã (clima em Guarulhos, mercado, notícias, IA, geopolítica) e narração do **Idris**, o assistente, com a voz **Caio** (ElevenLabs, padrão quando o segredo `ELEVENLABS_API_KEY` existe), **James** (voz do Dheryck clonada com F5) ou **Dora** (Kokoro).
+Painel pessoal com o resumo da manhã (clima em Guarulhos, mercado, notícias, IA, geopolítica) e narração do **Ryck**, o assistente, com a voz **Caio** (ElevenLabs, padrão quando o segredo `ELEVENLABS_API_KEY` existe), **James** (voz do Dheryck clonada com F5) ou **Dora** (Kokoro).
 
 Site: **https://dhlima7810-boop.github.io/Briefing/**
 

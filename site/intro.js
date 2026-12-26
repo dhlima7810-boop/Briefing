@@ -1,7 +1,7 @@
-/* Abertura: a constelação da Zyra, em 3D.
+/* Abertura: a constelação do Idris, em 3D.
    Analogia: um céu noturno com véus de seda violeta. As estrelas do nome estão espalhadas em
    profundidades diferentes, como numa constelação de verdade (vistas daqui parecem vizinhas, mas
-   estão a distâncias muito diferentes). Só de um ponto de vista exato elas se alinham e formam ZYRA:
+   estão a distâncias muito diferentes). Só de um ponto de vista exato elas se alinham e formam IDRIS:
    a câmera gira até esse ponto e o nome "encaixa". Arrastar desfaz o nome em estrelas soltas no
    espaço; ao soltar, ele volta. Cada arquivo do dia que chega acende uma constelação do céu.
    Canvas 2D com projeção 3D feita à mão, sem biblioteca. */
@@ -48,12 +48,13 @@
   // each letter is a few stars joined by threads, like a real constellation drawing
   var L = 0.7, GAP = 0.3, K = 0.78;
   var LETTERS = [
-    [[[0, 0], [L, 0], [L / 2, 0.5], [0, 1], [L, 1]]],                                                     // Z
-    [[[0, 0], [L / 2, 0.5]], [[L, 0], [L / 2, 0.5], [L / 2, 1]]],                                          // Y
+    [[[0.15, 0], [L - 0.15, 0]], [[L / 2, 0], [L / 2, 1]], [[0.15, 1], [L - 0.15, 1]]],                    // I
+    [[[0, 1], [0, 0.5], [0, 0], [0.38, 0.04], [L, 0.5], [0.38, 0.96], [0, 1]]],                             // D
     [[[0, 1], [0, 0.5], [0, 0], [0.45, 0], [L, 0.25], [0.45, 0.5], [0.3, 0.5], [0, 0.5]], [[0.3, 0.5], [L, 1]]], // R
-    [[[0, 1], [0.133, 0.62], [L / 2, 0], [L - 0.133, 0.62], [L, 1]], [[0.133, 0.62], [L - 0.133, 0.62]]]      // A
+    [[[0.15, 0], [L - 0.15, 0]], [[L / 2, 0], [L / 2, 1]], [[0.15, 1], [L - 0.15, 1]]],                    // I
+    [[[L, 0.14], [L - 0.16, 0], [0.16, 0], [0, 0.18], [0.06, 0.38], [L / 2, 0.5], [L - 0.06, 0.62], [L, 0.82], [L - 0.16, 1], [0.16, 1], [0, 0.86]]] // S
   ];
-  var WORD_W = 4 * L + 3 * GAP, key = {}, order = 0;
+  var WORD_W = LETTERS.length * L + (LETTERS.length - 1) * GAP, key = {}, order = 0;
   var star = function (x, y) {
     var id = Math.round(x * 1000) + ':' + Math.round(y * 1000);
     if (key[id] != null) return key[id];
@@ -69,7 +70,7 @@
     });
   });
   var STROKES = order;
-  var NOVA = star(3 * (L + GAP) + L / 2, 0); // the apex of the A: the star the entrance dives into
+  var NOVA = star(3 * (L + GAP) + L / 2, 0); // the top of the second I: the star the entrance dives into
   nodes[NOVA].r = 4.6; nodes[NOVA].halo = HALO_B;
   edges.forEach(function (e) { nodes[e.a].first = Math.min(nodes[e.a].first, e.order); nodes[e.b].first = Math.min(nodes[e.b].first, e.order + 1); });
 
@@ -177,7 +178,7 @@
   var motes = [];
   for (var mi = 0; mi < 46; mi++) motes.push({ a: rnd() * 6.283, r: 0.25 + rnd() * 0.6, s: 0.6 + rnd() * 1.6 });
   // after the bang (after the NASA Goddard animation the owner shared): streaks of matter rushing past,
-  // violet nebula clouds and small galaxies that condense and then dissolve into Zyra's sky
+  // violet nebula clouds and small galaxies that condense and then dissolve into Idris's sky
   var streaks = [], nebulae = [], galaxies = [];
   for (var si = 0; si < (mob ? 110 : 170); si++) streaks.push({ a: rnd() * 6.283, v: 0.35 + rnd() * 0.75, w: 0.5 + rnd() * 1.4, lag: rnd() * 0.3 });
   ['126,64,236', '176,84,230', '86,64,214', '150,70,250', '110,80,230', '190,100,240'].forEach(function (rgb) { nebulae.push({ fx: rnd(), fy: rnd(), r: 0.22 + rnd() * 0.3, rgb: rgb }); });
@@ -301,7 +302,7 @@
 
   var enter = function (withVoice) {
     if (!ready || leaving) return;
-    if (withVoice) { var st = document.getElementById('bx-stage'); if (st) st.click(); } // same tap starts Zyra (audio needs a gesture)
+    if (withVoice) { var st = document.getElementById('bx-stage'); if (st) st.click(); } // same tap starts Idris (audio needs a gesture)
     chime();
     var btn = withVoice ? goBtn : readBtn; btn.classList.add('is-nova'); supernova(btn, true);
     // the button's supernova plays first, then the sky glides and dives into the A's star

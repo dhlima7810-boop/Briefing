@@ -1,7 +1,7 @@
 {
-  "name": "Zyra · Briefing Diário",
-  "short_name": "Zyra",
-  "description": "Briefing da manhã com a Zyra: clima, mercado, notícias, IA, dossiê e geopolítica.",
+  "name": "Idris · Briefing Diário",
+  "short_name": "Idris",
+  "description": "Briefing da manhã com o Idris: clima, mercado, notícias, IA, dossiê e geopolítica.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

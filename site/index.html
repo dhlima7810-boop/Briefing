@@ -10,8 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-title" content="Zyra">
-<meta name="application-name" content="Zyra">
+<meta name="apple-mobile-web-app-title" content="Idris">
+<meta name="application-name" content="Idris">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -96,7 +96,7 @@
     <p id="bx-intro-date"></p>
     <div class="load" aria-live="polite"><span class="track"><span id="bx-intro-bar"></span></span><span id="bx-intro-status">Acordando a rede…</span></div>
     <div class="acts">
-      <button type="button" id="bx-intro-go" disabled><i aria-hidden="true"></i>Entrar ouvindo a Zyra</button>
+      <button type="button" id="bx-intro-go" disabled><i aria-hidden="true"></i>Entrar ouvindo o Idris</button>
       <button type="button" id="bx-intro-read" disabled><i aria-hidden="true"></i>Só ler</button>
     </div>
   </div>
@@ -146,7 +146,7 @@
   }).then(function (meta) {
     stamp = (meta && (meta.audio_stamp || meta.generated_at)) || String(Date.now());
     window.__bxVoices = meta && Array.isArray(meta.voices) ? meta.voices : null; // recorded voices published today
-    var LABEL = { weather: 'o clima', market: 'o mercado', news: 'as notícias', ai_news: 'a IA', dossier: 'o dossiê', dossier_full: 'o dossiê completo', geopolitics: 'a geopolítica', ibov_trend: 'o Ibovespa', forces: 'o mapa de forças', glossary: 'o glossário', narration: 'a voz da Zyra' };
+    var LABEL = { weather: 'o clima', market: 'o mercado', news: 'as notícias', ai_news: 'a IA', dossier: 'o dossiê', dossier_full: 'o dossiê completo', geopolitics: 'a geopolítica', ibov_trend: 'o Ibovespa', forces: 'o mapa de forças', glossary: 'o glossário', narration: 'a voz do Idris' };
     var got = 0, tick = function (id) { got++; if (window.__intro) window.__intro.step(LABEL[id] || id, got, CORE.length); };
     return Promise.all(CORE.map(function (id) {
       return get('data/' + id + '.json').then(function (r) { return r.json(); }).then(function (rows) { DATA[id] = rows; }).catch(function (e) { console.warn('sem ' + id, e.message); }).then(function () { tick(id); });

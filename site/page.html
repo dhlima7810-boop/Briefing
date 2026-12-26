@@ -106,6 +106,7 @@
   .bx .bx-btn, .bx .bx-send { color: #fff; } /* beat the generic `.bx button { color: inherit }` so labels on iris stay legible */
   .bx-mic:hover, .bx-send:hover { transform: translateY(-1px); }
   .bx-mic.on { background: var(--saffron); border-color: var(--saffron); color: #000; }
+  .bx-hands .bx-mic.on { background: #46d39a; border-color: #46d39a; }
   /* the question box follows the reading: docked at the bottom when the Idris panel is off screen */
   .bx-dock { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translate(-50%, 24px); width: min(560px, calc(100vw - 24px)); z-index: 60; pointer-events: none; opacity: 0; transition: opacity .25s ease, transform .25s ease; }
   .bx-dock.on { opacity: 1; transform: translate(-50%, 0); }
@@ -563,6 +564,7 @@
             <div class="bx-sugg" id="bx-sugg"></div>
             <div class="bx-con-opts">
               <label>Voz <select id="bx-voice"></select></label>
+              <label>Microfone <select id="bx-micmode"><option value="ptt">Apertar para falar</option><option value="hands">Mãos livres</option></select></label>
               <label>Ritmo <select id="bx-rate"><option value="0.88">Calmo</option><option value="0.96" selected>Natural</option><option value="1.06">Rápido</option></select></label>
             </div>
           </div>
@@ -2096,7 +2098,7 @@
     let saved = null; // where a briefing stopped for a question
     const totalSegs = () => script.reduce((n, s) => n + s.segs.length, 0);
     const doneSegs = () => script.slice(0, si).reduce((n, s) => n + s.segs.length, 0) + gi;
-    let listening = false;
+    let listening = false, hands = false;
     const setUI = () => {
       root.classList.toggle('bx-speaking', mode === 'briefing' && (state === 'playing' || state === 'paused'));
       root.classList.toggle('bx-reading', mode === 'briefing' && (state === 'playing' || state === 'paused'));
@@ -2105,6 +2107,7 @@
         ? '<svg viewBox="0 0 20 20"><rect x="5" y="4" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="11.5" y="4" width="3.5" height="12" rx="1" fill="currentColor"/></svg>'
         : '<svg viewBox="0 0 20 20"><path d="M6 4 L16 10 L6 16 Z" fill="currentColor"/></svg>';
       if (listening) status.textContent = 'Ouvindo… pode falar';
+      else if (hands && state === 'idle') status.textContent = saved ? 'Ouvindo a sua pergunta…' : 'Mãos livres · pode perguntar quando quiser';
       else if (state === 'idle') {
         const v = voice();
         status.textContent = (saved ? 'Briefing pausado · diga "continua" para seguir' : 'Toque na constelação ou pergunte algo') + (!neuralName() && ok && v && !isMale(v) && voices.length ? ' · sem voz masculina neste aparelho' : '');
@@ -2202,6 +2205,7 @@
       const sec = script[si];
       if (!sec) { finish(); return; }
       const seg = sec.segs[gi];
+      if (seg && pi === 0) spoke(seg.text);
       if (!seg) { si++; gi = 0; pi = 0; list = []; setUI(); clearTimeout(timer); timer = setTimeout(speakPhrase, 1100); return; }
       if (pi === 0 && seg.key && neuralName() && !seg.noNeural) { playNeural(seg); return; }
       if (!ok) { voiceFail(); gi++; pi = 0; clearTimeout(timer); timer = setTimeout(speakPhrase, 400); return; }
@@ -2602,7 +2606,8 @@
     };
 
     const handle = async (raw) => {
-      const text = String(raw || '').trim();
+      let text = String(raw || '').trim();
+      if (/^(idris|ídris|idrys|iris|ei idris|oi idris)[,!.\s]+\S/i.test(text)) text = text.replace(/^(ei |oi )?(idris|ídris|idrys|iris)[,!.\s]+/i, '');
       if (!text) return;
       root.classList.add('bx-awake');
       unlock();
@@ -2611,7 +2616,10 @@
       if (a.act === 'stop') { stop(); say('Tudo bem. Estou aqui quando precisar.', null, 'ph_stop'); return; }
       if (a.act === 'pause') { pause(); return; }
       if (a.act === 'resume') { if (!resume()) say('Não tenho nada pausado. Quer que eu comece o briefing?', null, 'ph_nothing'); return; }
-      if (a.act === 'next') { next(); return; }
+      if (a.act === 'next') { if (state === 'idle' && saved) resume(); next(); return; }
+      if (a.act === 'briefing' && (saved || lastPos) && hands) { // "Idris!" to get attention: wait for the question, then go on
+        showBubble('Pode perguntar.'); clearTimeout(timer); timer = setTimeout(() => { if (state === 'idle' && (saved || lastPos)) resume(); }, 7000); return;
+      }
       if (a.act === 'briefing') { addMsg('jv', greet() + ', Dheryck. Vamos ao briefing.'); startBriefing(); return; }
       if (a.act === 'from') { startBriefing(a.from); return; }
       holdBriefing();
@@ -2748,8 +2756,83 @@
       input.addEventListener('blur', () => setTimeout(placeAsk, 300));
     }
 
+    /* ---- hands-free: one tap, the microphone stays open, the briefing keeps going and any question cuts in ---- */
+    let micMode = 'ptt', hRec = null, hFails = [], hLast = { t: '', at: 0 }, barged = false;
+    try { micMode = localStorage.getItem('bx-micmode') === 'hands' ? 'hands' : 'ptt'; } catch (e) { }
+    const modeSel = document.getElementById('bx-micmode'); modeSel.value = micMode;
+    const recent = [];
+    function spoke(text) { recent.push({ at: Date.now(), w: words(text) }); while (recent.length > 8) recent.shift(); }
+    // is this just Idris's own voice heard back through the speaker?
+    const echoShare = (text) => {
+      const w = words(text); if (!w.length) return 1;
+      const now = Date.now(), set = new Set();
+      recent.forEach((r) => { if (now - r.at < 90000) r.w.forEach((x) => set.add(x)); });
+      chat.querySelectorAll('.bx-msg.jv').forEach((m, i, all) => { if (i >= all.length - 2) words(m.textContent).forEach((x) => set.add(x)); });
+      return w.filter((x) => near(x, set) > 0).length / w.length;
+    };
+    const userWords = (text) => { const w = words(text); const sh = echoShare(text); return { n: w.length, echo: sh }; };
+    const startHandsRec = () => {
+      if (!hands) return;
+      try {
+        hRec = new SR();
+        hRec.lang = 'pt-BR'; hRec.interimResults = true; hRec.continuous = true; hRec.maxAlternatives = 1;
+        hRec.onresult = (e) => {
+          for (let k = e.resultIndex; k < e.results.length; k++) {
+            const t = String(e.results[k][0] && e.results[k][0].transcript || '').trim();
+            if (!t) continue;
+            const u = userWords(t);
+            if (!e.results[k].isFinal) {
+              // someone is talking over Idris (not his own echo): stop the voice so the question is heard clean
+              if (u.n >= 2 && u.echo < 0.4 && !barged && (state === 'playing')) { barged = true; holdBriefing(); setUI(); }
+              if (u.echo < 0.5) showBubble('“' + t + '”', true);
+              continue;
+            }
+            const n = norm(t), now = Date.now();
+            const dup = (n === hLast.t || hLast.t.startsWith(n) || n.startsWith(hLast.t) && hLast.t.length > 8) && now - hLast.at < 4000;
+            const wasBarged = barged; barged = false;
+            const shortCmd = n.split(' ').length <= 3 && /^(para|pare|pausa|pause|espera|continua|continue|volta|proxim|pula|idris|iris)/.test(n);
+            if (dup || (!shortCmd && (u.echo >= 0.55 || u.n < 1))) { // echo or noise: go back to reading if it was cut for nothing
+              if (wasBarged && state === 'idle' && saved && !listening) resume();
+              continue;
+            }
+            hLast = { t: n, at: now };
+            handle(t);
+          }
+        };
+        hRec.onerror = (e) => {
+          const err = e && e.error || '';
+          if (/not-allowed|service-not-allowed|audio-capture|network|language-not-supported/.test(err)) { stopHands(); micHelp(err); }
+        };
+        hRec.onend = () => {
+          hRec = null;
+          if (!hands) return;
+          const now = Date.now(); hFails = hFails.filter((t) => now - t < 15000); hFails.push(now);
+          if (hFails.length > 6) { stopHands(); addMsg('jv', 'O microfone parou de responder no mãos livres. Toque nele de novo, ou mude para "Apertar para falar".'); return; }
+          setTimeout(startHandsRec, 250); // the browser closes the microphone after a silence: open it again
+        };
+        hRec.start();
+      } catch (e) { stopHands(); micHelp('audio-capture'); }
+    };
+    const startHands = () => {
+      if (!SR) { listen(); return; } // no voice recognition here: same help as the normal microphone
+      hands = true; hFails = []; root.classList.add('bx-hands');
+      root.querySelectorAll('.bx-mic').forEach((b) => b.classList.add('on'));
+      showBubble('Mãos livres ligado. Pode perguntar enquanto eu leio. Com fone de ouvido funciona melhor.');
+      startHandsRec(); setUI();
+    };
+    function stopHands() {
+      hands = false; barged = false; root.classList.remove('bx-hands');
+      root.querySelectorAll('.bx-mic').forEach((b) => b.classList.remove('on'));
+      try { hRec && hRec.abort(); } catch (e) { } hRec = null; setUI();
+    }
+    const micTap = () => { root.classList.add('bx-awake'); if (micMode === 'hands') { if (hands) stopHands(); else startHands(); } else listen(); };
+    modeSel.addEventListener('change', () => {
+      micMode = modeSel.value; try { localStorage.setItem('bx-micmode', micMode); } catch (e) { }
+      if (micMode !== 'hands' && hands) stopHands();
+    });
+
     /* ---- wiring ---- */
-    micBtn.addEventListener('click', listen);
+    micBtn.addEventListener('click', micTap);
     document.getElementById('bx-send').addEventListener('click', () => { const t = input.value; input.value = ''; handle(t); });
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const t = input.value; input.value = ''; handle(t); } });
     pauseBtn.addEventListener('click', () => { if (state === 'playing') pause(); else if (!resume()) wake(); });

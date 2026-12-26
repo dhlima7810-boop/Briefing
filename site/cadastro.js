@@ -1,5 +1,5 @@
-/* Cadastro: a primeira tela do Idris, antes do Big Bang.
-   Analogia: antes de o céu nascer, o Idris pergunta quem você é. O nome que você escolhe é o que
+/* Cadastro: a primeira tela do Ryck, antes do Big Bang.
+   Analogia: antes de o céu nascer, o Ryck pergunta quem você é. O nome que você escolhe é o que
    as estrelas vão escrever na abertura.
    Por enquanto tudo fica guardado só neste aparelho (localStorage), nada vai para servidor.
    O briefing que aparece depois ainda é o do dia, igual para todos; o pedido livre fica salvo para
@@ -24,10 +24,10 @@
     document.documentElement.classList.add('bx-intro-on');
     var days = Array.isArray(p.dias) ? p.dias.slice() : [0, 1, 2, 3, 4], tone = p.tom || 'leve';
     var root = document.createElement('div');
-    root.id = 'bx-cad'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Cadastro do Idris');
+    root.id = 'bx-cad'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Cadastro do Ryck');
     root.innerHTML =
       '<canvas aria-hidden="true"></canvas>' +
-      '<div class="cad-top"><span><svg viewBox="0 0 512 512" aria-hidden="true"><g stroke="#8052ff" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M146 300 L214 196 L300 236 L366 150 M214 196 L256 340 L300 236 M256 340 L366 330 L366 150"/></g><g fill="#fff"><circle cx="146" cy="300" r="30"/><circle cx="214" cy="196" r="32"/><circle cx="256" cy="340" r="28"/><circle cx="366" cy="330" r="28"/></g><circle cx="300" cy="236" r="42" fill="#ffb829"/><circle cx="366" cy="150" r="32" fill="#15846e"/></svg>Idris</span>' +
+      '<div class="cad-top"><span><svg viewBox="0 0 512 512" aria-hidden="true"><g stroke="#8052ff" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M146 300 L214 196 L300 236 L366 150 M214 196 L256 340 L300 236 M256 340 L366 330 L366 150"/></g><g fill="#fff"><circle cx="146" cy="300" r="30"/><circle cx="214" cy="196" r="32"/><circle cx="256" cy="340" r="28"/><circle cx="366" cy="330" r="28"/></g><circle cx="300" cy="236" r="42" fill="#ffb829"/><circle cx="366" cy="150" r="32" fill="#15846e"/></svg>Ryck</span>' +
       '<div class="cad-steps" aria-hidden="true"><b></b><i></i><b></b><i></i><b></b><i></i><b></b></div></div>' +
       '<form novalidate autocomplete="on">' +
       // 1. who you are
@@ -46,10 +46,10 @@
         '<div class="cad-count"><span id="cad-n">0</span> / 1500</div>' +
         '<p class="cad-note">É um briefing: cabe o essencial do dia, em poucos minutos de leitura ou escuta. Pedidos muito longos ou técnicos viram um resumo.</p>' +
       '</section>' +
-      // 3. how Idris talks
+      // 3. how Ryck talks
       '<section class="cad-step" data-step="2">' +
         '<p class="cad-kicker">3 de 4 · Do seu jeito</p>' +
-        '<h2>Como o Idris fala com você?</h2>' +
+        '<h2>Como o Ryck fala com você?</h2>' +
         '<label>Tom</label><div class="cad-pills cad-tone" role="group" aria-label="Tom"><button type="button" data-tom="leve">Leve</button><button type="button" data-tom="serio">Sério</button></div>' +
         '<div class="cad-tone"><p id="cad-tom-d"></p></div>' +
         '<label for="cad-cidade">Sua cidade<small>Para o clima do dia.</small><input type="text" id="cad-cidade" name="city" autocomplete="address-level2" maxlength="60" placeholder="Ex.: Guarulhos, SP"></label>' +
@@ -61,7 +61,7 @@
         '<label for="cad-hora">Horário<input type="time" id="cad-hora" step="300"></label>' +
         '<label>Dias</label><div class="cad-pills days" role="group" aria-label="Dias">' + DAYS.map(function (d, i) { return '<button type="button" data-dia="' + i + '">' + d + '</button>'; }).join('') + '</div>' +
         '<dl class="cad-sum" id="cad-sum"></dl>' +
-        '<p class="cad-note">Por enquanto o Idris entrega o briefing do dia, igual para todos. O que você escreveu fica guardado só neste aparelho e será usado quando o briefing sob medida estiver pronto.</p>' +
+        '<p class="cad-note">Por enquanto o Ryck entrega o briefing do dia, igual para todos. O que você escreveu fica guardado só neste aparelho e será usado quando o briefing sob medida estiver pronto.</p>' +
       '</section>' +
       '<p class="cad-err" id="cad-err" role="alert"></p>' +
       '<div class="cad-acts"><button type="button" class="cad-back" id="cad-back">Voltar</button><button type="submit" class="cad-go" id="cad-next"><i aria-hidden="true"></i><span>Continuar</span></button></div>' +

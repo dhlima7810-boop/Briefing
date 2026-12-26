@@ -1,7 +1,7 @@
 """Chuva hora a hora: acrescenta em cada dia de weather.json o campo "hours",
 24 números com a chance de chuva (%) de 0h a 23h, vindos do Open-Meteo (grátis, sem chave).
 
-Roda no workflow, antes da narração, para o site e a voz do Idris dizerem a que horas deve chover.
+Roda no workflow, antes da narração, para o site e a voz do Ryck dizerem a que horas deve chover.
 Se o Open-Meteo falhar, deixa o arquivo como está (o site só não mostra as horas).
 
     python3 gen/chuva_por_hora.py site/data

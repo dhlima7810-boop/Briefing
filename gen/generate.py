@@ -64,22 +64,37 @@ SCHEMAS = {
     'glossary': rows(obj({'term': S(), 'aliases': {'type': 'array', 'items': {'type': 'string'}}, 'section': S(enum=['clima', 'mercado', 'noticias', 'ia', 'dossie', 'geopolitica']), 'text': S()}), 5, 40),
     # ready answers to the questions people are likely to ask about today's briefing (written at research time)
     'faq': rows(obj({'q': S(), 'alt': {'type': 'array', 'items': {'type': 'string'}}, 'section': S(enum=['clima', 'mercado', 'noticias', 'ia', 'dossie', 'geopolitica']), 'a': S()}), 5, 80),
+    # the essentials first: 3 to 5 points that open the page, so nobody has to go through the whole dossier
+    'brief': rows(obj({'date': S(pattern=r'^\d{4}-\d{2}-\d{2}$'), 'points': rows(obj({'text': S(), 'ref': S()}, ['text']), 3, 5)}), 1, 1),
 }
+
+# optional fields that make each news item traceable (the page and the voice use them when present)
+KINDS = ['Fato', 'Relato', 'Alegação', 'Análise']
+SOURCE = obj({'name': S(), 'url': S(pattern=r'^https://'), 'published': S()}, ['name', 'url'])
+SCHEMAS['news']['items']['properties'].update({
+    'status': S(enum=['Confirmado', 'Reportado', 'Disputado']),
+    'known': rows(obj({'text': S(), 'kind': S(enum=KINDS), 'source': S()}, ['text', 'kind']), 1, 6),
+    'uncertain': S(), 'sources': rows(SOURCE, 1, 6),
+    'since': S(), 'changed': S(),
+})
+SCHEMAS['market']['items']['properties'].update({'url': S(pattern=r'^https://'), 'as_of': S()})
 
 # ---------------------------------------------------------------- instructions
 RULES = """REGRAS DE PESQUISA
 - Abra e leia (web_fetch) cada página de onde tirar um fato; trecho de busca não é fonte. Prefira Reuters, BBC, AP, Bloomberg, Financial Times, InfoMoney, Valor, Banco Central, B3; para IA: anúncios oficiais, The Information, Axios, The Verge, TechCrunch, Reuters, Business Insider, WSJ, e resumos como The Neuron.
 - Tudo do dia: mercado = último fechamento disponível, com a data; notícias = últimas 24 a 48 horas. Fato antigo só como contexto e com a data.
 - Nada inventado. Dado não encontrado fica de fora. Gráfico só com pontos verificados.
+- Cada número e cada notícia ligados à fonte original, com data e hora. "Confirmado" só depois de conferir em fonte primária ou em 2 veículos independentes.
+- Não repita o que já saiu nos briefings anteriores (os dados de ontem vêm abaixo). Se o assunto continua, diga só o que mudou. Repita um fato antigo apenas quando for preciso para entender outro.
 - Separe fato de interpretação. Sem previsões de preço e sem recomendação de investimento. Política com tom equilibrado.
-- Os textos serão lidos em voz alta pelo Idris: frases curtas (até 25 palavras), com vírgulas e pontos. Escreva em português do Brasil."""
+- Os textos serão lidos em voz alta pelo Ryck: frases curtas (até 25 palavras), com vírgulas e pontos. Escreva em português do Brasil."""
 
 SPEC = {
-    'market': 'market — 4 linhas, ids "usd", "ibov", "btc", "selic": id, label ("Dólar (USD/BRL)", "Ibovespa", "Bitcoin", "Selic"), value (texto formatado, ex.: "R$ 5,444", "167.921,80 pts", "US$ 78.404", "13,75% a.a."), delta (ex.: "+1,05%", "-0,75%", "estável"), trend ("up", "down" ou "flat"), note (uma frase com a data do fechamento), why (2 a 4 frases com o motivo do movimento), source.',
+    'market': 'market — 4 linhas, ids "usd", "ibov", "btc", "selic": id, label ("Dólar (USD/BRL)", "Ibovespa", "Bitcoin", "Selic"), value (texto formatado, ex.: "R$ 5,444", "167.921,80 pts", "US$ 78.404", "13,75% a.a."), delta (ex.: "+1,05%", "-0,75%", "estável"), trend ("up", "down" ou "flat"), note (uma frase com a data do fechamento), why (2 a 4 frases com o motivo do movimento), source, url (https da fonte original do número: B3, Banco Central, CoinMarketCap…), as_of (data e hora do número, "DD/MM/AAAA HH:MM").',
     'ibov_trend': 'ibov_trend — 3 a 6 pontos verificados do Ibovespa que contem a história recente, em ordem cronológica: label, date (DD/MM/AAAA), points (número), note.',
     'forces': 'forces — 5 a 8 ligações: front (frente do noticiário), asset (ativo), effect ("sobe", "cai", "sobem", "perdem fluxo"…), note (motivo, uma frase).',
     'geopolitics': 'geopolitics — 1 linha: title, intro, points = 3 itens {heading ("1. …"), body}, conclusion (a leitura do dia).',
-    'news': 'news — 5 linhas: id ("n1"…"n5"), tag (região: "Brasil", "Américas", "Oriente Médio", "Europa", "Ásia", "Tecnologia"…), headline, summary, what (o que aconteceu), why (por que importa), source, date (DD/MM/AAAA).',
+    'news': 'news — 5 linhas: id ("n1"…"n5"), tag (região: "Brasil", "Américas", "Oriente Médio", "Europa", "Ásia", "Tecnologia"…), headline, summary, what (o que aconteceu, 1 a 2 frases), known (o que se sabe: 2 a 4 itens {text, kind, source}; kind = "Fato" (conferido em fonte primária ou em 2 veículos independentes), "Relato" (um veículo reportou), "Alegação" (alguém afirma, sem comprovação; diga quem) ou "Análise" (interpretação; diga de quem); source = nome de uma das fontes), why (por que importa), uncertain (o que ainda é incerto, 1 a 2 frases; nunca apresente interpretação como causa provada nem como previsão), status ("Confirmado" só se o fato central foi conferido em fonte primária ou em 2 veículos independentes; senão "Reportado"; versão contestada "Disputado"), sources (1 a 4 {name, url (https da página lida, de preferência a fonte original: órgão oficial, comunicado, documento, agência), published (data e hora da publicação, "DD/MM/AAAA HH:MM")}), source (nomes das fontes, em texto), date (DD/MM/AAAA). Se o assunto já saiu num briefing anterior, inclua since (data desse briefing, DD/MM) e changed (o que mudou desde então, 1 a 2 frases) e não reconte o que já foi dito.',
     'dossier': 'dossier — 3 linhas: block ("A", "B", "C"), country ("EUA", "Brasil", "Análise"), title ("Bloco A — Trump, Irã e instrumentos executivos"; "Bloco B — Planalto em tensão diplomática com a Argentina"; "Bloco C — Leitura cruzada"), summary, events = 3 itens {date, headline, detail}. Se um tema não teve novidade hoje, diga isso e dê a data do último fato.',
     'dossier_full': 'dossier_full — 6 capítulos: order (1–6), section ("Sumário executivo", "Brasil", "Brasil e Argentina", "Estados Unidos e Irã", "Mercados", "O que observar"), title, body (um parágrafo corrido de 80 a 130 palavras).',
     'ai_news': 'ai_news — inteligência artificial, cerca de 6 manchetes e 5 bastidores: id ("a1"…, "b1"…), kind ("Manchete" ou "Bastidores"), status ("Confirmado", "Reportado" ou "Disputado"), actor, headline, summary, detail (2 a 3 frases), apply (como o Dheryck pode entender e aplicar isso), source (veículo; em bastidores, quem reportou), date (DD/MM/AAAA), url (https da página lida). Bastidores = "fofocas de corredor": furos, vazamentos, saídas e contratações, disputas internas, memorandos, o que circula e ainda não é oficial. Sempre diga quem reportou; fonte anônima é "Reportado"; versão contestada é "Disputado".',
@@ -174,6 +189,20 @@ def extract_json(text):
     cand = blocks[-1] if blocks else text[text.find('{'): text.rfind('}') + 1]
     return json.loads(cand)
 
+def tidy(sets, obj_, log=print):
+    """An optional field written the wrong way is dropped (and told), so it never costs the whole block."""
+    for s in sets:
+        sch = SCHEMAS.get(s, {}).get('items', {})
+        props, req = sch.get('properties', {}), set(sch.get('required', []))
+        rows_ = obj_.get(s)
+        if not isinstance(rows_, list): continue
+        for i, r in enumerate(rows_):
+            if not isinstance(r, dict): continue
+            for k in [k for k in r if k in props and k not in req]:
+                if r[k] in (None, '', []) or list(jsonschema.Draft202012Validator(props[k]).iter_errors(r[k])):
+                    if r[k] not in (None, '', []): log(f'[{s}] linha {i + 1}: campo opcional "{k}" fora do formato, retirado')
+                    del r[k]
+
 def check(sets, obj_):
     errs = []
     for s in sets:
@@ -195,7 +224,7 @@ def run_group(c, group, previous, log):
     resp, msgs, ctr = ask(c, MODEL, messages, tools)
     for attempt in range(3):
         try:
-            data = extract_json(text_of(resp)); errs = check(sets, data)
+            data = extract_json(text_of(resp)); tidy(sets, data, log); errs = check(sets, data)
         except Exception as e:
             data, errs = None, [f'JSON inválido: {e}']
         if not errs:
@@ -273,14 +302,16 @@ def main():
         for g in jobs:
             sets = ['weather'] if g == 'clima' else GROUPS[g]['sets']
             data = {s: json.load(open(os.path.join(a.mock, s + '.json'), encoding='utf-8')) for s in sets}
+            tidy(sets, data, log)
             errs = check(sets, data)
             if errs: failed.append(g); log(f'[{g}] mock inválido: {errs[:3]}')
             else: results.update(data)
-        # optional: terms Idris can explain, and ready answers to likely questions
-        for opt, label in (('glossary', 'glossario'), ('faq', 'perguntas')):
+        # optional: terms Ryck can explain, and ready answers to likely questions
+        for opt, label in (('glossary', 'glossario'), ('faq', 'perguntas'), ('brief', 'essencial')):
             gp = os.path.join(a.mock, opt + '.json')
             if not a.only and os.path.exists(gp):
                 gd = {opt: json.load(open(gp, encoding='utf-8'))}
+                tidy([opt], gd, log)
                 errs = check([opt], gd)
                 if errs: failed.append(label); log(f'[{label}] mock inválido: {errs[:3]}')
                 else: results.update(gd)

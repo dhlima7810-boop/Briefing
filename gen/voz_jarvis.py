@@ -7,7 +7,7 @@ key the dashboard page knows how to highlight.
 
 Usage: python3 voz_jarvis.py <data_dir> <kokoro_dir> <out_dir>
   data_dir   holds weather.json market.json news.json ai_news.json dossier.json
-             dossier_full.json geopolitics.json forces.json glossary.json faq.json
+             dossier_full.json geopolitics.json forces.json glossary.json faq.json brief.json
   kokoro_dir is the unpacked kokoro-multi-lang-v1_0 model from sherpa-onnx
 Needs: pip install sherpa-onnx soundfile espeakng-loader phonemizer-fork ; ffmpeg on PATH.
 """
@@ -23,7 +23,7 @@ WEEKDAYS = ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'se
 
 # words the Portuguese phonemizer would say wrong, spelled the way a Brazilian says them
 SAY = [
-    (r'\bbriefing\b', 'brífin'), (r'\bBriefing\b', 'Brífin'), (r'\bDheryck\b', 'Dérik'), (r'\bZyra\b', 'Záira'), (r'\bIdris\b', 'Ídris'),
+    (r'\bbriefing\b', 'brífin'), (r'\bBriefing\b', 'Brífin'), (r'\bDheryck\b', 'Dérik'), (r'\bZyra\b', 'Záira'), (r'\bRyck\b', 'Rique'),
     (r'\bOpenAI\b', 'Ópen Ei Ai'), (r'\bChatGPT\b', 'Tchat G P T'), (r'\bGPT\b', 'G P T'),
     (r'\bDeepMind\b', 'Dip Maind'), (r'\bGoogle\b', 'Gúgou'), (r'\bGitHub\b', 'Guit Rãb'),
     (r'\bApple\b', 'Épou'), (r'\bAnthropic\b', 'Ântropic'), (r'\bClaude\b', 'Clód'),
@@ -40,7 +40,7 @@ SAY = [
 ]
 
 # ElevenLabs already says English names right; it only needs these
-SAY_EL = [(r'\bZyra\b', 'Záira'), (r'\bIdris\b', 'Ídris'), (r'\bDheryck\b', 'Dérik'), (r'\bIA\b', 'I A'), (r'\bEUA\b', 'Estados Unidos'),
+SAY_EL = [(r'\bZyra\b', 'Záira'), (r'\bRyck\b', 'Rique'), (r'\bDheryck\b', 'Dérik'), (r'\bIA\b', 'I A'), (r'\bEUA\b', 'Estados Unidos'),
           (r'\bpts\b', 'pontos'), (r'\bp\.p\.', 'pontos percentuais')]
 
 def speakable(s, say=None):
@@ -97,7 +97,7 @@ def status_words(r):
     return f"Segundo {r.get('source', '')}. "
 
 def limpa_leitura(s):
-    """O texto da conclusão às vezes já começa com "Leitura do dia:"; o Idris fala o rótulo uma vez só."""
+    """O texto da conclusão às vezes já começa com "Leitura do dia:"; o Ryck fala o rótulo uma vez só."""
     s = re.sub(r'^\s*(a\s+)?leitura do dia\s*[:.\u2013\u2014-]\s*', '', str(s or ''), flags=re.I)
     return s[:1].upper() + s[1:]
 
@@ -129,6 +129,37 @@ def rain_speech(hours):
     parts = [('da meia-noite' if a == 0 else 'da uma' if a == 1 else f'das {a}') + (' até a meia-noite' if b == 24 else f' às {b} horas') for a, b in runs]
     return 'A chuva é mais provável ' + (parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' e ' + parts[-1]) + '.'
 
+def end_dot(t):
+    t = str(t or '').strip()
+    return t if not t or t[-1] in '.!?…' else t + '.'
+
+def news_speech(r):
+    """Same words as newsSpeech() in site/page.html: what happened, what is known, why it matters, what is uncertain.
+    A story that continues from an earlier briefing tells only what changed."""
+    out = [end_dot(r.get('headline'))]
+    if r.get('since') and r.get('changed'):
+        out.append(f"Esse assunto continua desde o briefing de {r.get('since')}. O que mudou: {end_dot(r.get('changed'))}")
+    else:
+        out.append(end_dot(r.get('what')))
+        known = [end_dot(k.get('text')) for k in arr(r.get('known')) if isinstance(k, dict) and k.get('text')]
+        if known: out.append('O que se sabe: ' + ' '.join(known))
+    out.append('Por que importa: ' + end_dot(r.get('why')))
+    if r.get('uncertain'): out.append('O que ainda é incerto: ' + end_dot(r.get('uncertain')))
+    return ' '.join(x for x in out if x)
+
+ESS_ORD = ['Primeiro', 'Segundo', 'Terceiro', 'Quarto', 'Quinto']
+ESS_NUM = {3: 'três', 4: 'quatro', 5: 'cinco'}
+def essential_speech(pts):
+    """Same words as essentialSpeech() in site/page.html."""
+    return f"Antes de tudo, o essencial de hoje, em {ESS_NUM.get(len(pts), len(pts))} pontos. " + ' '.join(f"{ESS_ORD[i]}: {end_dot(p.get('text'))}" for i, p in enumerate(pts))
+
+def essentials(d):
+    b, w = load(d, 'brief'), load(d, 'weather')
+    fresh = b and w and str(b[0].get('date')) == str(w[0].get('date'))   # never yesterday's essentials with today's data
+    pts = [p for p in arr(b[0].get('points')) if isinstance(p, dict) and p.get('text')][:5] if fresh else []
+    if len(pts) >= 3: return pts
+    return [{'text': r.get('headline'), 'ref': r.get('id')} for r in load(d, 'news')[:5] if r.get('headline')]
+
 def build_units(d):
     U = []
     def add(key, kind, section, title, target, text, seq=None):
@@ -152,6 +183,10 @@ def build_units(d):
         except Exception: day = ''
     for k, g in (('open_m', 'Bom dia'), ('open_t', 'Boa tarde'), ('open_n', 'Boa noite')):
         add(k, 'open', 'topo', 'Abertura', '#topo', f"{g}, Dheryck. Aqui é o seu briefing{' de ' + day if day else ''}. Vou direto ao ponto, e com calma. Se quiser perguntar algo, é só falar.")
+
+    # the essentials first (3 to 5 points), so the main facts come before the details
+    pts = essentials(d)
+    if len(pts) >= 3: b('resumo', 'resumo', 'O essencial', '#bx-ess', essential_speech(pts))
 
     # weather
     if weather:
@@ -178,7 +213,7 @@ def build_units(d):
     if news:
         b('intro_noticias', 'noticias', 'Notícias', '#noticias', 'Vamos às cinco notícias que mais pesam hoje.')
         for i, r in enumerate(news):
-            b(f'n{i}', 'noticias', 'Notícias', f'[data-step="n{i}"]', f"{r.get('headline')}. {r.get('what', '')} Por que importa: {r.get('why', '')}")
+            b(f'n{i}', 'noticias', 'Notícias', f'[data-step="n{i}"]', news_speech(r))
         add('list_news', 'answer', 'noticias', 'Notícias', '#noticias', 'As notícias de hoje. ' + '. '.join(str(r.get('headline')) for r in news) + '. Quer que eu explique alguma?')
 
     # AI

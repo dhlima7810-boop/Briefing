@@ -1,7 +1,7 @@
-/* Abertura: a constelação do Idris, em 3D.
+/* Abertura: a constelação do Ryck, em 3D.
    Analogia: um céu noturno com véus de seda violeta. As estrelas do nome estão espalhadas em
    profundidades diferentes, como numa constelação de verdade (vistas daqui parecem vizinhas, mas
-   estão a distâncias muito diferentes). Só de um ponto de vista exato elas se alinham e formam IDRIS:
+   estão a distâncias muito diferentes). Só de um ponto de vista exato elas se alinham e formam RYCK:
    a câmera gira até esse ponto e o nome "encaixa". Arrastar desfaz o nome em estrelas soltas no
    espaço; ao soltar, ele volta. Cada arquivo do dia que chega acende uma constelação do céu.
    Canvas 2D com projeção 3D feita à mão, sem biblioteca. */
@@ -90,7 +90,7 @@
   };
   var WIDE = { M: 0.85, W: 0.9 };
   // the person's name (as they asked to be called); without a sign-up the app's own name
-  var WORD = (window.__bxStarName ? window.__bxStarName(profile.chamado) : '') || 'IDRIS';
+  var WORD = (window.__bxStarName ? window.__bxStarName(profile.chamado) : '') || 'RYCK';
   var LETTERS = [], OFFS = [], WIDTHS = [], cursor = 0;
   WORD.split('').forEach(function (ch) {
     if (ch === ' ') { cursor += SPACE; return; }
@@ -227,7 +227,7 @@
   var motes = [];
   for (var mi = 0; mi < 46; mi++) motes.push({ a: rnd() * 6.283, r: 0.25 + rnd() * 0.6, s: 0.6 + rnd() * 1.6 });
   // after the bang (after the NASA Goddard animation the owner shared): streaks of matter rushing past,
-  // violet nebula clouds and small galaxies that condense and then dissolve into Idris's sky
+  // violet nebula clouds and small galaxies that condense and then dissolve into Ryck's sky
   var streaks = [], nebulae = [], galaxies = [];
   for (var si = 0; si < (mob ? 110 : 170); si++) streaks.push({ a: rnd() * 6.283, v: 0.35 + rnd() * 0.75, w: 0.5 + rnd() * 1.4, lag: rnd() * 0.3 });
   ['126,64,236', '176,84,230', '86,64,214', '150,70,250', '110,80,230', '190,100,240'].forEach(function (rgb) { nebulae.push({ fx: rnd(), fy: rnd(), r: 0.22 + rnd() * 0.3, rgb: rgb }); });
@@ -351,7 +351,7 @@
 
   var enter = function (withVoice) {
     if (!ready || leaving) return;
-    if (withVoice) { var st = document.getElementById('bx-stage'); if (st) st.click(); } // same tap starts Idris (audio needs a gesture)
+    if (withVoice) { var st = document.getElementById('bx-stage'); if (st) st.click(); } // same tap starts Ryck (audio needs a gesture)
     chime();
     var btn = withVoice ? goBtn : readBtn; btn.classList.add('is-nova'); supernova(btn, true);
     // the button's supernova plays first, then the sky glides and dives into the A's star

@@ -1,7 +1,7 @@
-/* Abertura: a constelação da Zyra, em 3D.
+/* Abertura: a constelação do Idris, em 3D.
    Analogia: um céu noturno com véus de seda violeta. As estrelas do nome estão espalhadas em
    profundidades diferentes, como numa constelação de verdade (vistas daqui parecem vizinhas, mas
-   estão a distâncias muito diferentes). Só de um ponto de vista exato elas se alinham e formam ZYRA:
+   estão a distâncias muito diferentes). Só de um ponto de vista exato elas se alinham e formam IDRIS:
    a câmera gira até esse ponto e o nome "encaixa". Arrastar desfaz o nome em estrelas soltas no
    espaço; ao soltar, ele volta. Cada arquivo do dia que chega acende uma constelação do céu.
    Canvas 2D com projeção 3D feita à mão, sem biblioteca. */
@@ -9,6 +9,17 @@
   var root = document.getElementById('bx-intro');
   if (!root) return;
   document.documentElement.classList.add('bx-intro-on');
+  // the day's files may arrive while the sign-up screen is still open: keep their news until the sky exists
+  var queued = [];
+  window.__intro = {
+    step: function () { queued.push(['step', arguments]); },
+    ready: function () { queued.push(['ready', arguments]); },
+    fail: function () { queued.push(['fail', arguments]); }
+  };
+  var booted = false;
+  var boot = function () {
+  if (booted) return; booted = true;
+  var profile = window.__bxProfile || {};
   var cv = root.querySelector('canvas');
   var ctx = cv.getContext('2d');
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,7 +31,7 @@
   var dateEl = document.getElementById('bx-intro-date');
 
   var h = new Date().getHours();
-  greetEl.textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ', Dheryck.';
+  greetEl.textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + (profile.chamado ? ', ' + profile.chamado + '.' : '.');
   var dl = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
   dateEl.textContent = 'Seu briefing de ' + dl + '.';
 
@@ -46,30 +57,69 @@
 
   /* ---------- the name: an anamorphic constellation ---------- */
   // each letter is a few stars joined by threads, like a real constellation drawing
-  var L = 0.7, GAP = 0.3, K = 0.78;
-  var LETTERS = [
-    [[[0, 0], [L, 0], [L / 2, 0.5], [0, 1], [L, 1]]],                                                     // Z
-    [[[0, 0], [L / 2, 0.5]], [[L, 0], [L / 2, 0.5], [L / 2, 1]]],                                          // Y
-    [[[0, 1], [0, 0.5], [0, 0], [0.45, 0], [L, 0.25], [0.45, 0.5], [0.3, 0.5], [0, 0.5]], [[0.3, 0.5], [L, 1]]], // R
-    [[[0, 1], [0.133, 0.62], [L / 2, 0], [L - 0.133, 0.62], [L, 1]], [[0.133, 0.62], [L - 0.133, 0.62]]]      // A
-  ];
-  var WORD_W = 4 * L + 3 * GAP, key = {}, order = 0;
+  // a stroke alphabet: each letter is one or more polylines in a box w wide and 1 tall (y grows down)
+  var L = 0.7, GAP = 0.3, K = 0.78, SPACE = 0.35;
+  var O_ = [[0.35, 0], [0.62, 0.12], [L, 0.5], [0.62, 0.88], [0.35, 1], [0.08, 0.88], [0, 0.5], [0.08, 0.12], [0.35, 0]];
+  var GLYPH = {
+    A: [[[0, 1], [0.35, 0], [L, 1]], [[0.13, 0.62], [0.57, 0.62]]],
+    B: [[[0, 1], [0, 0.48], [0, 0], [0.45, 0], [0.62, 0.12], [0.62, 0.36], [0.45, 0.48], [0, 0.48]], [[0.45, 0.48], [L, 0.62], [L, 0.86], [0.5, 1], [0, 1]]],
+    C: [[[L, 0.14], [0.52, 0], [0.2, 0], [0, 0.25], [0, 0.75], [0.2, 1], [0.52, 1], [L, 0.86]]],
+    D: [[[0, 1], [0, 0.5], [0, 0], [0.38, 0.04], [L, 0.5], [0.38, 0.96], [0, 1]]],
+    E: [[[L, 0], [0, 0], [0, 0.5], [0, 1], [L, 1]], [[0, 0.5], [0.52, 0.5]]],
+    F: [[[L, 0], [0, 0], [0, 0.5], [0, 1]], [[0, 0.5], [0.52, 0.5]]],
+    G: [[[L, 0.14], [0.52, 0], [0.2, 0], [0, 0.25], [0, 0.75], [0.2, 1], [0.52, 1], [L, 0.82], [L, 0.56], [0.4, 0.56]]],
+    H: [[[0, 0], [0, 0.5], [0, 1]], [[L, 0], [L, 0.5], [L, 1]], [[0, 0.5], [L, 0.5]]],
+    I: [[[0.15, 0], [L - 0.15, 0]], [[L / 2, 0], [L / 2, 1]], [[0.15, 1], [L - 0.15, 1]]],
+    J: [[[0.2, 0], [L, 0]], [[0.55, 0], [0.55, 0.8], [0.38, 1], [0.15, 1], [0, 0.82]]],
+    K: [[[0, 0], [0, 0.58], [0, 1]], [[L, 0], [0, 0.58]], [[0.22, 0.42], [L, 1]]],
+    L: [[[0, 0], [0, 1], [0.65, 1]]],
+    M: [[[0, 1], [0, 0], [0.425, 0.6], [0.85, 0], [0.85, 1]]],
+    N: [[[0, 1], [0, 0], [L, 1], [L, 0]]],
+    O: [O_],
+    P: [[[0, 1], [0, 0.52], [0, 0], [0.48, 0], [L, 0.14], [L, 0.38], [0.48, 0.52], [0, 0.52]]],
+    Q: [O_, [[0.42, 0.72], [0.78, 1.05]]],
+    R: [[[0, 1], [0, 0.5], [0, 0], [0.45, 0], [L, 0.25], [0.45, 0.5], [0.3, 0.5], [0, 0.5]], [[0.3, 0.5], [L, 1]]],
+    S: [[[L, 0.14], [L - 0.16, 0], [0.16, 0], [0, 0.18], [0.06, 0.38], [L / 2, 0.5], [L - 0.06, 0.62], [L, 0.82], [L - 0.16, 1], [0.16, 1], [0, 0.86]]],
+    T: [[[0, 0], [L / 2, 0], [L, 0]], [[L / 2, 0], [L / 2, 1]]],
+    U: [[[0, 0], [0, 0.75], [0.18, 1], [0.52, 1], [L, 0.75], [L, 0]]],
+    V: [[[0, 0], [0.35, 1], [L, 0]]],
+    W: [[[0, 0], [0.2, 1], [0.45, 0.35], [0.7, 1], [0.9, 0]]],
+    X: [[[0, 0], [L, 1]], [[L, 0], [0, 1]]],
+    Y: [[[0, 0], [0.35, 0.5], [L, 0]], [[0.35, 0.5], [0.35, 1]]],
+    Z: [[[0, 0], [L, 0], [0, 1], [L, 1]]]
+  };
+  var WIDE = { M: 0.85, W: 0.9 };
+  // the person's name (as they asked to be called); without a sign-up the app's own name
+  var WORD = (window.__bxStarName ? window.__bxStarName(profile.chamado) : '') || 'IDRIS';
+  var LETTERS = [], OFFS = [], WIDTHS = [], cursor = 0;
+  WORD.split('').forEach(function (ch) {
+    if (ch === ' ') { cursor += SPACE; return; }
+    if (!GLYPH[ch]) return;
+    OFFS.push(cursor); LETTERS.push(GLYPH[ch]); WIDTHS.push(WIDE[ch] || L);
+    cursor += (WIDE[ch] || L) + GAP;
+  });
+  var WORD_W = cursor - GAP, key = {}, order = 0;
   var star = function (x, y) {
     var id = Math.round(x * 1000) + ':' + Math.round(y * 1000);
     if (key[id] != null) return key[id];
     var X = (x - WORD_W / 2) * K, Y = (y - 0.5) * K;
     // a hidden depth, pushed out along the line of sight so the front view stays exact
     var d = (rnd() * 2 - 1) * 1.25, f = (CAM + d) / CAM;
-    return (key[id] = addNode({ name: true, x: X * f, y: Y * f, z: d, u: x / WORD_W, r: 2.4 + rnd() * 1.3, halo: rnd() < 0.5 ? HALO_V : HALO_B, lit: 1, first: 1e9 }));
+    return (key[id] = addNode({ name: true, ry: y, x: X * f, y: Y * f, z: d, u: x / WORD_W, r: 2.4 + rnd() * 1.3, halo: rnd() < 0.5 ? HALO_V : HALO_B, lit: 1, first: 1e9 }));
   };
+  var byLetter = [];
   LETTERS.forEach(function (strokes, li) {
-    var ox = li * (L + GAP);
+    var ox = OFFS[li]; byLetter[li] = [];
     strokes.forEach(function (pts) {
-      for (var q = 0; q < pts.length - 1; q++) link(star(ox + pts[q][0], pts[q][1]), star(ox + pts[q + 1][0], pts[q + 1][1]), { name: true, order: order++ });
+      for (var q = 0; q < pts.length - 1; q++) {
+        var sa = star(ox + pts[q][0], pts[q][1]), sb = star(ox + pts[q + 1][0], pts[q + 1][1]);
+        byLetter[li].push(sa, sb); link(sa, sb, { name: true, order: order++ });
+      }
     });
   });
   var STROKES = order;
-  var NOVA = star(3 * (L + GAP) + L / 2, 0); // the apex of the A: the star the entrance dives into
+  // the star the entrance dives into: the highest star of a letter a little right of the middle
+  var NOVA = byLetter[Math.min(LETTERS.length - 1, Math.floor(LETTERS.length * 0.6))].reduce(function (b, i) { return nodes[i].ry < nodes[b].ry ? i : b; });
   nodes[NOVA].r = 4.6; nodes[NOVA].halo = HALO_B;
   edges.forEach(function (e) { nodes[e.a].first = Math.min(nodes[e.a].first, e.order); nodes[e.b].first = Math.min(nodes[e.b].first, e.order + 1); });
 
@@ -177,7 +227,7 @@
   var motes = [];
   for (var mi = 0; mi < 46; mi++) motes.push({ a: rnd() * 6.283, r: 0.25 + rnd() * 0.6, s: 0.6 + rnd() * 1.6 });
   // after the bang (after the NASA Goddard animation the owner shared): streaks of matter rushing past,
-  // violet nebula clouds and small galaxies that condense and then dissolve into Zyra's sky
+  // violet nebula clouds and small galaxies that condense and then dissolve into Idris's sky
   var streaks = [], nebulae = [], galaxies = [];
   for (var si = 0; si < (mob ? 110 : 170); si++) streaks.push({ a: rnd() * 6.283, v: 0.35 + rnd() * 0.75, w: 0.5 + rnd() * 1.4, lag: rnd() * 0.3 });
   ['126,64,236', '176,84,230', '86,64,214', '150,70,250', '110,80,230', '190,100,240'].forEach(function (rgb) { nebulae.push({ fx: rnd(), fy: rnd(), r: 0.22 + rnd() * 0.3, rgb: rgb }); });
@@ -301,7 +351,7 @@
 
   var enter = function (withVoice) {
     if (!ready || leaving) return;
-    if (withVoice) { var st = document.getElementById('bx-stage'); if (st) st.click(); } // same tap starts Zyra (audio needs a gesture)
+    if (withVoice) { var st = document.getElementById('bx-stage'); if (st) st.click(); } // same tap starts Idris (audio needs a gesture)
     chime();
     var btn = withVoice ? goBtn : readBtn; btn.classList.add('is-nova'); supernova(btn, true);
     // the button's supernova plays first, then the sky glides and dives into the A's star
@@ -648,4 +698,12 @@
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
+  // replay what the loader reported while the sign-up screen was open
+  queued.forEach(function (c) { window.__intro[c[0]].apply(null, c[1]); });
+  queued = null;
+  };
+  // the sign-up screen (cadastro.js) starts the opening when it is done; with a profile, start now
+  if (document.getElementById('bx-cad')) window.__bootIntro = boot; else boot();
+  var edit = document.getElementById('bx-intro-perfil');
+  if (edit) edit.addEventListener('click', function () { if (window.__bxEditProfile) window.__bxEditProfile(); });
 })();

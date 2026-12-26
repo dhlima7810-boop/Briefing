@@ -82,7 +82,7 @@
   .bx-orb::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .7); opacity: 0; }
   .bx-nospeech .bx-voice-only { display: none !important; }
 
-  /* ---------- Zyra console ---------- */
+  /* ---------- Idris console ---------- */
   .bx-jv { min-width: 0; }
   .bx-console { min-width: 0; margin-top: 8px; border: 1px solid var(--hair); border-radius: 24px; padding: 16px 18px; background: rgba(10, 10, 14, .62); backdrop-filter: blur(8px); }
   .bx-hint { display: flex; align-items: center; gap: 12px; margin-top: 30px; font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 470px; }
@@ -106,7 +106,16 @@
   .bx .bx-btn, .bx .bx-send { color: #fff; } /* beat the generic `.bx button { color: inherit }` so labels on iris stay legible */
   .bx-mic:hover, .bx-send:hover { transform: translateY(-1px); }
   .bx-mic.on { background: var(--saffron); border-color: var(--saffron); color: #000; }
-  .bx-nomic .bx-mic { display: none; }
+  .bx-hands .bx-mic.on { background: #46d39a; border-color: #46d39a; }
+  /* the question box follows the reading: docked at the bottom when the Idris panel is off screen */
+  .bx-dock { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translate(-50%, 24px); width: min(560px, calc(100vw - 24px)); z-index: 60; pointer-events: none; opacity: 0; transition: opacity .25s ease, transform .25s ease; }
+  .bx-dock.on { opacity: 1; transform: translate(-50%, 0); }
+  .bx-dock .bx-ask { pointer-events: auto; margin-top: 8px; padding: 6px; border-radius: 9999px; background: rgba(10, 9, 44, .88); border: 1px solid rgba(169, 139, 255, .35); box-shadow: 0 10px 40px rgba(0, 0, 0, .45), 0 0 30px rgba(128, 82, 255, .18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .bx-dock .bx-mic { width: 46px; height: 46px; background: rgba(128, 82, 255, .22); border-color: rgba(169, 139, 255, .55); }
+  .bx-bubble { pointer-events: auto; display: none; padding: 12px 16px; border-radius: 18px; background: rgba(10, 9, 44, .92); border: 1px solid rgba(169, 139, 255, .35); color: var(--bone); font-size: 15px; line-height: 1.45; box-shadow: 0 10px 40px rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); max-height: 38vh; overflow: auto; }
+  .bx-bubble.on { display: block; }
+  .bx-bubble.live { color: var(--muted); font-style: italic; }
+  .bx-console .bx-bubble { display: none !important; }
   .bx-sugg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .bx-sugg button { border: 1px solid var(--hair); background: none; border-radius: 9999px; padding: 6px 12px; cursor: pointer; font-size: 12px; color: var(--muted); transition: all .2s ease; }
   .bx-sugg button:hover { color: var(--bone); border-color: rgba(255, 255, 255, .3); }
@@ -417,7 +426,7 @@
   .bx-failed::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--saffron); }
 
   /* ---------- reading along ---------- */
-  /* while the briefing is read: what is still ahead stays dim; each block lights up when Zyra reaches it and stays lit */
+  /* while the briefing is read: what is still ahead stays dim; each block lights up when Idris reaches it and stays lit */
   .bx-step, .bx-seg, .bx-sec { transition: opacity .7s ease, box-shadow .7s ease, background-color .7s ease; }
   .bx.bx-reading .bx-sec:not(.bx-reached) { opacity: .22; }
   .bx.bx-reading .bx-seg:not(.bx-now):not(.bx-heard) { opacity: .3; }
@@ -468,10 +477,10 @@
   @keyframes bx-beat { 0%, 100% { box-shadow: 0 0 0 0 currentColor; } 50% { box-shadow: 0 0 0 5px transparent; } }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* the background stays still: nothing on the page moves unless Zyra is talking or the user touches it */
+    /* the background stays still: nothing on the page moves unless Idris is talking or the user touches it */
     .bx-ticker-track { animation: bx-marquee 50s linear infinite; }
     .bx-spark { animation: bx-tri-fall var(--t, 22s) linear var(--delay, 0s) infinite; will-change: transform, opacity; }
-    /* the rings pulse only while Zyra talks */
+    /* the rings pulse only while Idris talks */
     .bx.bx-speaking .bx-orb::after { animation: bx-ring 2.4s ease-out infinite; }
     .bx.bx-speaking .bx-big-orb::before { animation: bx-ring 1.1s ease-out infinite; }
     .bx.bx-speaking .bx-big-orb::after { animation: bx-ring 1.1s ease-out .55s infinite; }
@@ -509,7 +518,7 @@
         <button type="button" data-go="dossie">Dossiê</button>
         <button type="button" data-go="geopolitica">Geopolítica</button>
       </div>
-      <button type="button" class="bx-btn" id="bx-nav-jarvis"><span class="bx-orb"></span>Zyra</button>
+      <button type="button" class="bx-btn" id="bx-nav-jarvis"><span class="bx-orb"></span>Idris</button>
     </nav>
   </div>
 
@@ -525,18 +534,18 @@
           <p class="bx-eyebrow" id="bx-today">Briefing diário</p>
           <h1 class="bx-display">O estado do <span class="bx-rot" id="bx-rot">mundo</span>, antes do seu café.</h1>
           <p class="bx-lead">Clima, mercado, notícias, inteligência artificial, o dossiê de poder e a geopolítica financeira do dia, com o motivo por trás de cada número.</p>
-          <p class="bx-hint"><span class="bx-hint-dot"></span>Toque na constelação. A Zyra te dá bom dia, lê o briefing e responde o que você perguntar.</p>
+          <p class="bx-hint"><span class="bx-hint-dot"></span>Toque na constelação. O Idris te dá bom dia, lê o briefing e responde o que você perguntar.</p>
         </div>
         <div class="bx-jv">
-          <div class="bx-stage" id="bx-stage" role="button" tabindex="0" aria-label="Falar com a Zyra">
+          <div class="bx-stage" id="bx-stage" role="button" tabindex="0" aria-label="Falar com o Idris">
             <canvas id="bx-brain" aria-hidden="true"></canvas>
-            <p class="bx-stage-cta" id="bx-stage-cta">Toque para falar com a Zyra</p>
+            <p class="bx-stage-cta" id="bx-stage-cta">Toque para falar com o Idris</p>
           </div>
 
           <div class="bx-console" id="bx-console">
             <div class="bx-console-top">
               <div class="bx-con-text">
-                <p class="bx-con-name">Zyra <span class="bx-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
+                <p class="bx-con-name">Idris <span class="bx-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
                 <p class="bx-con-status" id="bx-con-status">Toque na constelação ou pergunte algo</p>
               </div>
               <div class="bx-con-ctrl">
@@ -549,12 +558,13 @@
             <div class="bx-chat" id="bx-chat" aria-live="polite"></div>
             <div class="bx-ask">
               <button type="button" class="bx-mic" id="bx-mic" aria-label="Falar"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3" fill="currentColor"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>
-              <input type="text" id="bx-ask-input" placeholder="Pergunte à Zyra…" aria-label="Pergunte à Zyra" autocomplete="off">
+              <input type="text" id="bx-ask-input" placeholder="Pergunte ao Idris…" aria-label="Pergunte ao Idris" autocomplete="off">
               <button type="button" class="bx-send" id="bx-send" aria-label="Enviar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10 L17 3 L13 17 L10 11 Z" fill="currentColor"/></svg></button>
             </div>
             <div class="bx-sugg" id="bx-sugg"></div>
             <div class="bx-con-opts">
               <label>Voz <select id="bx-voice"></select></label>
+              <label>Microfone <select id="bx-micmode"><option value="ptt">Apertar para falar</option><option value="hands">Mãos livres</option></select></label>
               <label>Ritmo <select id="bx-rate"><option value="0.88">Calmo</option><option value="0.96" selected>Natural</option><option value="1.06">Rápido</option></select></label>
             </div>
           </div>
@@ -1065,7 +1075,7 @@
       requestAnimationFrame(frame);
       if (!built) { built = build(); if (!built) return; }
       energy += (target - energy) * 0.05;
-      const live = target > 1 || ptr.on || energy > 1.02; // idle = still picture, it only moves while Zyra talks or listens
+      const live = target > 1 || ptr.on || energy > 1.02; // idle = still picture, it only moves while Idris talks or listens
       if (live) t += 0.016;
       const pulse = 1 + (energy - 1) * 0.06 * Math.sin(t * 6);
       ctx.clearRect(0, 0, W, H);
@@ -1221,7 +1231,7 @@
     if (runs.length === 1 && runs[0][0] === 0 && runs[0][1] === 24) return 'Chuva provável o dia inteiro.';
     return 'Chuva mais provável ' + joinPt(runs.map(([a, b]) => (a === 0 ? 'da 0h' : a === 1 ? 'da 1h' : 'das ' + a + 'h') + (b === 24 ? ' até a meia-noite' : ' às ' + b + 'h'))) + '.';
   };
-  // the same idea, written the way Zyra says it out loud (same words as gen/voz_jarvis.py)
+  // the same idea, written the way Idris says it out loud (same words as gen/voz_jarvis.py)
   const rainSpeech = (hours) => {
     const runs = rainRuns(hours); if (!runs) return '';
     if (!runs.length) return 'Nenhum horário com chuva provável.';
@@ -1291,7 +1301,7 @@
 
   let dayIndex = 0;
   let wxAnimate = false;
-  // while Zyra reads the weather, the card shows the day she is talking about ("hoje", "sábado"…)
+  // while Idris reads the weather, the card shows the day she is talking about ("hoje", "sábado"…)
   const dayInSpeech = (text) => {
     const r = dash.data('weather_r'); if (r.status !== 'ok') return -1;
     const t = ' ' + String(text || '').toLowerCase() + ' ';
@@ -1858,7 +1868,7 @@
     setAiTab(aiTab);
   };
 
-  /* ================= Zyra: the constellation you talk to ================= */
+  /* ================= Idris: the constellation you talk to ================= */
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9%$., ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const jarvis = (() => {
     const synth = window.speechSynthesis;
@@ -1873,10 +1883,10 @@
     const FEMALE = /(luciana|francisca|brenda|elza|giovanna|leila|leticia|letícia|manuela|yara|thalita|maria|raquel|fernanda|vitoria|vitória|joana|catarina|female|femin|google português)/i;
     let voices = [];
     const AC = window.AudioContext || window.webkitAudioContext;
-    // 'alex' files hold Bond (Dheryck's cloned voice, the default); 'dora' is Zyra's female voice
-    const NEURAL_VOICES = [['n:alex', 'Bond'], ['n:dora', 'Zyra · feminina']];
+    // 'caio' = ElevenLabs voice Caio (the default when published); 'alex' files hold James (Dheryck's cloned voice, ex-Bond); 'dora' is the female voice
+    const NEURAL_VOICES = [['n:caio', 'Caio'], ['n:alex', 'James'], ['n:dora', 'Dora · feminina']];
     let picked = null;
-    try { picked = localStorage.getItem('bx-voice2'); } catch (e) { }
+    try { picked = localStorage.getItem('bx-voice3'); } catch (e) { }
     const loadVoices = () => {
       const all = ok ? synth.getVoices().filter((v) => /^pt/i.test(v.lang)) : [];
       const score = (v) => (MALE.test(v.name) ? 100 : FEMALE.test(v.name) ? 0 : 40) + (/natural|neural|online|premium|enhanced/i.test(v.name) ? 20 : 0) + (/pt[-_]BR/i.test(v.lang) ? 10 : 0);
@@ -1884,14 +1894,14 @@
       const keep = voiceSel.value;
       voiceSel.replaceChildren();
       const nr = dash.data('narration'); // neural voices only when today's recorded narration exists
-      const pub = window.__bxVoices; // null on older editions: offer both
-      if (AC && nr.status === 'ok' && nr.data.length) NEURAL_VOICES.filter(([v]) => !pub || pub.includes(v.slice(2))).forEach(([v, l]) => voiceSel.append(new Option(l, v)));
+      const pub = window.__bxVoices || ['alex', 'dora']; // older editions (no meta.voices) had James (alex) and Dora
+      if (AC && nr.status === 'ok' && nr.data.length) NEURAL_VOICES.filter(([v]) => pub.includes(v.slice(2))).forEach(([v, l]) => voiceSel.append(new Option(l, v)));
       voices.forEach((v) => {
         const tag = MALE.test(v.name) ? ' · masculina' : FEMALE.test(v.name) ? ' · feminina' : '';
         voiceSel.append(new Option('Aparelho · ' + v.name.replace(/Microsoft |Google |\(.*?\)| - .*$/g, '').trim() + tag, v.name));
       });
       if (!voiceSel.options.length) voiceSel.append(new Option('Voz padrão do aparelho', ''));
-      // the recorded human voice (Alex/Dora) wins unless the user picked another one by hand
+      // the recorded human voice (Caio/James/Dora) wins unless the user picked another one by hand
       const has = (v) => v && [...voiceSel.options].some((o) => o.value === v);
       voiceSel.value = has(picked) ? picked : voiceSel.options[0].value;
     };
@@ -2088,7 +2098,7 @@
     let saved = null; // where a briefing stopped for a question
     const totalSegs = () => script.reduce((n, s) => n + s.segs.length, 0);
     const doneSegs = () => script.slice(0, si).reduce((n, s) => n + s.segs.length, 0) + gi;
-    let listening = false;
+    let listening = false, hands = false;
     const setUI = () => {
       root.classList.toggle('bx-speaking', mode === 'briefing' && (state === 'playing' || state === 'paused'));
       root.classList.toggle('bx-reading', mode === 'briefing' && (state === 'playing' || state === 'paused'));
@@ -2097,6 +2107,7 @@
         ? '<svg viewBox="0 0 20 20"><rect x="5" y="4" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="11.5" y="4" width="3.5" height="12" rx="1" fill="currentColor"/></svg>'
         : '<svg viewBox="0 0 20 20"><path d="M6 4 L16 10 L6 16 Z" fill="currentColor"/></svg>';
       if (listening) status.textContent = 'Ouvindo… pode falar';
+      else if (hands && state === 'idle') status.textContent = saved ? 'Ouvindo a sua pergunta…' : 'Mãos livres · pode perguntar quando quiser';
       else if (state === 'idle') {
         const v = voice();
         status.textContent = (saved ? 'Briefing pausado · diga "continua" para seguir' : 'Toque na constelação ou pergunte algo') + (!neuralName() && ok && v && !isMale(v) && voices.length ? ' · sem voz masculina neste aparelho' : '');
@@ -2160,7 +2171,8 @@
     let followRaf = 0;
     const trackNeural = (seg, src, buf) => {
       cancelAnimationFrame(followRaf);
-      const marks = sentencesOf(seg.text); const t0 = N.ctx.currentTime; let k = 0; // the first sentence is the block itself
+      const marks = sentencesOf(seg.text); const off = seg._at || 0; const t0 = N.ctx.currentTime - off / (src.playbackRate.value || 1); let k = 0; // the first sentence is the block itself
+      N.pos = () => ({ seg, src, frac: (N.ctx.currentTime - t0) * src.playbackRate.value / (buf.duration || 1), dur: buf.duration || 0, marks });
       if (seg.el && seg.el.id === 'bx-wx' && marks[0]) follow(seg, marks[0].text);
       const tick = () => {
         if (N.src !== src) return;
@@ -2189,9 +2201,11 @@
     };
     const speakPhrase = () => {
       if (state !== 'playing') return;
+      if (mode === 'briefing') lastPos = { script, si, gi, pi, at: 0 };
       const sec = script[si];
       if (!sec) { finish(); return; }
       const seg = sec.segs[gi];
+      if (seg && pi === 0) spoke(seg.text);
       if (!seg) { si++; gi = 0; pi = 0; list = []; setUI(); clearTimeout(timer); timer = setTimeout(speakPhrase, 1100); return; }
       if (pi === 0 && seg.key && neuralName() && !seg.noNeural) { playNeural(seg); return; }
       if (!ok) { voiceFail(); gi++; pi = 0; clearTimeout(timer); timer = setTimeout(speakPhrase, 400); return; }
@@ -2238,18 +2252,22 @@
           if (my !== token || state !== 'playing') return;
           gi++; pi = 0; clearTimeout(timer); timer = setTimeout(speakPhrase, 600);
         };
-        src.start(0); trackNeural(seg, src, buf);
+        const at = Math.min(Math.max(0, seg._at || 0), Math.max(0, (buf.duration || 0) - 0.2));
+        src.start(0, at); trackNeural(seg, src, buf); seg._at = 0;
         const nx = nextSeg(); if (nx && nx.key) getBuffer(nx.key).catch(() => {});
       }).catch(() => { if (my !== token || state !== 'playing') return; seg.noNeural = true; speakPhrase(); });
     };
     const cut = () => { token++; clearTimeout(timer); if (ok) synth.cancel(); stopNeural(); };
     const canTalk = () => ok || !!(neuralName() && N.ctx);
+    let backAfter = false; // set when an answer interrupted the briefing: it resumes when the answer ends
     const finish = () => {
       const was = mode;
       state = 'idle'; token++; stopNeural(); clearNow();
-      if (was === 'briefing') { saved = null; resetReading(); }
+      if (was === 'briefing') { saved = null; lastPos = null; resetReading(); }
       mode = 'briefing';
       setUI();
+      if (was === 'answer' && backAfter && saved) { backAfter = false; clearTimeout(timer); timer = setTimeout(() => { if (state === 'idle' && saved && !listening) resume(); }, 450); }
+      else backAfter = false;
     };
     const play = (sections, m) => {
       cut();
@@ -2259,18 +2277,40 @@
       state = 'playing'; setUI(); speakPhrase();
     };
     const holdBriefing = () => {
-      if (mode === 'briefing' && state !== 'idle') saved = { script, si, gi };
+      if (mode === 'briefing' && state !== 'idle') {
+        saved = { script, si, gi, pi: 0, at: 0 };
+        const seg = script[si] && script[si].segs[gi];
+        try {
+          if (N.src && N.pos) { const p = N.pos(); if (p.src === N.src && p.seg === seg) { let k = 0; while (k + 1 < p.marks.length && p.marks[k + 1].at <= p.frac) k++; saved.at = Math.max(0, p.marks[k].at * p.dur - 0.15); } }
+          else if (seg && seg._at) saved.at = seg._at; // paused: it already knows the second
+          else if (pi > 0) saved.pi = state === 'paused' ? pi : Math.max(0, pi - 1);
+        } catch (e) { }
+      }
       cut();
       state = 'idle'; clearNow();
     };
-    const pause = () => { if (state !== 'playing') return; state = 'paused'; if (N.src) { N.ctx.suspend().catch(() => {}); setUI(); return; } token++; clearTimeout(timer); if (ok) synth.cancel(); setUI(); };
+    let lastPos = null; // the last point of the briefing being read: play goes back there, never to the top
+    const pause = () => {
+      if (state !== 'playing') return;
+      const seg = script[si] && script[si].segs[gi];
+      try { if (N.src && N.pos) { const p = N.pos(); if (p.src === N.src && p.seg === seg) seg._at = Math.max(0, p.frac * p.dur - 0.3); } } catch (e) { }
+      state = 'paused'; token++; clearTimeout(timer); if (ok) synth.cancel(); stopNeural(); // the phrase or second where it stopped stays in pi / seg._at
+      if (mode === 'briefing') lastPos = { script, si, gi, pi, at: seg && seg._at || 0 };
+      setUI();
+    };
     const resume = () => {
       if (mode === 'answer' && state !== 'idle' && saved) { cut(); state = 'idle'; clearNow(); }
-      if (state === 'paused') { state = 'playing'; setUI(); if (N.src) { N.ctx.resume().catch(() => {}); return true; } speakPhrase(); return true; }
-      if (state === 'idle' && saved && canTalk()) { script = saved.script; si = saved.si; gi = saved.gi; pi = 0; list = []; mode = 'briefing'; saved = null; state = 'playing'; setUI(); speakPhrase(); return true; }
+      if (state === 'paused') { state = 'playing'; ensureCtx(); setUI(); speakPhrase(); return true; }
+      if (state === 'idle' && !saved && lastPos && canTalk()) saved = lastPos; // anything that stopped the reading: continue from that point
+      if (state === 'idle' && saved && canTalk()) {
+        script = saved.script; si = saved.si; gi = saved.gi; pi = 0; list = []; mode = 'briefing';
+        const seg = script[si] && script[si].segs[gi];
+        if (seg) { seg._at = saved.at || 0; if (saved.pi && !(seg.key && neuralName() && !seg.noNeural)) { list = phrases(seg.text); pi = Math.min(saved.pi, list.length - 1); focusSeg(seg); } }
+        saved = null; state = 'playing'; setUI(); speakPhrase(); return true;
+      }
       return false;
     };
-    const stop = () => { saved = null; cut(); state = 'idle'; mode = 'briefing'; clearNow(); resetReading(); setUI(); };
+    const stop = () => { saved = null; lastPos = null; backAfter = false; cut(); state = 'idle'; mode = 'briefing'; clearNow(); resetReading(); setUI(); };
     const next = () => {
       if (state === 'idle' || mode !== 'briefing') return;
       cut();
@@ -2299,13 +2339,13 @@
       const b = el('button', 'bx-from');
       b.type = 'button';
       b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4 L16 10 L6 16 Z" fill="currentColor"/></svg>Ouvir daqui';
-      b.setAttribute('aria-label', 'Zyra lê a partir desta parte');
+      b.setAttribute('aria-label', 'Idris lê a partir desta parte');
       b.addEventListener('click', (e) => { e.stopPropagation(); root.classList.add('bx-awake'); unlock(); if (!startAt(lab.closest('.bx-sec'))) say('Esta parte ainda não tem leitura hoje.', null, null); });
       lab.appendChild(b);
     });
     // while the briefing is being read, tapping a block jumps the reading there
     root.addEventListener('click', (e) => {
-      if (mode !== 'briefing' || state === 'idle') return;
+      if (mode !== 'briefing' || state !== 'playing') return;
       const ctl = e.target.closest('a, button, select, input, textarea, label, .bx-tabs');
       if (ctl && !ctl.matches('.bx-acc-head')) return; // tapping a card's header still jumps the reading there
       const blk = e.target.closest('.bx-seg, [data-step]');
@@ -2333,29 +2373,125 @@
     const words = (s) => norm(s).split(' ').filter((w) => w.length > 2 && !STOP.has(w));
     const corpus = () => {
       const C = [];
-      const add = (text, target, key) => { if (text) C.push({ text: String(text), target, key, w: words(text) }); };
+      const add = (text, target, key, head) => { if (text) C.push({ text: String(text), target, key, head, w: words(text) }); };
       const part = (fn) => { try { fn(); } catch (e) { console.error(e); } };
       const m = dash.data('market'), n = dash.data('news'), ai = dash.data('ai_news'), dd = dash.data('dossier'), memo = dash.data('dossier_full'), g = dash.data('geopolitics'), f = dash.data('forces');
       part(() => { if (m.status === 'ok') m.data.forEach((r, i) => add(r.label + ': ' + r.value + ', ' + deltaWords(r) + '. ' + r.why, q('[data-step="m' + i + '"]'), 'm' + i)); });
-      part(() => { if (n.status === 'ok') n.data.forEach((r, i) => add(r.headline + '. ' + r.what + ' Por que importa: ' + r.why, q('[data-step="n' + i + '"]'), 'n' + i)); });
-      part(() => { if (ai.status === 'ok') ai.data.forEach((r, i) => add(r.actor + '. ' + r.headline + '. ' + statusWords(r) + r.summary + ' ' + r.detail + ' Como aplicar: ' + r.apply, q('[data-step="ai' + i + '"]'), 'ai' + i)); });
-      part(() => { if (dd.status === 'ok') dd.data.forEach((r, i) => { add('Bloco ' + r.block + ', ' + r.country + '. ' + r.summary, q('[data-step="d' + i + '"]'), 'd' + i); arr(r.events).forEach((e, j) => add(e.date + '. ' + e.headline + '. ' + e.detail, q('[data-step="d' + i + '"]'), 'd' + i + 'e' + j)); }); });
+      part(() => { if (n.status === 'ok') n.data.forEach((r, i) => add(r.headline + '. ' + r.what + ' Por que importa: ' + r.why, q('[data-step="n' + i + '"]'), 'n' + i, r.headline)); });
+      part(() => { if (ai.status === 'ok') ai.data.forEach((r, i) => add(r.actor + '. ' + r.headline + '. ' + statusWords(r) + r.summary + ' ' + r.detail + ' Como aplicar: ' + r.apply, q('[data-step="ai' + i + '"]'), 'ai' + i, r.headline)); });
+      part(() => { if (dd.status === 'ok') dd.data.forEach((r, i) => { add('Bloco ' + r.block + ', ' + r.country + '. ' + r.summary, q('[data-step="d' + i + '"]'), 'd' + i); arr(r.events).forEach((e, j) => add(e.date + '. ' + e.headline + '. ' + e.detail, q('[data-step="d' + i + '"]'), 'd' + i + 'e' + j, e.headline)); }); });
       part(() => { if (memo.status === 'ok') memo.data.slice().sort((a, b) => a.order - b.order).forEach((r, i) => add(r.title + '. ' + r.body, q('[data-step="c' + i + '"]'), 'c' + i)); });
       part(() => { if (g.status === 'ok') { const r = g.data[0]; add(r.intro, q('#bx-geo-intro'), 'geo_intro'); arr(r.points).forEach((p, i) => add(String(p.heading).replace(/^\d+\.\s*/, '') + '. ' + p.body, q('[data-step="p' + i + '"]'), 'p' + i)); add('A leitura do dia: ' + cleanConcl(r.conclusion), q('#leitura'), 'leitura'); } });
       part(() => { if (f.status === 'ok') f.data.forEach((r) => add(r.front + ' pressiona ' + r.asset + ', que ' + r.effect + '. ' + r.note, q('#bx-fside'), 'forces')); });
       return C;
     };
+    /* ---- finding the exact answer: question type, ready answers of the day, then the one or two sentences that answer it ---- */
+    const intentOf = (n) => /\b(por que|porque|pq|motivo|razao|causa|explica)\b/.test(n) ? 'why'
+      : /\b(quanto|quantos|quantas|valor|preco|cotacao|fechou|fechamento)\b/.test(n) ? 'much'
+      : /\bquem\b/.test(n) ? 'who'
+      : /\b(quando|que dia|data|prazo)\b/.test(n) ? 'when'
+      : /\bonde\b/.test(n) ? 'where'
+      : /\b(afeta|impacto|muda|mudar|para mim|pra mim|me afeta|consequencia|importa|bolso)\b/.test(n) ? 'impact'
+      : /\b(o que|oque|qual|quais|como)\b/.test(n) ? 'what' : '';
+    const INTENT_RE = {
+      why: /(por que importa|porque|por causa|motivo|razao|devido|apos |reflet|puxad|pressionad|diante d|com a |com o |em meio)/,
+      much: /\d/,
+      when: /(\d{1,2}\/\d{1,2}|\d{1,2} de [a-z]+|hoje|ontem|amanha|segunda|terca|quarta|quinta|sexta|sabado|domingo|semana)/,
+      who: /\b[A-Z][a-zà-ú]+ [A-Z][a-zà-ú]+/,
+      impact: /(importa|afeta|significa|impacto|consumidor|bolso|para quem|para o brasil|crédito|credito|preco|juros)/
+    };
+    const near = (w, set) => { if (set.has(w)) return 2; if (w.length < 5) return 0; const a = w.slice(0, 4); for (const t of set) if (t.length >= 5 && t.slice(0, 4) === a) return 1; return 0; };
+    const overlap = (qw, tw) => { const set = tw instanceof Set ? tw : new Set(tw); let sc = 0, x = 0; qw.forEach((w) => { const v = near(w, set); sc += v; if (v === 2) x++; }); return { sc, x }; };
+    const sentencesIn = (t) => (String(t || '').match(/[^.!?]+(?:[.!?]+|$)/g) || [String(t || '')]).map((x) => x.trim()).filter((x) => x.length > 1);
+    // the one or two sentences of a block that answer this question
+    const pickSentences = (text, qw, intent) => {
+      const ss = sentencesIn(text);
+      if (ss.length <= 2) return ss.join(' ');
+      let bi = -1, bs = 0;
+      ss.forEach((x, i) => {
+        let v = overlap(qw, words(x)).sc;
+        const re = INTENT_RE[intent];
+        if (re && re.test(intent === 'who' ? x : norm(x))) v += 1.5;
+        if (v > bs) { bs = v; bi = i; }
+      });
+      if (bi < 0) return ss.slice(0, 2).join(' ');
+      let out = ss[bi];
+      if (bi > 0 && /^(isso|ele|ela|eles|elas|com isso|alem disso|tambem|o movimento|a medida|a decisao|o motivo)\b/.test(norm(out))) out = ss[bi - 1] + ' ' + out;
+      if (ss[bi + 1] && (out.length < 60 || (out.length < 140 && overlap(qw, words(ss[bi + 1])).x > 0))) out += ' ' + ss[bi + 1];
+      return out;
+    };
+    // what is being read right now (the question "e isso?" is about it)
+    const DEIXIS = /\b(isso|disso|nisso|essa|esse|desse|dessa|nessa|nesse|ai|aquilo|ele|ela)\b/;
+    const currentKey = () => { const sv = saved; const sc = sv ? sv.script : script; const a = sv ? sv.si : si, b = sv ? sv.gi : gi; const sg = sc && sc[a] && sc[a].segs[b]; return sg && sg.key || null; };
     const search = (qq) => {
-      const qw = words(qq);
-      if (!qw.length) return null;
+      const qw = words(qq), n = norm(qq), intent = intentOf(n);
+      const ck = currentKey(), deictic = DEIXIS.test(n);
+      if (!qw.length && !(deictic && ck)) return null;
       let best = null, bestS = 0, bestX = 0;
-      corpus().forEach((c) => {
-        let s = 0, x = 0;
-        qw.forEach((w) => { const stem = w.slice(0, Math.max(5, w.length - 2)); if (c.w.includes(w)) { s += 2; x++; } else if (w.length >= 5 && c.w.some((t) => t.startsWith(stem))) s += 1; });
-        if (s > bestS) { bestS = s; best = c; bestX = x; }
+      const C = corpus();
+      C.forEach((c) => {
+        const { sc, x } = overlap(qw, c.w);
+        let v = sc + (ck && c.key === ck ? (deictic ? 3 : 1) : 0);
+        if (v > bestS) { bestS = v; best = c; bestX = x; }
       });
       const need = qw.length >= 3 ? 4 : 2;
-      return bestX >= 1 && bestS >= need ? best : null;
+      if (!(best && (bestX >= 1 || (deictic && best.key === ck)) && bestS >= need)) {
+        if (deictic && ck) { best = C.find((c) => c.key === ck) || null; if (!best) return null; }
+        else return null;
+      }
+      let text = pickSentences(best.text, qw, intent);
+      if (text !== best.text && intent === 'why') {
+        // a reason needs its context: the sentence before, and the headline of the story
+        const ss = sentencesIn(best.text), at = ss.findIndex((x) => text.startsWith(x));
+        if (at > 0 && !INTENT_RE.why.test(norm(text))) text = ss[at - 1].replace(/^Por que importa:\s*/i, '') + ' ' + text;
+        if (best.head && !text.includes(best.head)) text = best.head + '. ' + text;
+      }
+      return { text, target: best.target, key: text === best.text ? best.key : null };
+    };
+    // ready answers written each morning with the briefing (faq.json): the closest question wins
+    const faqAnswer = (raw, min) => {
+      const F = dash.data('faq');
+      if (F.status !== 'ok' || !F.data.length) return null;
+      const n = norm(raw), qw = words(raw), intent = intentOf(n);
+      if (!qw.length) return null;
+      let best = -1, bs = 0;
+      F.data.forEach((r, i) => {
+        [r.q].concat(arr(r.alt)).forEach((ph) => {
+          const pw = words(ph); if (!pw.length) return;
+          const a = overlap(qw, pw), b = overlap(pw, qw);
+          if (!a.x) return;
+          let v = 0.65 * a.sc / (2 * qw.length) + 0.35 * b.sc / (2 * pw.length);
+          const pi2 = intentOf(norm(ph));
+          if (intent && pi2) v += intent === pi2 ? 0.12 : -0.12;
+          if (qw.length >= 3 && a.x < 2) v -= 0.15;
+          if (v > bs) { bs = v; best = i; }
+        });
+      });
+      if (best < 0 || bs < min) return null;
+      const r = F.data[best];
+      const sec = q('#' + r.section);
+      const aw = new Set(words(r.a));
+      let target = sec, ts = 0;
+      if (sec) sec.querySelectorAll('[data-step]').forEach((x) => { const v = overlap(words(x.textContent).slice(0, 120), aw).sc; if (v > ts) { ts = v; target = x; } });
+      return { text: r.a, target, key: 'f' + best };
+    };
+    // "a segunda notícia", "quadro 2", "notícia 3"
+    const ORDW = { primeira: 0, primeiro: 0, segunda: 1, segundo: 1, terceira: 2, terceiro: 2, quarta: 3, quarto: 3, quinta: 4, quinto: 4, '1': 0, '2': 1, '3': 2, '4': 3, '5': 4 };
+    const ordinalAnswer = (raw) => {
+      const n = norm(raw);
+      const m = n.match(/\b(primeir[ao]|segund[ao]|terceir[ao]|quart[ao]|quint[ao])\s+(noticia|manchete|quadro|bloco)/) || n.match(/\b(noticia|manchete|quadro|bloco)\s+(?:numero\s+)?([1-5]|um|dois|tres|quatro|cinco)\b/);
+      if (!m) return null;
+      const NUMW = { um: '1', dois: '2', tres: '3', quatro: '4', cinco: '5' };
+      const tok = ORDW[m[1]] !== undefined ? m[1] : (NUMW[m[2]] || m[2]);
+      const i = ORDW[tok];
+      const isAi = /\b(ia|inteligencia artificial|bastidor)\b/.test(n);
+      const C = corpus();
+      const item = C.find((c) => c.key === (isAi ? 'ai' + i : 'n' + i));
+      if (!item) return null;
+      const rest = words(n.replace(m[0], ' ')).filter((w) => !/^(noticia|manchete|quadro|bloco|internacional|internacionais|mundo|explica|fala|sobre)/.test(w));
+      if (!rest.length) return { text: item.text, target: item.target, key: item.key };
+      const text = pickSentences(item.text, rest, intentOf(n));
+      return { text, target: item.target, key: text === item.text ? item.key : null };
     };
     const DAYS = { domingo: 0, segunda: 1, terca: 2, quarta: 3, quinta: 4, sexta: 5, sabado: 6 };
     const weatherAnswer = (n) => {
@@ -2383,22 +2519,35 @@
       else if (/ibov|bolsa|acoes/.test(n)) i = pick(/ibov/);
       else if (/bitcoin|cripto|btc/.test(n)) i = pick(/btc|bitcoin/);
       else if (/selic|juro|copom/.test(n)) i = pick(/selic/);
-      if (i >= 0) { const r = m.data[i]; return { text: r.label + ': ' + r.value + ', ' + deltaWords(r) + '. ' + r.why, target: q('[data-step="m' + i + '"]'), key: 'm' + i }; }
+      if (i >= 0) {
+        const r = m.data[i], it = intentOf(n), tg = q('[data-step="m' + i + '"]');
+        if (it === 'much') return { text: r.label + ': ' + r.value + ', ' + deltaWords(r) + '. ' + (r.note || ''), target: tg };
+        if (it === 'why') return { text: r.why, target: tg };
+        return { text: r.label + ': ' + r.value + ', ' + deltaWords(r) + '. ' + r.why, target: tg, key: 'm' + i };
+      }
       if (/mercado/.test(n)) return { text: 'O mercado no último fechamento. ' + m.data.map((r) => r.label + ', ' + r.value + ', ' + deltaWords(r)).join('. ') + '. Pergunte sobre qualquer um e eu explico o motivo.', target: q('#mercado'), key: 'list_market' };
       return null;
     };
-    const aiAnswer = (n) => {
+    const aiAnswer = (n, raw) => {
       const ai = dash.data('ai_news');
       if (ai.status !== 'ok') return null;
       const hit = ai.data.findIndex((r) => norm(r.actor).split(' ').some((a) => a.length > 3 && n.includes(a)));
       const wantGossip = /bastidor|fofoca|corredor|rumor|vazou|vazamento/.test(n);
-      if (hit >= 0 && !wantGossip) { const r = ai.data[hit]; return { text: r.headline + '. ' + statusWords(r) + r.summary + ' ' + r.detail + ' Como aplicar: ' + r.apply, target: q('[data-step="ai' + hit + '"]'), key: 'ai' + hit }; }
+      if (hit >= 0 && !wantGossip) {
+        const r = ai.data[hit], full = r.headline + '. ' + statusWords(r) + r.summary + ' ' + r.detail + ' Como aplicar: ' + r.apply;
+        const actorW = new Set(words(r.actor)); const rest = words(raw || n).filter((w) => !actorW.has(w) && !BROAD.test(w) && !/^(ia|lancou|lancamento|novidade)$/.test(w));
+        const it = intentOf(n);
+        if (!rest.length && !it) return { text: full, target: q('[data-step="ai' + hit + '"]'), key: 'ai' + hit };
+        const text = pickSentences(full, rest, it);
+        return { text, target: q('[data-step="ai' + hit + '"]'), key: text === full ? 'ai' + hit : null };
+      }
+      if (words(raw || n).filter((w) => !BROAD.test(w) && !/^(ia|inteligencia|artificial)$/.test(w)).length >= 2) return null; // a specific question: look for the exact sentence
       const kind = wantGossip ? 'Bastidores' : 'Manchete';
       setAiTab(kind);
       const rows = ai.data.filter((r) => r.kind === kind);
       return { text: (wantGossip ? 'Nos bastidores da IA hoje: ' : 'As manchetes de IA hoje: ') + rows.map((r) => r.headline).join('. ') + '. Quer que eu detalhe alguma?', target: q('#ia'), key: wantGossip ? 'list_ai_bas' : 'list_ai_man' };
     };
-    const DEF = /(o que (e|sao|significa|quer dizer)|oque e|que e (o|a|um|uma)|significa|significado|explica|quem e|quem sao|definicao)/;
+    const DEF = /(para que serve|serve para|o que (e|sao|significa|quer dizer|faz)|oque e|que e (o|a|um|uma)|significa|significado|explica|quem e|quem sao|definicao)/;
     const glossAnswer = (n) => {
       const G = dash.data('glossary');
       if (G.status !== 'ok') return null;
@@ -2415,28 +2564,35 @@
       if (!target) target = Array.from(root.querySelectorAll('[data-step]')).find((x) => { const tx = norm(x.textContent); return terms.some((t) => tx.includes(t)); }) || sec;
       return { text: r.text, target, key: 'g' + best };
     };
+    // words that only name a part of the briefing ("as notícias", "a IA"): a question with nothing else asks for the list
+    const BROAD = /^(noticia|noticias|manchete|manchetes|mundo|internacional|internacionais|inteligencia|artificial|bastidores|fofoca|fofocas|corredor|hoje|dia|principais|resumo|lista|todas|quais|novidades|explica|fala|conta)$/;
     const answer = (raw) => {
-      const n = norm(raw);
-      if (/^(para|pare|parar|chega|silencio|cala|stop)\b/.test(n)) return { act: 'stop' };
-      if (/^(pausa|pause|espera|aguarda)\b/.test(n)) return { act: 'pause' };
-      if (/^(continu|retoma|segue|prossig|pode continuar|volta)/.test(n)) return { act: 'resume' };
-      if (/^(proxim|pula|avanca)/.test(n)) return { act: 'next' };
-      if (/^(bom dia|boa tarde|boa noite|ola|oi|e ai|fala zyra|zyra|fala jarvis|jarvis|hey|opa)\b/.test(n) || /(briefing|comec|me atualiza|o que (aconteceu|ta rolando|esta acontecendo)|resumo do dia|le tudo|ler tudo)/.test(n)) return { act: 'briefing' };
-      if (/(dossie completo|capitulo)/.test(n)) return { act: 'from', from: 'dossie-completo' };
+      const n = norm(raw), nw = n.split(' ').length;
+      const short = nw <= 3; // commands are short; "para que serve a Selic?" is a question, not "pare"
+      if (short && /^(para|pare|parar|chega|silencio|cala|stop)\b/.test(n)) return { act: 'stop' };
+      if (short && /^(pausa|pause|espera|aguarda)\b/.test(n)) return { act: 'pause' };
+      if (nw <= 4 && /^(continu|retoma|segue|prossig|pode continuar|volta|pode voltar)/.test(n)) return { act: 'resume' };
+      if (short && /^(proxim|pula|avanca)/.test(n)) return { act: 'next' };
+      if ((nw <= 3 && /^(bom dia|boa tarde|boa noite|ola|oi|e ai|fala idris|idris|fala zyra|zyra|hey|opa)\b/.test(n)) || (nw <= 5 && /(briefing|comeca|comecar|me atualiza|resumo do dia|le tudo|ler tudo)/.test(n))) return { act: 'briefing' };
+      if (nw <= 5 && /(dossie completo|capitulos)/.test(n)) return { act: 'from', from: 'dossie-completo' };
+      const specific = words(raw).filter((w) => !BROAD.test(w));
+      { const o = ordinalAnswer(raw); if (o) return o; }
       if (DEF.test(n)) { const gl = glossAnswer(n); if (gl) return gl; }
-      if (/(clima|tempo|chov|chuva|temperatura|calor|frio|guarda chuva|previsao|graus)/.test(n)) return weatherAnswer(n);
+      { const f = faqAnswer(raw, 0.62); if (f) return f; }
+      if (/(clima|previsao do tempo|o tempo|chov|chuva|temperatura|calor|frio|guarda chuva|previsao|graus)/.test(n)) return weatherAnswer(n);
       const mk = marketAnswer(n); if (mk) return mk;
-      if (/(inteligencia artificial|\bia\b|\bai\b|openai|anthropic|claude|gpt|gemini|deepmind|chatgpt|bastidor|fofoca|corredor|github|revolut|apple|modelo)/.test(n)) { const a = aiAnswer(n); if (a) return a; }
-      if (/(noticias|manchetes|mundo|internacional)/.test(n)) {
+      if (/(inteligencia artificial|\bia\b|openai|anthropic|claude|gpt|gemini|deepmind|chatgpt|bastidor|fofoca|corredor|github|revolut|apple|modelo)/.test(n)) { const a = aiAnswer(n, raw); if (a) return a; }
+      if (!specific.length && /(noticias|manchetes|mundo|internacional)/.test(n)) {
         const ns = dash.data('news');
         if (ns.status === 'ok') return { text: 'As cinco notícias de hoje. ' + ns.data.map((r, i) => (ORD[i] || 'Próxima') + ': ' + r.headline).join('. ') + '. Quer que eu explique alguma?', target: q('#noticias'), key: 'list_news' };
       }
       if (/(mapa de forcas|quem pressiona)/.test(n)) { const f = dash.data('forces'); if (f.status === 'ok') return { text: f.data.map((r) => r.front + ' pressiona ' + r.asset + ', que ' + r.effect).join('. ') + '.', target: q('#forcas'), key: 'forces' }; }
-      if (/(leitura do dia|conclus|resumo final)/.test(n)) { const g = dash.data('geopolitics'); if (g.status === 'ok') return { text: 'A leitura do dia. ' + cleanConcl(g.data[0].conclusion), target: q('#leitura'), key: 'leitura' }; }
-      { const gl = n.split(' ').length <= 4 ? glossAnswer(n) : null; if (gl) return gl; }
+      if (/(leitura do dia|conclusao do dia|resumo final)/.test(n)) { const g = dash.data('geopolitics'); if (g.status === 'ok') return { text: 'A leitura do dia. ' + cleanConcl(g.data[0].conclusion), target: q('#leitura'), key: 'leitura' }; }
+      { const gl = nw <= 4 ? glossAnswer(n) : null; if (gl) return gl; }
+      { const f = faqAnswer(raw, 0.45); if (f) return f; }
       const hit = search(raw);
       if (hit) return { text: hit.text, target: hit.target, key: hit.key };
-      return { text: 'Isso não está no briefing de hoje. Posso explicar os termos que aparecem nele, ou falar de clima, mercado, notícias, inteligência artificial, dossiê ou geopolítica.', key: 'ph_not_found' };
+      return { text: 'Isso não está no briefing de hoje. Posso explicar os termos que aparecem nele, ou falar de clima, mercado, notícias, inteligência artificial, dossiê ou geopolítica.', key: 'ph_not_found', miss: true };
     };
 
     /* Claude as the brain, where this page is allowed to ask it */
@@ -2444,13 +2600,14 @@
     (async () => { try { if (window.claude && typeof window.claude.use === 'function') mind = await window.claude.use('sample'); } catch (e) { mind = null; } })();
     const contextText = () => corpus().map((c) => '- ' + c.text).join('\n').slice(0, 14000);
     const askMind = async (raw) => {
-      const prompt = 'Você é a Zyra, assistente pessoal do Dheryck. Fale em português do Brasil, direto e acolhedor, em no máximo 4 frases curtas, sem listas nem markdown. Responda só com base no briefing de hoje abaixo; se a resposta não estiver nele, diga isso em uma frase.\n\nBRIEFING DE HOJE:\n' + contextText() + '\n\nPERGUNTA: ' + raw;
+      const prompt = 'Você é o Idris, assistente pessoal do Dheryck. Fale em português do Brasil, direto e acolhedor, em no máximo 4 frases curtas, sem listas nem markdown. Responda só com base no briefing de hoje abaixo; se a resposta não estiver nele, diga isso em uma frase.\n\nBRIEFING DE HOJE:\n' + contextText() + '\n\nPERGUNTA: ' + raw;
       const r = await mind(prompt, { cache: false, modelTier: 'quick' });
       return String(r && r.text || '').trim();
     };
 
     const handle = async (raw) => {
-      const text = String(raw || '').trim();
+      let text = String(raw || '').trim();
+      if (/^(idris|ídris|idrys|iris|ei idris|oi idris)[,!.\s]+\S/i.test(text)) text = text.replace(/^(ei |oi )?(idris|ídris|idrys|iris)[,!.\s]+/i, '');
       if (!text) return;
       root.classList.add('bx-awake');
       unlock();
@@ -2459,16 +2616,34 @@
       if (a.act === 'stop') { stop(); say('Tudo bem. Estou aqui quando precisar.', null, 'ph_stop'); return; }
       if (a.act === 'pause') { pause(); return; }
       if (a.act === 'resume') { if (!resume()) say('Não tenho nada pausado. Quer que eu comece o briefing?', null, 'ph_nothing'); return; }
-      if (a.act === 'next') { next(); return; }
+      if (a.act === 'next') { if (state === 'idle' && saved) resume(); next(); return; }
+      if (a.act === 'briefing' && (saved || lastPos) && hands) { // "Idris!" to get attention: wait for the question, then go on
+        showBubble('Pode perguntar.'); clearTimeout(timer); timer = setTimeout(() => { if (state === 'idle' && (saved || lastPos)) resume(); }, 7000); return;
+      }
       if (a.act === 'briefing') { addMsg('jv', greet() + ', Dheryck. Vamos ao briefing.'); startBriefing(); return; }
       if (a.act === 'from') { startBriefing(a.from); return; }
       holdBriefing();
+      let t = a.text, tg = a.target, k = a.key;
       if (mind) {
         status.textContent = 'Pensando…';
-        try { const t = await askMind(text); if (t) { say(t, a.target); return; } } catch (e) { if (e && e.code === 'not_granted') mind = null; }
+        try { const r = await askMind(text); if (r) { t = r; k = null; } } catch (e) { if (e && e.code === 'not_granted') mind = null; }
       }
-      say(a.text, a.target, a.key);
-      if (saved) setTimeout(() => { if (state === 'idle' && saved) setUI(); }, 50);
+      reply(t, tg, k, !!saved);
+    };
+    // the answer; in the middle of the briefing it opens with "Sobre a sua pergunta" and ends with "Voltando ao briefing"
+    const reply = (text, target, key, back) => {
+      addMsg('jv', text);
+      showBubble(text);
+      const seg = (t, kk) => ({ el: null, text: t, key: kk && unit(kk) ? kk : null });
+      const segs = [];
+      if (back) segs.push(seg('Sobre a sua pergunta.', 'ph_sobre'));
+      segs.push({ el: target || null, text, key: key && unit(key) ? key : null });
+      if (back) segs.push(seg('Voltando ao briefing.', 'ph_voltando'));
+      if (!ok && !segs.some((g) => g.key && neuralName())) { if (back) { clearTimeout(timer); timer = setTimeout(() => { if (state === 'idle' && saved) resume(); }, Math.min(9000, 1800 + text.length * 45)); } return; }
+      backAfter = back;
+      play([{ id: 'answer', title: 'Resposta', segs }], 'answer');
+      backAfter = back;
+      if (target) { target.classList.add('bx-now'); setTimeout(() => target.classList.remove('bx-now'), 9000); }
     };
 
     /* ---- the constellation is the way in ---- */
@@ -2485,36 +2660,179 @@
     };
 
     /* ---- microphone ---- */
+    // Chrome (Android, computer), Edge and Safari recognize speech; where they can't, the phone keyboard's own microphone still works
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let rec = null;
-    if (!SR) root.classList.add('bx-nomic');
-    const stopListening = () => { listening = false; micBtn.classList.remove('on'); try { rec && rec.stop(); } catch (e) { } setUI(); };
+    const UA = navigator.userAgent || '';
+    const IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+    let rec = null, recTimer = 0, micWarned = false;
+    const keyboardMic = (why) => {
+      addMsg('jv', why + ' Toque na caixa "Pergunte ao Idris" e use o microfone do teclado do celular: o que você falar vira texto, e eu respondo em voz alta.');
+      showBubble(why + ' Use o microfone do teclado, na caixa de pergunta.');
+      try { input.focus(); } catch (e) { }
+    };
+    const micHelp = (err) => {
+      if (/not-allowed|service-not-allowed/.test(err)) {
+        if (IOS) return keyboardMic('O iPhone não liberou o microfone para mim. Em Ajustes, ative a Siri e o Ditado, e permita o microfone para o Safari.');
+        return keyboardMic('O navegador bloqueou o microfone. Toque no cadeado ao lado do endereço, em Permissões, e libere o Microfone.');
+      }
+      if (err === 'audio-capture') return keyboardMic('Não encontrei um microfone funcionando neste aparelho.');
+      if (err === 'network') return keyboardMic('O reconhecimento de voz precisa de internet, e a conexão falhou.');
+      if (err === 'language-not-supported') return keyboardMic('Este navegador não reconhece fala em português.');
+      if (err === 'no-speech') { addMsg('jv', 'Não ouvi nada. Toque no microfone e fale logo em seguida.'); showBubble('Não ouvi nada. Toque no microfone e fale logo em seguida.'); }
+    };
+    const setMicOn = (on) => { listening = on; root.classList.toggle('bx-listening', on); root.querySelectorAll('.bx-mic').forEach((b) => b.classList.toggle('on', on)); setUI(); };
+    const stopListening = () => { clearTimeout(recTimer); try { rec && rec.stop(); } catch (e) { } setMicOn(false); };
+    // Android repeats the whole sentence in each result ("qual qual é qual é o dólar"): keep the longest version, not the sum
+    const transcriptOf = (results) => {
+      const fin = [], tmp = [];
+      for (let k = 0; k < results.length; k++) { const t = String(results[k][0] && results[k][0].transcript || '').trim(); if (!t) continue; (results[k].isFinal ? fin : tmp).push(t); }
+      const join = (xs) => xs.reduce((acc, t) => { const a = norm(acc), b = norm(t); if (b.startsWith(a)) return t; if (a.startsWith(b) || a.endsWith(b)) return acc; return acc ? acc + ' ' + t : t; }, '');
+      return { fin: join(fin), tmp: join(tmp) };
+    };
     const listen = () => {
-      if (!SR) return;
+      root.classList.add('bx-awake');
       if (listening) { stopListening(); return; }
-      if (state === 'playing') holdBriefing();
+      if (state !== 'idle' || mode === 'answer') holdBriefing();
+      if (!SR) {
+        if (!micWarned) { micWarned = true; keyboardMic(IOS ? 'Aqui o navegador não me deixa ouvir. No iPhone, abra o site no Safari.' : 'Este navegador não reconhece voz. No Android, abra o site no Chrome.'); }
+        else { try { input.focus(); } catch (e) { } }
+        return;
+      }
+      let finalText = '', lastErr = '';
       try {
+        if (N.ctx && N.ctx.state === 'running' && !N.src) N.ctx.suspend().catch(() => {}); // free the audio for the microphone
         rec = new SR();
         rec.lang = 'pt-BR'; rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false;
-        let finalText = '';
         rec.onresult = (e) => {
-          let interim = '';
-          for (let k = e.resultIndex; k < e.results.length; k++) { const t = e.results[k][0].transcript; if (e.results[k].isFinal) finalText += t; else interim += t; }
-          input.value = finalText || interim;
+          const r = transcriptOf(e.results);
+          if (r.fin) finalText = r.fin;
+          input.value = (r.fin + (r.tmp && !norm(r.fin).endsWith(norm(r.tmp)) ? ' ' + r.tmp : '')).trim();
+          if (input.value) showBubble('“' + input.value + '”', true);
+          clearTimeout(recTimer); recTimer = setTimeout(stopListening, 2500); // 2.5 s quiet after speech: done
         };
-        rec.onerror = (e) => {
-          listening = false; micBtn.classList.remove('on');
-          if (e && /not-allowed|service-not-allowed|audio-capture/.test(e.error)) { root.classList.add('bx-nomic'); addMsg('jv', 'Não consegui usar o microfone aqui. Pode digitar a pergunta que eu respondo em voz alta.'); }
-          setUI();
+        rec.onerror = (e) => { lastErr = e && e.error || 'erro'; };
+        rec.onend = () => {
+          clearTimeout(recTimer);
+          const t = (finalText || input.value).trim();
+          input.value = ''; setMicOn(false);
+          if (N.ctx && N.ctx.state === 'suspended' && !N.src) N.ctx.resume().catch(() => {});
+          if (t) { handle(t); return; }
+          if (lastErr && lastErr !== 'aborted') micHelp(lastErr);
+          else if (!lastErr) micHelp('no-speech');
         };
-        rec.onend = () => { const t = finalText.trim(); listening = false; micBtn.classList.remove('on'); input.value = ''; setUI(); if (t) handle(t); };
-        listening = true; micBtn.classList.add('on'); setUI();
+        setMicOn(true);
+        showBubble('Pode falar…', true);
         rec.start();
-      } catch (e) { listening = false; root.classList.add('bx-nomic'); setUI(); }
+        recTimer = setTimeout(stopListening, 9000); // nothing heard in 9 s: stop
+      } catch (e) {
+        setMicOn(false);
+        micHelp(/not-allowed/i.test(String(e && (e.name || e.message))) ? 'not-allowed' : 'audio-capture');
+      }
     };
 
+    /* ---- asking from anywhere: while the reading goes down the page, the question box follows at the bottom ---- */
+    const dock = el('div', 'bx-dock');
+    const bubble = el('div', 'bx-bubble');
+    dock.appendChild(bubble);
+    root.appendChild(dock);
+    const askRow = root.querySelector('.bx-ask'), askHome = askRow.parentNode, askNext = askRow.nextSibling;
+    let bubbleT = 0;
+    function showBubble(text, live) {
+      bubble.textContent = text;
+      bubble.classList.add('on'); bubble.classList.toggle('live', !!live);
+      clearTimeout(bubbleT);
+      if (!live) bubbleT = setTimeout(() => bubble.classList.remove('on'), Math.min(20000, 5000 + String(text).length * 60));
+    }
+    let consoleSeen = true;
+    const placeAsk = () => {
+      const want = root.classList.contains('bx-awake') && !consoleSeen;
+      if (document.activeElement === input) return; // moving a focused box would close the phone keyboard
+      if (want && askRow.parentNode !== dock) { dock.appendChild(askRow); dock.classList.add('on'); }
+      else if (!want && askRow.parentNode === dock) { askHome.insertBefore(askRow, askNext); dock.classList.remove('on'); }
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => { consoleSeen = es[0].isIntersecting; placeAsk(); }, { threshold: 0.15 }).observe(document.getElementById('bx-console'));
+      new MutationObserver(placeAsk).observe(root, { attributes: true, attributeFilter: ['class'] });
+      input.addEventListener('blur', () => setTimeout(placeAsk, 300));
+    }
+
+    /* ---- hands-free: one tap, the microphone stays open, the briefing keeps going and any question cuts in ---- */
+    let micMode = 'ptt', hRec = null, hFails = [], hLast = { t: '', at: 0 }, barged = false;
+    try { micMode = localStorage.getItem('bx-micmode') === 'hands' ? 'hands' : 'ptt'; } catch (e) { }
+    const modeSel = document.getElementById('bx-micmode'); modeSel.value = micMode;
+    const recent = [];
+    function spoke(text) { recent.push({ at: Date.now(), w: words(text) }); while (recent.length > 8) recent.shift(); }
+    // is this just Idris's own voice heard back through the speaker?
+    const echoShare = (text) => {
+      const w = words(text); if (!w.length) return 1;
+      const now = Date.now(), set = new Set();
+      recent.forEach((r) => { if (now - r.at < 90000) r.w.forEach((x) => set.add(x)); });
+      chat.querySelectorAll('.bx-msg.jv').forEach((m, i, all) => { if (i >= all.length - 2) words(m.textContent).forEach((x) => set.add(x)); });
+      return w.filter((x) => near(x, set) > 0).length / w.length;
+    };
+    const userWords = (text) => { const w = words(text); const sh = echoShare(text); return { n: w.length, echo: sh }; };
+    const startHandsRec = () => {
+      if (!hands) return;
+      try {
+        hRec = new SR();
+        hRec.lang = 'pt-BR'; hRec.interimResults = true; hRec.continuous = true; hRec.maxAlternatives = 1;
+        hRec.onresult = (e) => {
+          for (let k = e.resultIndex; k < e.results.length; k++) {
+            const t = String(e.results[k][0] && e.results[k][0].transcript || '').trim();
+            if (!t) continue;
+            const u = userWords(t);
+            if (!e.results[k].isFinal) {
+              // someone is talking over Idris (not his own echo): stop the voice so the question is heard clean
+              if (u.n >= 2 && u.echo < 0.4 && !barged && (state === 'playing')) { barged = true; holdBriefing(); setUI(); }
+              if (u.echo < 0.5) showBubble('“' + t + '”', true);
+              continue;
+            }
+            const n = norm(t), now = Date.now();
+            const dup = (n === hLast.t || hLast.t.startsWith(n) || n.startsWith(hLast.t) && hLast.t.length > 8) && now - hLast.at < 4000;
+            const wasBarged = barged; barged = false;
+            const shortCmd = n.split(' ').length <= 3 && /^(para|pare|pausa|pause|espera|continua|continue|volta|proxim|pula|idris|iris)/.test(n);
+            if (dup || (!shortCmd && (u.echo >= 0.55 || u.n < 1))) { // echo or noise: go back to reading if it was cut for nothing
+              if (wasBarged && state === 'idle' && saved && !listening) resume();
+              continue;
+            }
+            hLast = { t: n, at: now };
+            handle(t);
+          }
+        };
+        hRec.onerror = (e) => {
+          const err = e && e.error || '';
+          if (/not-allowed|service-not-allowed|audio-capture|network|language-not-supported/.test(err)) { stopHands(); micHelp(err); }
+        };
+        hRec.onend = () => {
+          hRec = null;
+          if (!hands) return;
+          const now = Date.now(); hFails = hFails.filter((t) => now - t < 15000); hFails.push(now);
+          if (hFails.length > 6) { stopHands(); addMsg('jv', 'O microfone parou de responder no mãos livres. Toque nele de novo, ou mude para "Apertar para falar".'); return; }
+          setTimeout(startHandsRec, 250); // the browser closes the microphone after a silence: open it again
+        };
+        hRec.start();
+      } catch (e) { stopHands(); micHelp('audio-capture'); }
+    };
+    const startHands = () => {
+      if (!SR) { listen(); return; } // no voice recognition here: same help as the normal microphone
+      hands = true; hFails = []; root.classList.add('bx-hands');
+      root.querySelectorAll('.bx-mic').forEach((b) => b.classList.add('on'));
+      showBubble('Mãos livres ligado. Pode perguntar enquanto eu leio. Com fone de ouvido funciona melhor.');
+      startHandsRec(); setUI();
+    };
+    function stopHands() {
+      hands = false; barged = false; root.classList.remove('bx-hands');
+      root.querySelectorAll('.bx-mic').forEach((b) => b.classList.remove('on'));
+      try { hRec && hRec.abort(); } catch (e) { } hRec = null; setUI();
+    }
+    const micTap = () => { root.classList.add('bx-awake'); if (micMode === 'hands') { if (hands) stopHands(); else startHands(); } else listen(); };
+    modeSel.addEventListener('change', () => {
+      micMode = modeSel.value; try { localStorage.setItem('bx-micmode', micMode); } catch (e) { }
+      if (micMode !== 'hands' && hands) stopHands();
+    });
+
     /* ---- wiring ---- */
-    micBtn.addEventListener('click', listen);
+    micBtn.addEventListener('click', micTap);
     document.getElementById('bx-send').addEventListener('click', () => { const t = input.value; input.value = ''; handle(t); });
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const t = input.value; input.value = ''; handle(t); } });
     pauseBtn.addEventListener('click', () => { if (state === 'playing') pause(); else if (!resume()) wake(); });
@@ -2523,7 +2841,7 @@
     document.getElementById('bx-doc-listen').addEventListener('click', () => { root.classList.add('bx-awake'); startBriefing('dossie-completo'); });
     document.getElementById('bx-nav-jarvis').addEventListener('click', () => { document.getElementById('topo').scrollIntoView({ behavior: 'smooth', block: 'start' }); wake(); });
     voiceSel.addEventListener('change', () => {
-      picked = voiceSel.value; try { localStorage.setItem('bx-voice2', picked); } catch (e) { }
+      picked = voiceSel.value; try { localStorage.setItem('bx-voice3', picked); } catch (e) { }
       script.forEach((x) => x.segs.forEach((g) => { delete g.noNeural; }));
       const nn = neuralName(); if (nn) voiceData(nn);
       if (state === 'playing' || state === 'paused') { cut(); state = 'playing'; pi = 0; speakPhrase(); } else setUI();

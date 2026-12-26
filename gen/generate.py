@@ -62,6 +62,8 @@ SCHEMAS = {
     'ibov_trend': rows(obj({'label': S(), 'date': S(), 'points': N, 'note': S()}), 3, 6),
     'forces': rows(obj({'front': S(), 'asset': S(), 'effect': S(), 'note': S()}), 5, 8),
     'glossary': rows(obj({'term': S(), 'aliases': {'type': 'array', 'items': {'type': 'string'}}, 'section': S(enum=['clima', 'mercado', 'noticias', 'ia', 'dossie', 'geopolitica']), 'text': S()}), 5, 40),
+    # ready answers to the questions people are likely to ask about today's briefing (written at research time)
+    'faq': rows(obj({'q': S(), 'alt': {'type': 'array', 'items': {'type': 'string'}}, 'section': S(enum=['clima', 'mercado', 'noticias', 'ia', 'dossie', 'geopolitica']), 'a': S()}), 5, 80),
 }
 
 # ---------------------------------------------------------------- instructions
@@ -70,7 +72,7 @@ RULES = """REGRAS DE PESQUISA
 - Tudo do dia: mercado = último fechamento disponível, com a data; notícias = últimas 24 a 48 horas. Fato antigo só como contexto e com a data.
 - Nada inventado. Dado não encontrado fica de fora. Gráfico só com pontos verificados.
 - Separe fato de interpretação. Sem previsões de preço e sem recomendação de investimento. Política com tom equilibrado.
-- Os textos serão lidos em voz alta pela Zyra: frases curtas (até 25 palavras), com vírgulas e pontos. Escreva em português do Brasil."""
+- Os textos serão lidos em voz alta pelo Idris: frases curtas (até 25 palavras), com vírgulas e pontos. Escreva em português do Brasil."""
 
 SPEC = {
     'market': 'market — 4 linhas, ids "usd", "ibov", "btc", "selic": id, label ("Dólar (USD/BRL)", "Ibovespa", "Bitcoin", "Selic"), value (texto formatado, ex.: "R$ 5,444", "167.921,80 pts", "US$ 78.404", "13,75% a.a."), delta (ex.: "+1,05%", "-0,75%", "estável"), trend ("up", "down" ou "flat"), note (uma frase com a data do fechamento), why (2 a 4 frases com o motivo do movimento), source.',
@@ -274,12 +276,14 @@ def main():
             errs = check(sets, data)
             if errs: failed.append(g); log(f'[{g}] mock inválido: {errs[:3]}')
             else: results.update(data)
-        gp = os.path.join(a.mock, 'glossary.json')  # optional: terms Zyra can explain
-        if not a.only and os.path.exists(gp):
-            gd = {'glossary': json.load(open(gp, encoding='utf-8'))}
-            errs = check(['glossary'], gd)
-            if errs: failed.append('glossario'); log(f'[glossario] mock inválido: {errs[:3]}')
-            else: results.update(gd)
+        # optional: terms Idris can explain, and ready answers to likely questions
+        for opt, label in (('glossary', 'glossario'), ('faq', 'perguntas')):
+            gp = os.path.join(a.mock, opt + '.json')
+            if not a.only and os.path.exists(gp):
+                gd = {opt: json.load(open(gp, encoding='utf-8'))}
+                errs = check([opt], gd)
+                if errs: failed.append(label); log(f'[{label}] mock inválido: {errs[:3]}')
+                else: results.update(gd)
     else:
         if not os.environ.get('ANTHROPIC_API_KEY'): sys.exit('Falta ANTHROPIC_API_KEY')
         c = client()

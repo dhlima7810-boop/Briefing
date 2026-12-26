@@ -7,7 +7,7 @@ key the dashboard page knows how to highlight.
 
 Usage: python3 voz_jarvis.py <data_dir> <kokoro_dir> <out_dir>
   data_dir   holds weather.json market.json news.json ai_news.json dossier.json
-             dossier_full.json geopolitics.json forces.json glossary.json
+             dossier_full.json geopolitics.json forces.json glossary.json faq.json
   kokoro_dir is the unpacked kokoro-multi-lang-v1_0 model from sherpa-onnx
 Needs: pip install sherpa-onnx soundfile espeakng-loader phonemizer-fork ; ffmpeg on PATH.
 """
@@ -23,7 +23,7 @@ WEEKDAYS = ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'se
 
 # words the Portuguese phonemizer would say wrong, spelled the way a Brazilian says them
 SAY = [
-    (r'\bbriefing\b', 'brífin'), (r'\bBriefing\b', 'Brífin'), (r'\bDheryck\b', 'Dérik'), (r'\bZyra\b', 'Záira'),
+    (r'\bbriefing\b', 'brífin'), (r'\bBriefing\b', 'Brífin'), (r'\bDheryck\b', 'Dérik'), (r'\bZyra\b', 'Záira'), (r'\bIdris\b', 'Ídris'),
     (r'\bOpenAI\b', 'Ópen Ei Ai'), (r'\bChatGPT\b', 'Tchat G P T'), (r'\bGPT\b', 'G P T'),
     (r'\bDeepMind\b', 'Dip Maind'), (r'\bGoogle\b', 'Gúgou'), (r'\bGitHub\b', 'Guit Rãb'),
     (r'\bApple\b', 'Épou'), (r'\bAnthropic\b', 'Ântropic'), (r'\bClaude\b', 'Clód'),
@@ -40,7 +40,7 @@ SAY = [
 ]
 
 # ElevenLabs already says English names right; it only needs these
-SAY_EL = [(r'\bZyra\b', 'Záira'), (r'\bDheryck\b', 'Dérik'), (r'\bIA\b', 'I A'), (r'\bEUA\b', 'Estados Unidos'),
+SAY_EL = [(r'\bZyra\b', 'Záira'), (r'\bIdris\b', 'Ídris'), (r'\bDheryck\b', 'Dérik'), (r'\bIA\b', 'I A'), (r'\bEUA\b', 'Estados Unidos'),
           (r'\bpts\b', 'pontos'), (r'\bp\.p\.', 'pontos percentuais')]
 
 def speakable(s, say=None):
@@ -97,7 +97,7 @@ def status_words(r):
     return f"Segundo {r.get('source', '')}. "
 
 def limpa_leitura(s):
-    """O texto da conclusão às vezes já começa com "Leitura do dia:"; a Zyra fala o rótulo uma vez só."""
+    """O texto da conclusão às vezes já começa com "Leitura do dia:"; o Idris fala o rótulo uma vez só."""
     s = re.sub(r'^\s*(a\s+)?leitura do dia\s*[:.\u2013\u2014-]\s*', '', str(s or ''), flags=re.I)
     return s[:1].upper() + s[1:]
 
@@ -228,6 +228,13 @@ def build_units(d):
         if r.get('text'):
             sec = r.get('section') or 'mercado'
             add(f'g{i}', 'answer', sec, 'Glossário', '#' + sec, str(r['text']))
+    for i, r in enumerate(load(d, 'faq')):
+        if r.get('a'):
+            sec = r.get('section') or 'noticias'
+            add(f'f{i}', 'answer', sec, 'Pergunta', '#' + sec, str(r['a']))
+    # a question asked in the middle of the briefing: answer, then go back to where it stopped
+    add('ph_sobre', 'phrase', 'topo', 'Resposta', '#topo', 'Sobre a sua pergunta.')
+    add('ph_voltando', 'phrase', 'topo', 'Resposta', '#topo', 'Voltando ao briefing.')
     add('ph_stop', 'phrase', 'topo', 'Resposta', '#topo', 'Tudo bem. Estou aqui quando precisar.')
     add('ph_nothing', 'phrase', 'topo', 'Resposta', '#topo', 'Não tenho nada pausado. Quer que eu comece o briefing?')
     return U
@@ -273,13 +280,13 @@ def synth(text, sid, kdir):
 
 BITRATE = os.environ.get('VOZ_BITRATE', '24k')
 
-# ElevenLabs: when ELEVENLABS_API_KEY exists, the female voice (file name 'dora') is Roberta.
-# If any unit fails (no credit, network), the whole voice falls back to Kokoro Dora, so one
-# briefing never mixes two voices.
+# ElevenLabs: when ELEVENLABS_API_KEY exists, the voice 'caio' (files audio/caio/) is narrated by
+# ElevenLabs voice Caio . It is all or nothing: if any unit fails (no credit, network), no Caio
+# files are written today and the page offers only James and Dora (both free). Dora stays Kokoro.
 EL_KEY = os.environ.get('ELEVENLABS_API_KEY', '').strip()
-EL_VOICE = os.environ.get('ELEVENLABS_VOICE', 'RGymW84CSmfVugnA5tvA')     # Roberta, pt-BR
+EL_VOICE = os.environ.get('ELEVENLABS_VOICE', 'Vo3lgHqRkD6mBfAYzAGm')     # Caio - Conversational, Witty, Brazilian
 EL_MODEL = os.environ.get('ELEVENLABS_MODEL', 'eleven_flash_v2_5')
-EL_FOR = 'dora'
+EL_FOR = 'caio'
 
 def el_mp3(text):
     import urllib.request
@@ -312,7 +319,7 @@ def eleven_voice(units):
             if not speakable(u['text'], SAY_EL): continue
             b = el_mp3(u['text']); out.append((u, b, mp3_secs(b)))
     except Exception as e:
-        print(f'::warning::ElevenLabs falhou ({getattr(e, "code", "") or e}); usando a Dora (Kokoro).')
+        print(f'::warning::ElevenLabs falhou ({getattr(e, "code", "") or e}); hoje sem a voz Caio (James e Dora seguem).')
         return None
     print(f'ElevenLabs: {len(out)} trechos, {sum(len(speakable(u["text"], SAY_EL)) for u, _, _ in out)} caracteres')
     return out
@@ -331,7 +338,7 @@ def to_mp3_b64(x, sr):
 def main():
     # VOZ_FILES=1 writes one MP3 per unit in <out_dir>/audio/<voice>/<key>.mp3 (used by the standalone site);
     # otherwise writes voice_<voice>.json with base64 MP3s (used by the claude.ai dashboard).
-    # VOZ_ONLY=alex (or dora) renders just one voice, so two processes can run in parallel.
+    # VOZ_ONLY=alex (or dora, caio) renders just one voice, so two processes can run in parallel.
     data_dir, kdir, out_dir = sys.argv[1], sys.argv[2], sys.argv[3]
     as_files = os.environ.get('VOZ_FILES') == '1'
     only = os.environ.get('VOZ_ONLY')
@@ -339,12 +346,14 @@ def main():
     units = build_units(data_dir)
     json.dump(units, open(os.path.join(out_dir, 'narration.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     print('units:', len(units))
-    for name, sid in VOICES.items():
+    for name, sid in list(VOICES.items()) + [(EL_FOR, None)]:
         if only and name != only: continue
+        el = eleven_voice(units) if name == EL_FOR else None
+        if name == EL_FOR and el is None:
+            print(f'{name}: sem ElevenLabs hoje, nenhum arquivo gravado'); continue
         rows, total = [], 0.0
         adir = os.path.join(out_dir, 'audio', name)
         if as_files: os.makedirs(adir, exist_ok=True)
-        el = eleven_voice(units) if name == EL_FOR else None
         if el is not None:
             for u, b, secs in el:
                 total += secs

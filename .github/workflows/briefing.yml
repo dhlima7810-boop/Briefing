@@ -85,8 +85,9 @@ jobs:
           curl -sSL -o k.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2
           tar xjf k.tar.bz2 && rm k.tar.bz2
 
-      # Primeira publicação só com a Dora (Kokoro, grátis; com o secret ELEVENLABS_API_KEY vira a Roberta).
-      # O Bond (voz clonada do Dheryck) é gerado depois, no job voz-dheryck, e entra numa 2ª publicação.
+      # Primeira publicação com a Dora (Kokoro, grátis) e, se houver o secret ELEVENLABS_API_KEY, o Caio
+      # (voz do ElevenLabs, a padrão). O James (voz clonada do Dheryck) é gerado depois, no job
+      # voz-dheryck, e entra numa 2ª publicação.
       - name: Narrar (Dora)
         id: voz
         continue-on-error: true
@@ -94,7 +95,6 @@ jobs:
           VOZ_FILES: '1'
           VOZ_THREADS: '4'
           VOZ_ONLY: dora
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           mkdir -p /tmp/voz
           python3 gen/voz_jarvis.py site/data kokoro-multi-lang-v1_0 /tmp/voz
@@ -104,6 +104,31 @@ jobs:
           import json
           m = json.load(open('site/data/meta.json', encoding='utf-8')); m['voices'] = ['dora']
           json.dump(m, open('site/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          PY
+
+      # Caio = voz do ElevenLabs (pago). Sem o secret, ou se o saldo acabar, só fica de fora hoje.
+      - name: Narrar (Caio)
+        if: steps.voz.outcome == 'success'
+        continue-on-error: true
+        env:
+          VOZ_FILES: '1'
+          VOZ_ONLY: caio
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          if [ -z "$ELEVENLABS_API_KEY" ]; then echo "Sem ELEVENLABS_API_KEY: hoje sem o Caio."; exit 0; fi
+          mkdir -p /tmp/voz-caio
+          python3 gen/voz_jarvis.py site/data kokoro-multi-lang-v1_0 /tmp/voz-caio
+          python3 - <<'PY'
+          import json, os, shutil
+          src = '/tmp/voz-caio/audio/caio'
+          if not os.path.isdir(src): raise SystemExit(0)
+          keys = {f for f in os.listdir('site/data/audio/dora') if f.endswith('.mp3')}
+          have = {f for f in os.listdir(src) if f.endswith('.mp3')}
+          if keys - have: raise SystemExit(f'Caio incompleto: faltam {len(keys - have)} trechos')
+          shutil.copytree(src, 'site/data/audio/caio')
+          m = json.load(open('site/data/meta.json', encoding='utf-8')); m['voices'] = ['caio', 'dora']
+          json.dump(m, open('site/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          print('Caio:', len(have), 'trechos')
           PY
 
       - name: Aviso se a voz falhou
@@ -138,9 +163,9 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # Bond = voz do Dheryck (F5, clonada de voz/referencia-dheryck.m4a), arquivos audio/alex/.
-  # O site já saiu com a Dora; quando o Bond fica pronto, o mesmo site de hoje é publicado
-  # de novo com os áudios dele, e ele vira a voz padrão.
+  # James = voz do Dheryck (F5, clonada de voz/referencia-dheryck.m4a), arquivos audio/alex/.
+  # O site já saiu com a Dora (e o Caio); quando o James fica pronto, o mesmo site de hoje é publicado
+  # de novo com os áudios dele. Sem o Caio, o James vira a voz padrão.
   # Se algo falhar aqui, o site continua como saiu na primeira publicação.
   voz-dheryck:
     needs: [build, deploy]   # a Dora vai ao ar primeiro (as 20 máquinas ocupam todas as vagas grátis)
@@ -196,7 +221,7 @@ jobs:
           pattern: voz-dheryck-*
           merge-multiple: true
           path: /tmp/alex
-      - name: Colocar o Bond (só se vieram todos os trechos)
+      - name: Colocar o James (só se vieram todos os trechos)
         run: |
           python3 - <<'PY'
           import json, os, shutil, datetime
@@ -207,9 +232,10 @@ jobs:
           shutil.rmtree('site/data/audio/alex', ignore_errors=True); shutil.copytree('/tmp/alex', 'site/data/audio/alex')
           m = json.load(open('site/data/meta.json', encoding='utf-8'))
           m['audio_stamp'] = datetime.datetime.now(datetime.timezone.utc).isoformat()   # o app baixa os áudios novos
-          m['voices'] = ['alex', 'dora']   # agora o Bond aparece (e vira a voz padrão)
+          # agora o James aparece; o Caio (se saiu hoje) continua sendo a voz padrão
+          m['voices'] = (['caio'] if os.path.isdir('site/data/audio/caio') else []) + ['alex', 'dora']
           json.dump(m, open('site/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-          print('Bond:', len(keys), 'trechos')
+          print('James:', len(keys), 'trechos')
           PY
       - uses: actions/upload-pages-artifact@v3
         with:

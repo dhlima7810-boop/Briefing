@@ -62,6 +62,8 @@ SCHEMAS = {
     'ibov_trend': rows(obj({'label': S(), 'date': S(), 'points': N, 'note': S()}), 3, 6),
     'forces': rows(obj({'front': S(), 'asset': S(), 'effect': S(), 'note': S()}), 5, 8),
     'glossary': rows(obj({'term': S(), 'aliases': {'type': 'array', 'items': {'type': 'string'}}, 'section': S(enum=['clima', 'mercado', 'noticias', 'ia', 'dossie', 'geopolitica']), 'text': S()}), 5, 40),
+    # ready answers to the questions people are likely to ask about today's briefing (written at research time)
+    'faq': rows(obj({'q': S(), 'alt': {'type': 'array', 'items': {'type': 'string'}}, 'section': S(enum=['clima', 'mercado', 'noticias', 'ia', 'dossie', 'geopolitica']), 'a': S()}), 5, 80),
 }
 
 # ---------------------------------------------------------------- instructions
@@ -274,12 +276,14 @@ def main():
             errs = check(sets, data)
             if errs: failed.append(g); log(f'[{g}] mock inválido: {errs[:3]}')
             else: results.update(data)
-        gp = os.path.join(a.mock, 'glossary.json')  # optional: terms Idris can explain
-        if not a.only and os.path.exists(gp):
-            gd = {'glossary': json.load(open(gp, encoding='utf-8'))}
-            errs = check(['glossary'], gd)
-            if errs: failed.append('glossario'); log(f'[glossario] mock inválido: {errs[:3]}')
-            else: results.update(gd)
+        # optional: terms Idris can explain, and ready answers to likely questions
+        for opt, label in (('glossary', 'glossario'), ('faq', 'perguntas')):
+            gp = os.path.join(a.mock, opt + '.json')
+            if not a.only and os.path.exists(gp):
+                gd = {opt: json.load(open(gp, encoding='utf-8'))}
+                errs = check([opt], gd)
+                if errs: failed.append(label); log(f'[{label}] mock inválido: {errs[:3]}')
+                else: results.update(gd)
     else:
         if not os.environ.get('ANTHROPIC_API_KEY'): sys.exit('Falta ANTHROPIC_API_KEY')
         c = client()

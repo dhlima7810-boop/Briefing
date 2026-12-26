@@ -7,7 +7,7 @@ key the dashboard page knows how to highlight.
 
 Usage: python3 voz_jarvis.py <data_dir> <kokoro_dir> <out_dir>
   data_dir   holds weather.json market.json news.json ai_news.json dossier.json
-             dossier_full.json geopolitics.json forces.json glossary.json
+             dossier_full.json geopolitics.json forces.json glossary.json faq.json
   kokoro_dir is the unpacked kokoro-multi-lang-v1_0 model from sherpa-onnx
 Needs: pip install sherpa-onnx soundfile espeakng-loader phonemizer-fork ; ffmpeg on PATH.
 """
@@ -228,6 +228,13 @@ def build_units(d):
         if r.get('text'):
             sec = r.get('section') or 'mercado'
             add(f'g{i}', 'answer', sec, 'Glossário', '#' + sec, str(r['text']))
+    for i, r in enumerate(load(d, 'faq')):
+        if r.get('a'):
+            sec = r.get('section') or 'noticias'
+            add(f'f{i}', 'answer', sec, 'Pergunta', '#' + sec, str(r['a']))
+    # a question asked in the middle of the briefing: answer, then go back to where it stopped
+    add('ph_sobre', 'phrase', 'topo', 'Resposta', '#topo', 'Sobre a sua pergunta.')
+    add('ph_voltando', 'phrase', 'topo', 'Resposta', '#topo', 'Voltando ao briefing.')
     add('ph_stop', 'phrase', 'topo', 'Resposta', '#topo', 'Tudo bem. Estou aqui quando precisar.')
     add('ph_nothing', 'phrase', 'topo', 'Resposta', '#topo', 'Não tenho nada pausado. Quer que eu comece o briefing?')
     return U

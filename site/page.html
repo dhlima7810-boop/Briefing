@@ -2198,6 +2198,7 @@
     };
     const speakPhrase = () => {
       if (state !== 'playing') return;
+      if (mode === 'briefing') lastPos = { script, si, gi, pi, at: 0 };
       const sec = script[si];
       if (!sec) { finish(); return; }
       const seg = sec.segs[gi];
@@ -2258,7 +2259,7 @@
     const finish = () => {
       const was = mode;
       state = 'idle'; token++; stopNeural(); clearNow();
-      if (was === 'briefing') { saved = null; resetReading(); }
+      if (was === 'briefing') { saved = null; lastPos = null; resetReading(); }
       mode = 'briefing';
       setUI();
       if (was === 'answer' && backAfter && saved) { backAfter = false; clearTimeout(timer); timer = setTimeout(() => { if (state === 'idle' && saved && !listening) resume(); }, 450); }
@@ -2277,16 +2278,26 @@
         const seg = script[si] && script[si].segs[gi];
         try {
           if (N.src && N.pos) { const p = N.pos(); if (p.src === N.src && p.seg === seg) { let k = 0; while (k + 1 < p.marks.length && p.marks[k + 1].at <= p.frac) k++; saved.at = Math.max(0, p.marks[k].at * p.dur - 0.15); } }
-          else if (pi > 0) saved.pi = Math.max(0, pi - 1);
+          else if (seg && seg._at) saved.at = seg._at; // paused: it already knows the second
+          else if (pi > 0) saved.pi = state === 'paused' ? pi : Math.max(0, pi - 1);
         } catch (e) { }
       }
       cut();
       state = 'idle'; clearNow();
     };
-    const pause = () => { if (state !== 'playing') return; state = 'paused'; if (N.src) { N.ctx.suspend().catch(() => {}); setUI(); return; } token++; clearTimeout(timer); if (ok) synth.cancel(); setUI(); };
+    let lastPos = null; // the last point of the briefing being read: play goes back there, never to the top
+    const pause = () => {
+      if (state !== 'playing') return;
+      const seg = script[si] && script[si].segs[gi];
+      try { if (N.src && N.pos) { const p = N.pos(); if (p.src === N.src && p.seg === seg) seg._at = Math.max(0, p.frac * p.dur - 0.3); } } catch (e) { }
+      state = 'paused'; token++; clearTimeout(timer); if (ok) synth.cancel(); stopNeural(); // the phrase or second where it stopped stays in pi / seg._at
+      if (mode === 'briefing') lastPos = { script, si, gi, pi, at: seg && seg._at || 0 };
+      setUI();
+    };
     const resume = () => {
       if (mode === 'answer' && state !== 'idle' && saved) { cut(); state = 'idle'; clearNow(); }
-      if (state === 'paused') { state = 'playing'; setUI(); if (N.src) { N.ctx.resume().catch(() => {}); return true; } speakPhrase(); return true; }
+      if (state === 'paused') { state = 'playing'; ensureCtx(); setUI(); speakPhrase(); return true; }
+      if (state === 'idle' && !saved && lastPos && canTalk()) saved = lastPos; // anything that stopped the reading: continue from that point
       if (state === 'idle' && saved && canTalk()) {
         script = saved.script; si = saved.si; gi = saved.gi; pi = 0; list = []; mode = 'briefing';
         const seg = script[si] && script[si].segs[gi];
@@ -2295,7 +2306,7 @@
       }
       return false;
     };
-    const stop = () => { saved = null; backAfter = false; cut(); state = 'idle'; mode = 'briefing'; clearNow(); resetReading(); setUI(); };
+    const stop = () => { saved = null; lastPos = null; backAfter = false; cut(); state = 'idle'; mode = 'briefing'; clearNow(); resetReading(); setUI(); };
     const next = () => {
       if (state === 'idle' || mode !== 'briefing') return;
       cut();
@@ -2330,7 +2341,7 @@
     });
     // while the briefing is being read, tapping a block jumps the reading there
     root.addEventListener('click', (e) => {
-      if (mode !== 'briefing' || state === 'idle') return;
+      if (mode !== 'briefing' || state !== 'playing') return;
       const ctl = e.target.closest('a, button, select, input, textarea, label, .bx-tabs');
       if (ctl && !ctl.matches('.bx-acc-head')) return; // tapping a card's header still jumps the reading there
       const blk = e.target.closest('.bx-seg, [data-step]');

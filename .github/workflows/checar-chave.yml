@@ -1,0 +1,21 @@
+name: Checar chave do ElevenLabs
+# Confere, sem gastar créditos e sem mostrar a chave, se o Actions recebe ELEVENLABS_API_KEY e se ela vale.
+on:
+  push:
+    branches: ['claude/project-thread-f917iy']
+  workflow_dispatch:
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checar
+        env:
+          K: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          if [ -z "$K" ]; then echo "RESULTADO: chave VAZIA (o Actions não recebe ELEVENLABS_API_KEY)"; exit 1; fi
+          echo "RESULTADO: chave presente, ${#K} caracteres"
+          code=$(curl -s -o /tmp/r.json -w '%{http_code}' -H "xi-api-key: $K" https://api.elevenlabs.io/v1/user/subscription)
+          echo "ElevenLabs /v1/user/subscription: HTTP $code"
+          python3 -c "import json;d=json.load(open('/tmp/r.json'));print('tier:',d.get('tier'),'| usado:',d.get('character_count'),'| limite:',d.get('character_limit'))" 2>/dev/null || head -c 300 /tmp/r.json
+          code2=$(curl -s -o /tmp/v.json -w '%{http_code}' -H "xi-api-key: $K" https://api.elevenlabs.io/v1/voices/Vo3lgHqRkD6mBfAYzAGm)
+          echo "Voz Caio: HTTP $code2"; [ "$code2" = 200 ] || head -c 300 /tmp/v.json

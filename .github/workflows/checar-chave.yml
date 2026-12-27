@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Checar
         env:
-          K: ${{ secrets.ELEVENLABS_API_KEY }}
+          K: ${{ secrets.ELEVENLABS_API_KEY || secrets.ELEVEN_LABS_API_KEY }}
         run: |
           if [ -z "$K" ]; then echo "RESULTADO: chave VAZIA (o Actions não recebe ELEVENLABS_API_KEY)"; exit 1; fi
           echo "RESULTADO: chave presente, ${#K} caracteres"

@@ -47,6 +47,8 @@
 #bx-cad .cad-go:active { transform: scale(.96); }
 #bx-cad .cad-back { font: 500 14px/1 inherit; font-family: inherit; color: #aeb2d8; background: none; border: 0; padding: 14px 8px; cursor: pointer; }
 #bx-cad .cad-back:hover { color: #fff; }
+#bx-cad button { -webkit-tap-highlight-color: transparent; }
+#bx-cad button:focus:not(:focus-visible) { outline: none; }
 #bx-cad button:focus-visible, #bx-cad .cad-pills button:focus-visible { outline: 2px solid #b9a8ff; outline-offset: 3px; }
 /* the end: everything collapses into one point of light, and the Big Bang is born from it */
 #bx-cad .cad-point { position: fixed; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 4px #fff, 0 0 40px 14px rgba(170, 140, 255, .8); opacity: 0; transform: scale(0); pointer-events: none; }
@@ -60,7 +62,7 @@
 @media (max-width: 759px) {
   #bx-cad form { padding-top: 6vh; }
   #bx-cad .cad-top { padding-left: 20px; padding-right: 20px; }
-  #bx-cad .cad-acts { position: sticky; bottom: 0; padding: 14px 0 max(14px, env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(10, 8, 56, 0), rgba(10, 8, 56, .92) 35%); }
+  #bx-cad .cad-acts { position: sticky; bottom: 0; padding: 14px 0 max(14px, env(safe-area-inset-bottom)); }
   #bx-cad .cad-go { flex: 1 1 auto; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {

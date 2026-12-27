@@ -254,6 +254,8 @@
   .bx-drop { position: absolute; top: -20px; width: 1.5px; height: var(--h, 16px); left: var(--l, 50%); background: linear-gradient(transparent, rgba(160, 200, 255, .85)); border-radius: 2px; }
   .bx-flash { position: absolute; inset: 0; background: rgba(200, 190, 255, .0); pointer-events: none; }
   .bx-bolt { position: absolute; left: 38%; top: 58px; width: 34px; opacity: 0; }
+  .bx-wxcv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .bx-scene.is-live { background: #05051f; }
   .bx-scene-tag { position: absolute; left: 18px; bottom: 14px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .75); }
 
   .bx-wx-when { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
@@ -1207,10 +1209,285 @@
     storm: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.3A3.5 3.5 0 0 0 7 13Z" stroke="#e4e4e6"/><path d="M12.5 14l-2 4h3l-2 4" stroke="#a98bff"/></svg>'
   };
   const LABEL = { sun: 'Céu aberto', partly: 'Sol entre nuvens', cloudy: 'Céu encoberto', rain: 'Chuva', storm: 'Temporal' };
+  // ---- realistic sky (canvas) ----
+  // One canvas per weather card: layered clouds lit from above, a sun with bloom and slow light shafts,
+  // rain in three depths that slants with the wind and splashes at the bottom, lightning for storms.
+  // The loop stops when the card leaves the page and sleeps while it is off screen.
+  const wxSky = (scene, kind) => {
+    const cv = document.createElement('canvas');
+    const ctx = cv.getContext && cv.getContext('2d');
+    if (!ctx) return false;
+    cv.className = 'bx-wxcv';
+    scene.appendChild(cv);
+    const R = Math.random, TAU = Math.PI * 2;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const SKY = {
+      sun: [[0, '#140f33'], [0.45, '#3b2152'], [0.78, '#a0505a'], [1, '#f3a35c']],
+      partly: [[0, '#101a3c'], [0.6, '#2c3a6e'], [1, '#7a7fb4']],
+      cloudy: [[0, '#14182a'], [0.7, '#262c40'], [1, '#3a4058']],
+      rain: [[0, '#0b1224'], [0.6, '#16203a'], [1, '#26324e']],
+      storm: [[0, '#07061a'], [0.6, '#120f2c'], [1, '#1d1a3c']]
+    }[kind];
+    // a cloud is drawn once into its own small canvas: soft puffs, then tinted from bright top to shaded base
+    const cloudSprite = (w, h, top, base, puffs, hi) => {
+      // padded, so puffs near the edge are never cut by the sprite's box
+      const px = w * 0.1, py = h * 0.45, cw = w + px * 2, ch = h + py;
+      const c = document.createElement('canvas');
+      c.width = Math.ceil(cw * dpr); c.height = Math.ceil(ch * dpr);
+      const g = c.getContext('2d'); g.scale(dpr, dpr); g.translate(px, py);
+      g.filter = 'blur(' + Math.max(1, w / 220).toFixed(1) + 'px)';
+      // big soft body first, then small firm puffs along the top edge: the cauliflower outline of a real cumulus
+      const puff = (x, y, r, a, edge) => {
+        const rg = g.createRadialGradient(x, y, 0, x, y, r);
+        rg.addColorStop(0, 'rgba(255,255,255,' + a + ')'); rg.addColorStop(edge, 'rgba(255,255,255,' + (a * 0.8).toFixed(3) + ')'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+      };
+      const tops = [];
+      for (let i = 0; i < puffs; i++) {
+        const u = 0.12 + R() * 0.76;
+        const bulge = 1 - Math.abs(u - 0.5) * 1.25;
+        const r = h * (0.16 + R() * 0.2) * (0.55 + bulge * 0.6);
+        const x = u * w, y = h * 0.68 - R() * bulge * h * 0.3;
+        puff(x, y, r, 0.5, 0.45);
+        tops.push([x, y - r * 0.55, r]);
+      }
+      for (const [x, y, r] of tops) for (let k = 0; k < 3; k++) {
+        const a = R() * Math.PI - Math.PI, rr = r * (0.22 + R() * 0.25);
+        puff(x + Math.cos(a) * r * 0.45, y + Math.sin(a) * r * 0.3, rr, 0.32, 0.35);
+      }
+      // flat, slightly ragged base
+      g.globalCompositeOperation = 'destination-out';
+      const cut = g.createLinearGradient(0, h * 0.78, 0, h);
+      cut.addColorStop(0, 'rgba(0,0,0,0)'); cut.addColorStop(1, 'rgba(0,0,0,1)');
+      g.fillStyle = cut; g.fillRect(-px, h * 0.78, cw, h * 0.22);
+      g.fillStyle = '#000'; g.fillRect(-px, h, cw, 10);
+      g.filter = 'none';
+      g.globalCompositeOperation = 'source-atop';
+      const lg = g.createLinearGradient(0, 0, 0, h);
+      lg.addColorStop(0.15, top); lg.addColorStop(0.85, base);
+      g.fillStyle = lg; g.fillRect(-px, -py, cw, ch);
+      if (hi) { // the side facing the sun catches light
+        const hg = g.createRadialGradient(w * hi[0], h * hi[1], 0, w * hi[0], h * hi[1], w * 0.6);
+        hg.addColorStop(0, hi[2]); hg.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = hg; g.fillRect(-px, -py, cw, ch);
+      }
+      return { c, w: cw, h: ch, ox: px, oy: py };
+    };
+    let W = 0, H = 0, clouds = [], drops = [], splashes = [], motes = [], bolt = null, flash = 0, nextBolt = 2.5 + R() * 3;
+    const sunPos = () => [W * 0.7, kind === 'sun' ? H * 0.5 : H * 0.32];
+    const wind = kind === 'storm' ? 0.32 : 0.16;
+    const setup = () => {
+      clouds = []; drops = []; splashes = []; motes = [];
+      const layer = (n, y0, y1, wMin, wMax, top, base, puffs, speed, alpha, hi) => {
+        for (let i = 0; i < n; i++) {
+          const w = wMin + R() * (wMax - wMin);
+          const s = cloudSprite(w, w * 0.46, top, base, puffs, hi);
+          clouds.push({ s, x: R() * (W + w) - w, y: y0 + R() * (y1 - y0) - (s.h - s.oy) * 0.5, v: speed * (0.7 + R() * 0.6), a: alpha });
+        }
+      };
+      const n = Math.max(1, Math.round(W / 320));
+      if (kind === 'sun') {
+        layer(n + 1, H * 0.18, H * 0.4, 110, 190, 'rgba(255,214,190,.55)', 'rgba(120,70,110,.35)', 14, 5, 0.5, [0.8, 0.9, 'rgba(255,190,120,.6)']);
+        for (let i = 0; i < 46; i++) motes.push({ x: R() * W, y: R() * H, r: 0.5 + R() * 1.3, v: 3 + R() * 7, p: R() * TAU });
+      }
+      if (kind === 'partly') {
+        layer(n + 1, H * 0.15, H * 0.3, 120, 200, 'rgba(225,228,250,.7)', 'rgba(90,96,140,.6)', 20, 6, 0.7, [0.75, 0.2, 'rgba(255,225,170,.45)']);
+        layer(n + 1, H * 0.45, H * 0.7, 180, 300, '#f4f3ff', '#7d82ad', 30, 10, 0.95, [0.8, 0.1, 'rgba(255,230,180,.6)']);
+      }
+      if (kind === 'cloudy') {
+        layer(n + 2, H * 0.05, H * 0.35, 200, 320, '#7b8098', '#3a3e54', 26, 4, 0.8);
+        layer(n + 2, H * 0.4, H * 0.8, 220, 360, '#a9adc0', '#4d5168', 32, 8, 0.95);
+      }
+      if (kind === 'rain' || kind === 'storm') {
+        const st = kind === 'storm';
+        layer(n + 3, -H * 0.05, H * 0.2, 240, 380, st ? '#3a3858' : '#56607a', st ? '#141228' : '#222a3e', 30, 5, 0.95);
+        layer(n + 3, H * 0.15, H * 0.42, 220, 340, st ? '#4a4768' : '#6c758e', st ? '#1a1832' : '#2a3248', 30, 11, 0.95);
+        const count = Math.round(W * (st ? 0.9 : 0.5));
+        for (let i = 0; i < count; i++) drops.push(newDrop(true));
+      }
+    };
+    const newDrop = (anywhere) => {
+      const z = 0.25 + R() * 0.75; // 0.25 far … 1 near
+      return { x: R() * (W + H * wind) - H * wind * 0.2, y: anywhere ? R() * H : -30 - R() * 40, z, v: (kind === 'storm' ? 700 : 520) + z * 700, len: 7 + z * 20 };
+    };
+    const makeBolt = () => {
+      const segs = [];
+      const walk = (x, y, ang, len, depth) => {
+        let px = x, py = y;
+        const steps = 10 + Math.round(R() * 6);
+        for (let i = 0; i < steps && py < H * 0.92; i++) {
+          const nx = px + Math.sin(ang + (R() - 0.5) * 1.1) * len, ny = py + Math.cos(ang) * len * (0.8 + R() * 0.5);
+          segs.push([px, py, nx, ny, depth]);
+          if (depth < 2 && R() < 0.16) walk(nx, ny, ang + (R() < 0.5 ? -1 : 1) * (0.5 + R() * 0.6), len * 0.7, depth + 1);
+          px = nx; py = ny;
+        }
+      };
+      walk(W * (0.25 + R() * 0.5), H * 0.22, (R() - 0.5) * 0.4, H * 0.075, 0);
+      return { segs, t: 0 };
+    };
+    const resize = () => {
+      const w = scene.clientWidth, h = scene.clientHeight;
+      if (!w || !h || (w === W && h === H)) return;
+      W = w; H = h; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      setup();
+    };
+    const draw = (t, dt) => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      SKY.forEach(([o, c]) => sky.addColorStop(o, c));
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+      const [sx, sy] = sunPos();
+      const sunny = kind === 'sun' || kind === 'partly';
+      if (sunny) {
+        ctx.globalCompositeOperation = 'lighter';
+        const big = Math.max(W, H);
+        const pulse = 1 + Math.sin(t * 0.7) * 0.03;
+        const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, big * 0.75 * pulse);
+        halo.addColorStop(0, kind === 'sun' ? 'rgba(255,190,110,.55)' : 'rgba(255,210,150,.35)'); halo.addColorStop(0.25, 'rgba(255,140,90,.16)'); halo.addColorStop(1, 'rgba(255,120,80,0)');
+        ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
+        // slow light shafts turning around the sun
+        ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * 0.025);
+        for (let i = 0; i < 14; i++) {
+          const a = (i / 14) * TAU + Math.sin(i * 7.3) * 0.2;
+          const w = 0.04 + (Math.sin(i * 3.1) + 1) * 0.03;
+          const al = (0.05 + 0.04 * Math.sin(t * 0.6 + i * 1.7)) * (kind === 'sun' ? 1 : 0.6);
+          const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, big);
+          sg.addColorStop(0, 'rgba(255,220,170,' + al.toFixed(3) + ')'); sg.addColorStop(1, 'rgba(255,200,150,0)');
+          ctx.fillStyle = sg; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, big, a - w, a + w); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+        const r0 = Math.min(W, H) * 0.11;
+        const core = ctx.createRadialGradient(sx, sy, 0, sx, sy, r0 * 2.6);
+        core.addColorStop(0, 'rgba(255,255,245,1)'); core.addColorStop(0.32, 'rgba(255,246,214,.95)'); core.addColorStop(0.42, 'rgba(255,200,120,.45)'); core.addColorStop(1, 'rgba(255,150,80,0)');
+        ctx.fillStyle = core; ctx.beginPath(); ctx.arc(sx, sy, r0 * 2.6, 0, TAU); ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      if (kind === 'sun') { // distant hills in the warm haze
+        const hz = ctx.createLinearGradient(0, H * 0.62, 0, H);
+        hz.addColorStop(0, 'rgba(255,170,110,.0)'); hz.addColorStop(1, 'rgba(255,170,110,.18)');
+        ctx.fillStyle = hz; ctx.fillRect(0, H * 0.62, W, H);
+        [[0.86, '#3a2140', 0.9], [0.93, '#1c1028', 1]].forEach(([base, col, amp], k) => {
+          ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, H);
+          const hill = (x) => H * base - (Math.sin(x * 0.011 + k * 2) * 7 + Math.sin(x * 0.027 + k) * 4) * amp;
+          for (let x = 0; x < W; x += 8) ctx.lineTo(x, hill(x));
+          ctx.lineTo(W, hill(W));
+          ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+        });
+      }
+      // lightning lights the sky behind the clouds
+      if (flash > 0) {
+        const fg = ctx.createRadialGradient(bolt ? bolt.segs[0][0] : W / 2, H * 0.25, 0, W / 2, H * 0.25, W * 0.8);
+        fg.addColorStop(0, 'rgba(200,190,255,' + (0.55 * flash).toFixed(3) + ')'); fg.addColorStop(1, 'rgba(120,110,200,0)');
+        ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H);
+      }
+      for (const c of clouds) {
+        c.x += c.v * dt;
+        if (c.x > W + 10) c.x = -c.s.w - 10;
+        ctx.globalAlpha = Math.min(1, c.a + flash * 0.3);
+        ctx.drawImage(c.s.c, c.x - c.s.ox, c.y - c.s.oy, c.s.w, c.s.h);
+      }
+      ctx.globalAlpha = 1;
+      if (flash > 0) { // the cloud deck glows from inside
+        ctx.globalCompositeOperation = 'lighter';
+        const glow = ctx.createLinearGradient(0, 0, 0, H * 0.75);
+        glow.addColorStop(0, 'rgba(170,160,255,' + (0.2 * flash).toFixed(3) + ')'); glow.addColorStop(1, 'rgba(170,160,255,0)');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H * 0.75);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      if (bolt) {
+        bolt.t += dt;
+        const life = bolt.t < 0.09 ? 1 : bolt.t < 0.16 ? 0.25 : bolt.t < 0.26 ? 0.9 : Math.max(0, 1 - (bolt.t - 0.26) / 0.35);
+        ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        for (const pass of [[10, 'rgba(150,130,255,'], [3.2, 'rgba(210,200,255,'], [1.2, 'rgba(255,255,255,']]) {
+          ctx.strokeStyle = pass[1] + (life * (pass[0] > 5 ? 0.25 : 1)).toFixed(3) + ')';
+          for (const s of bolt.segs) { ctx.lineWidth = pass[0] / (1 + s[4] * 1.4); ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(s[2], s[3]); ctx.stroke(); }
+        }
+        ctx.restore();
+        flash = Math.max(flash, life * 0.9);
+        if (bolt.t > 0.65) bolt = null;
+      }
+      if (kind === 'storm') {
+        nextBolt -= dt;
+        if (nextBolt <= 0 && !bolt) { bolt = makeBolt(); nextBolt = 4 + R() * 5; }
+      }
+      flash = Math.max(0, flash - dt * 2.2);
+      if (drops.length) {
+        const ground = H - 4;
+        ctx.lineCap = 'round';
+        for (const d of drops) {
+          const dy = d.v * dt; d.y += dy; d.x -= dy * wind;
+          if (d.y > ground - (1 - d.z) * H * 0.35) { // far drops land higher up, so the rain has depth
+            if (d.z > 0.7 && R() < 0.5) splashes.push({ x: d.x, y: ground - (1 - d.z) * 10, t: 0, z: d.z });
+            Object.assign(d, newDrop(false));
+            continue;
+          }
+          const al = 0.12 + d.z * 0.42 + flash * 0.3;
+          ctx.strokeStyle = 'rgba(190,210,255,' + al.toFixed(3) + ')';
+          ctx.lineWidth = 0.5 + d.z * 1.1;
+          ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + d.len * wind, d.y - d.len); ctx.stroke();
+        }
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const s = splashes[i]; s.t += dt;
+          if (s.t > 0.35) { splashes.splice(i, 1); continue; }
+          const k = s.t / 0.35;
+          ctx.strokeStyle = 'rgba(200,215,255,' + (0.5 * (1 - k)).toFixed(3) + ')'; ctx.lineWidth = 0.8;
+          ctx.beginPath(); ctx.ellipse(s.x, s.y, 2 + k * 9 * s.z, 0.6 + k * 2, 0, 0, TAU); ctx.stroke();
+          ctx.fillStyle = 'rgba(210,225,255,' + (0.6 * (1 - k)).toFixed(3) + ')';
+          for (let j = -1; j <= 1; j += 2) { ctx.beginPath(); ctx.arc(s.x + j * k * 7, s.y - Math.sin(k * Math.PI) * 6, 0.9, 0, TAU); ctx.fill(); }
+        }
+        const mist = ctx.createLinearGradient(0, H * 0.55, 0, H);
+        mist.addColorStop(0, 'rgba(150,165,210,0)'); mist.addColorStop(1, 'rgba(150,165,210,' + (kind === 'storm' ? 0.22 : 0.18) + ')');
+        ctx.fillStyle = mist; ctx.fillRect(0, H * 0.55, W, H * 0.45);
+      }
+      if (motes.length) { // dust floating in the sunlight
+        ctx.globalCompositeOperation = 'lighter';
+        for (const m of motes) {
+          m.y -= m.v * dt; m.x += Math.sin(t * 0.5 + m.p) * 4 * dt;
+          if (m.y < -4) { m.y = H + 4; m.x = R() * W; }
+          const near = Math.max(0, 1 - Math.hypot(m.x - sx, m.y - sy) / (W * 0.6));
+          ctx.fillStyle = 'rgba(255,225,180,' + (0.15 + near * 0.5).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, TAU); ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      if (sunny) { // faint lens ghosts along the line from the sun through the middle
+        ctx.globalCompositeOperation = 'lighter';
+        [[0.55, 9, 'rgba(160,140,255,.10)'], [1.25, 16, 'rgba(255,180,120,.07)'], [1.7, 5, 'rgba(140,200,255,.12)']].forEach(([k, r, c]) => {
+          const gx = sx + (W / 2 - sx) * k, gy = sy + (H / 2 - sy) * k;
+          ctx.fillStyle = c; ctx.beginPath(); ctx.arc(gx, gy, r, 0, TAU); ctx.fill();
+        });
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    };
+    let last = 0, raf = 0, visible = true;
+    const still = reduced();
+    const frame = (now) => {
+      raf = 0;
+      if (!cv.isConnected) return;
+      resize();
+      const t = now / 1000, dt = last ? Math.min(0.05, t - last) : 0.016;
+      last = t;
+      if (W) draw(t, dt);
+      if (!still && visible) raf = requestAnimationFrame(frame);
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        visible = es[es.length - 1].isIntersecting;
+        if (!cv.isConnected) { io.disconnect(); return; }
+        if (visible && !raf && !still) { last = 0; raf = requestAnimationFrame(frame); }
+      });
+      io.observe(scene);
+    }
+    raf = requestAnimationFrame(frame);
+    scene.classList.add('is-live');
+    return true;
+  };
   const buildScene = (kind) => {
     const scene = el('div', 'bx-scene');
     scene.setAttribute('data-kind', kind);
     scene.setAttribute('aria-hidden', 'true');
+    if (wxSky(scene, kind)) { scene.appendChild(el('span', 'bx-scene-tag', LABEL[kind])); return scene; }
     const cloud = (x, y, w, o, fill, ct, cd) => {
       const c = el('span', 'bx-cloud');
       c.style.setProperty('--cx', x); c.style.setProperty('--cy', y + 'px'); c.style.setProperty('--cw', w + 'px');

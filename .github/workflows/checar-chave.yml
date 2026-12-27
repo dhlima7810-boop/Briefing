@@ -15,7 +15,7 @@ jobs:
           if [ -z "$K" ]; then echo "RESULTADO: chave VAZIA (o Actions não recebe ELEVENLABS_API_KEY)"; exit 1; fi
           echo "RESULTADO: chave presente, ${#K} caracteres"
           code=$(curl -s -o /tmp/r.json -w '%{http_code}' -H "xi-api-key: $K" https://api.elevenlabs.io/v1/user/subscription)
-          echo "ElevenLabs /v1/user/subscription: HTTP $code"
-          python3 -c "import json;d=json.load(open('/tmp/r.json'));print('tier:',d.get('tier'),'| usado:',d.get('character_count'),'| limite:',d.get('character_limit'))" 2>/dev/null || head -c 300 /tmp/r.json
-          code2=$(curl -s -o /tmp/v.json -w '%{http_code}' -H "xi-api-key: $K" https://api.elevenlabs.io/v1/voices/Vo3lgHqRkD6mBfAYzAGm)
-          echo "Voz Caio: HTTP $code2"; [ "$code2" = 200 ] || head -c 300 /tmp/v.json
+          echo "ElevenLabs assinatura: HTTP $code"; head -c 300 /tmp/r.json | tr -d '\n'; echo
+          # teste real e minúsculo de voz (2 caracteres, ~1 crédito)
+          code3=$(curl -s -o /tmp/a.mp3 -w '%{http_code}' -H "xi-api-key: $K" -H 'Content-Type: application/json' -d '{"text":"Oi","model_id":"eleven_flash_v2_5"}' https://api.elevenlabs.io/v1/text-to-speech/Vo3lgHqRkD6mBfAYzAGm)
+          echo "Teste de voz Caio: HTTP $code3"; [ "$code3" = 200 ] && echo "RESULTADO: voz OK ($(stat -c%s /tmp/a.mp3) bytes)" || head -c 300 /tmp/a.mp3

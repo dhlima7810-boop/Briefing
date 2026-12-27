@@ -254,6 +254,8 @@
   .bx-drop { position: absolute; top: -20px; width: 1.5px; height: var(--h, 16px); left: var(--l, 50%); background: linear-gradient(transparent, rgba(160, 200, 255, .85)); border-radius: 2px; }
   .bx-flash { position: absolute; inset: 0; background: rgba(200, 190, 255, .0); pointer-events: none; }
   .bx-bolt { position: absolute; left: 38%; top: 58px; width: 34px; opacity: 0; }
+  .bx-wxcv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .bx-scene.is-live { background: #05051f; }
   .bx-scene-tag { position: absolute; left: 18px; bottom: 14px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .75); }
 
   .bx-wx-when { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
@@ -419,7 +421,14 @@
   .bx-chart-title .t { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .bx-chart-title .h { font-size: 12px; color: var(--dim); }
   .bx-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .bx-chart-drop { font-size: 13px; font-weight: 600; color: var(--saffron); margin-bottom: 6px; }
+  .bx-chart { position: relative; }
+  .bx-chart-drop { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--saffron); margin-bottom: 10px;
+    padding: 6px 12px 6px 8px; border-radius: 999px; background: rgba(255, 184, 41, .1); border: 1px solid rgba(255, 184, 41, .28); }
+  .bx-chart-drop .ar { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--saffron); color: #140c2e; font-size: 12px; font-weight: 800; }
+  .bx-chart-drop.is-up { color: var(--mint); background: rgba(52, 201, 163, .1); border-color: rgba(52, 201, 163, .3); }
+  .bx-chart-drop.is-up .ar { background: var(--mint); }
+  .bx-chart .bx-pulse { transform-box: fill-box; transform-origin: center; animation: bx-pulse 2.4s ease-in-out infinite; }
+  @keyframes bx-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: .35; } }
   @media (max-width: 640px) {
     .bx-chartbox { min-height: 0; }
   }
@@ -449,7 +458,20 @@
   .bx-fside .front { font-size: 30px; font-weight: 500; letter-spacing: -0.03em; color: var(--bone); margin-bottom: 20px; }
   .bx-fitem { border-top: 1px solid var(--hair); padding: 16px 0; animation: bx-rise .45s cubic-bezier(.2, .7, .2, 1) both; }
   .bx-fitem .a { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 600; color: var(--bone); margin-bottom: 6px; }
-  .bx-fitem .e { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .bx-fitem .e, .bx-fcard .e { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    padding: 4px 10px 4px 6px; border-radius: 999px; background: currentColor; background: color-mix(in srgb, currentColor 13%, transparent); white-space: nowrap; align-self: center; }
+  .bx-fitem .e i, .bx-fcard .e i { font-style: normal; font-size: 13px; }
+  .bx-fmap.is-list { display: none; }
+  .bx-fside.is-list { display: flex; flex-direction: column; gap: 12px; }
+  .bx-fcard { position: relative; padding: 16px 16px 16px 34px; border-radius: 16px; background: rgba(12, 11, 48, .55); border: 1px solid var(--hair);
+    animation: bx-rise .45s cubic-bezier(.2, .7, .2, 1) both; overflow: hidden; }
+  .bx-fcard .rail { position: absolute; left: 16px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: linear-gradient(var(--iris), currentColor); }
+  .bx-fcard .rail::before { content: ''; position: absolute; left: -4px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--iris); }
+  .bx-fcard .rail::after { content: ''; position: absolute; left: -4px; bottom: -6px; border: 5px solid transparent; border-top: 7px solid currentColor; border-bottom: 0; }
+  .bx-fcard .fr { font-size: 14px; line-height: 1.4; color: var(--muted); margin-bottom: 10px; }
+  .bx-fcard .as { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .bx-fcard .as .n { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--bone); line-height: 1.25; }
+  .bx-fcard .nt { font-size: 15px; line-height: 1.5; color: var(--text); }
   .bx-fitem p { font-size: 15px; line-height: 1.55; color: var(--text); }
   .bx-concl { margin-top: 110px; padding-bottom: 50px; }
   .bx-concl-text { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.6vw, 50px); line-height: 1.22; letter-spacing: -0.015em; color: var(--bone); max-width: 1080px; }
@@ -1207,10 +1229,285 @@
     storm: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.3A3.5 3.5 0 0 0 7 13Z" stroke="#e4e4e6"/><path d="M12.5 14l-2 4h3l-2 4" stroke="#a98bff"/></svg>'
   };
   const LABEL = { sun: 'Céu aberto', partly: 'Sol entre nuvens', cloudy: 'Céu encoberto', rain: 'Chuva', storm: 'Temporal' };
+  // ---- realistic sky (canvas) ----
+  // One canvas per weather card: layered clouds lit from above, a sun with bloom and slow light shafts,
+  // rain in three depths that slants with the wind and splashes at the bottom, lightning for storms.
+  // The loop stops when the card leaves the page and sleeps while it is off screen.
+  const wxSky = (scene, kind) => {
+    const cv = document.createElement('canvas');
+    const ctx = cv.getContext && cv.getContext('2d');
+    if (!ctx) return false;
+    cv.className = 'bx-wxcv';
+    scene.appendChild(cv);
+    const R = Math.random, TAU = Math.PI * 2;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const SKY = {
+      sun: [[0, '#140f33'], [0.45, '#3b2152'], [0.78, '#a0505a'], [1, '#f3a35c']],
+      partly: [[0, '#101a3c'], [0.6, '#2c3a6e'], [1, '#7a7fb4']],
+      cloudy: [[0, '#14182a'], [0.7, '#262c40'], [1, '#3a4058']],
+      rain: [[0, '#0b1224'], [0.6, '#16203a'], [1, '#26324e']],
+      storm: [[0, '#07061a'], [0.6, '#120f2c'], [1, '#1d1a3c']]
+    }[kind];
+    // a cloud is drawn once into its own small canvas: soft puffs, then tinted from bright top to shaded base
+    const cloudSprite = (w, h, top, base, puffs, hi) => {
+      // padded, so puffs near the edge are never cut by the sprite's box
+      const px = w * 0.1, py = h * 0.45, cw = w + px * 2, ch = h + py;
+      const c = document.createElement('canvas');
+      c.width = Math.ceil(cw * dpr); c.height = Math.ceil(ch * dpr);
+      const g = c.getContext('2d'); g.scale(dpr, dpr); g.translate(px, py);
+      g.filter = 'blur(' + Math.max(1, w / 220).toFixed(1) + 'px)';
+      // big soft body first, then small firm puffs along the top edge: the cauliflower outline of a real cumulus
+      const puff = (x, y, r, a, edge) => {
+        const rg = g.createRadialGradient(x, y, 0, x, y, r);
+        rg.addColorStop(0, 'rgba(255,255,255,' + a + ')'); rg.addColorStop(edge, 'rgba(255,255,255,' + (a * 0.8).toFixed(3) + ')'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+      };
+      const tops = [];
+      for (let i = 0; i < puffs; i++) {
+        const u = 0.12 + R() * 0.76;
+        const bulge = 1 - Math.abs(u - 0.5) * 1.25;
+        const r = h * (0.16 + R() * 0.2) * (0.55 + bulge * 0.6);
+        const x = u * w, y = h * 0.68 - R() * bulge * h * 0.3;
+        puff(x, y, r, 0.5, 0.45);
+        tops.push([x, y - r * 0.55, r]);
+      }
+      for (const [x, y, r] of tops) for (let k = 0; k < 3; k++) {
+        const a = R() * Math.PI - Math.PI, rr = r * (0.22 + R() * 0.25);
+        puff(x + Math.cos(a) * r * 0.45, y + Math.sin(a) * r * 0.3, rr, 0.32, 0.35);
+      }
+      // flat, slightly ragged base
+      g.globalCompositeOperation = 'destination-out';
+      const cut = g.createLinearGradient(0, h * 0.78, 0, h);
+      cut.addColorStop(0, 'rgba(0,0,0,0)'); cut.addColorStop(1, 'rgba(0,0,0,1)');
+      g.fillStyle = cut; g.fillRect(-px, h * 0.78, cw, h * 0.22);
+      g.fillStyle = '#000'; g.fillRect(-px, h, cw, 10);
+      g.filter = 'none';
+      g.globalCompositeOperation = 'source-atop';
+      const lg = g.createLinearGradient(0, 0, 0, h);
+      lg.addColorStop(0.15, top); lg.addColorStop(0.85, base);
+      g.fillStyle = lg; g.fillRect(-px, -py, cw, ch);
+      if (hi) { // the side facing the sun catches light
+        const hg = g.createRadialGradient(w * hi[0], h * hi[1], 0, w * hi[0], h * hi[1], w * 0.6);
+        hg.addColorStop(0, hi[2]); hg.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = hg; g.fillRect(-px, -py, cw, ch);
+      }
+      return { c, w: cw, h: ch, ox: px, oy: py };
+    };
+    let W = 0, H = 0, clouds = [], drops = [], splashes = [], motes = [], bolt = null, flash = 0, nextBolt = 2.5 + R() * 3;
+    const sunPos = () => [W * 0.7, kind === 'sun' ? H * 0.5 : H * 0.32];
+    const wind = kind === 'storm' ? 0.32 : 0.16;
+    const setup = () => {
+      clouds = []; drops = []; splashes = []; motes = [];
+      const layer = (n, y0, y1, wMin, wMax, top, base, puffs, speed, alpha, hi) => {
+        for (let i = 0; i < n; i++) {
+          const w = wMin + R() * (wMax - wMin);
+          const s = cloudSprite(w, w * 0.46, top, base, puffs, hi);
+          clouds.push({ s, x: R() * (W + w) - w, y: y0 + R() * (y1 - y0) - (s.h - s.oy) * 0.5, v: speed * (0.7 + R() * 0.6), a: alpha });
+        }
+      };
+      const n = Math.max(1, Math.round(W / 320));
+      if (kind === 'sun') {
+        layer(n + 1, H * 0.18, H * 0.4, 110, 190, 'rgba(255,214,190,.55)', 'rgba(120,70,110,.35)', 14, 5, 0.5, [0.8, 0.9, 'rgba(255,190,120,.6)']);
+        for (let i = 0; i < 46; i++) motes.push({ x: R() * W, y: R() * H, r: 0.5 + R() * 1.3, v: 3 + R() * 7, p: R() * TAU });
+      }
+      if (kind === 'partly') {
+        layer(n + 1, H * 0.15, H * 0.3, 120, 200, 'rgba(225,228,250,.7)', 'rgba(90,96,140,.6)', 20, 6, 0.7, [0.75, 0.2, 'rgba(255,225,170,.45)']);
+        layer(n + 1, H * 0.45, H * 0.7, 180, 300, '#f4f3ff', '#7d82ad', 30, 10, 0.95, [0.8, 0.1, 'rgba(255,230,180,.6)']);
+      }
+      if (kind === 'cloudy') {
+        layer(n + 2, H * 0.05, H * 0.35, 200, 320, '#7b8098', '#3a3e54', 26, 4, 0.8);
+        layer(n + 2, H * 0.4, H * 0.8, 220, 360, '#a9adc0', '#4d5168', 32, 8, 0.95);
+      }
+      if (kind === 'rain' || kind === 'storm') {
+        const st = kind === 'storm';
+        layer(n + 3, -H * 0.05, H * 0.2, 240, 380, st ? '#3a3858' : '#56607a', st ? '#141228' : '#222a3e', 30, 5, 0.95);
+        layer(n + 3, H * 0.15, H * 0.42, 220, 340, st ? '#4a4768' : '#6c758e', st ? '#1a1832' : '#2a3248', 30, 11, 0.95);
+        const count = Math.round(W * (st ? 0.9 : 0.5));
+        for (let i = 0; i < count; i++) drops.push(newDrop(true));
+      }
+    };
+    const newDrop = (anywhere) => {
+      const z = 0.25 + R() * 0.75; // 0.25 far … 1 near
+      return { x: R() * (W + H * wind) - H * wind * 0.2, y: anywhere ? R() * H : -30 - R() * 40, z, v: (kind === 'storm' ? 700 : 520) + z * 700, len: 7 + z * 20 };
+    };
+    const makeBolt = () => {
+      const segs = [];
+      const walk = (x, y, ang, len, depth) => {
+        let px = x, py = y;
+        const steps = 10 + Math.round(R() * 6);
+        for (let i = 0; i < steps && py < H * 0.92; i++) {
+          const nx = px + Math.sin(ang + (R() - 0.5) * 1.1) * len, ny = py + Math.cos(ang) * len * (0.8 + R() * 0.5);
+          segs.push([px, py, nx, ny, depth]);
+          if (depth < 2 && R() < 0.16) walk(nx, ny, ang + (R() < 0.5 ? -1 : 1) * (0.5 + R() * 0.6), len * 0.7, depth + 1);
+          px = nx; py = ny;
+        }
+      };
+      walk(W * (0.25 + R() * 0.5), H * 0.22, (R() - 0.5) * 0.4, H * 0.075, 0);
+      return { segs, t: 0 };
+    };
+    const resize = () => {
+      const w = scene.clientWidth, h = scene.clientHeight;
+      if (!w || !h || (w === W && h === H)) return;
+      W = w; H = h; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      setup();
+    };
+    const draw = (t, dt) => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      SKY.forEach(([o, c]) => sky.addColorStop(o, c));
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+      const [sx, sy] = sunPos();
+      const sunny = kind === 'sun' || kind === 'partly';
+      if (sunny) {
+        ctx.globalCompositeOperation = 'lighter';
+        const big = Math.max(W, H);
+        const pulse = 1 + Math.sin(t * 0.7) * 0.03;
+        const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, big * 0.75 * pulse);
+        halo.addColorStop(0, kind === 'sun' ? 'rgba(255,190,110,.55)' : 'rgba(255,210,150,.35)'); halo.addColorStop(0.25, 'rgba(255,140,90,.16)'); halo.addColorStop(1, 'rgba(255,120,80,0)');
+        ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
+        // slow light shafts turning around the sun
+        ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * 0.025);
+        for (let i = 0; i < 14; i++) {
+          const a = (i / 14) * TAU + Math.sin(i * 7.3) * 0.2;
+          const w = 0.04 + (Math.sin(i * 3.1) + 1) * 0.03;
+          const al = (0.05 + 0.04 * Math.sin(t * 0.6 + i * 1.7)) * (kind === 'sun' ? 1 : 0.6);
+          const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, big);
+          sg.addColorStop(0, 'rgba(255,220,170,' + al.toFixed(3) + ')'); sg.addColorStop(1, 'rgba(255,200,150,0)');
+          ctx.fillStyle = sg; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, big, a - w, a + w); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+        const r0 = Math.min(W, H) * 0.11;
+        const core = ctx.createRadialGradient(sx, sy, 0, sx, sy, r0 * 2.6);
+        core.addColorStop(0, 'rgba(255,255,245,1)'); core.addColorStop(0.32, 'rgba(255,246,214,.95)'); core.addColorStop(0.42, 'rgba(255,200,120,.45)'); core.addColorStop(1, 'rgba(255,150,80,0)');
+        ctx.fillStyle = core; ctx.beginPath(); ctx.arc(sx, sy, r0 * 2.6, 0, TAU); ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      if (kind === 'sun') { // distant hills in the warm haze
+        const hz = ctx.createLinearGradient(0, H * 0.62, 0, H);
+        hz.addColorStop(0, 'rgba(255,170,110,.0)'); hz.addColorStop(1, 'rgba(255,170,110,.18)');
+        ctx.fillStyle = hz; ctx.fillRect(0, H * 0.62, W, H);
+        [[0.86, '#3a2140', 0.9], [0.93, '#1c1028', 1]].forEach(([base, col, amp], k) => {
+          ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, H);
+          const hill = (x) => H * base - (Math.sin(x * 0.011 + k * 2) * 7 + Math.sin(x * 0.027 + k) * 4) * amp;
+          for (let x = 0; x < W; x += 8) ctx.lineTo(x, hill(x));
+          ctx.lineTo(W, hill(W));
+          ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+        });
+      }
+      // lightning lights the sky behind the clouds
+      if (flash > 0) {
+        const fg = ctx.createRadialGradient(bolt ? bolt.segs[0][0] : W / 2, H * 0.25, 0, W / 2, H * 0.25, W * 0.8);
+        fg.addColorStop(0, 'rgba(200,190,255,' + (0.55 * flash).toFixed(3) + ')'); fg.addColorStop(1, 'rgba(120,110,200,0)');
+        ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H);
+      }
+      for (const c of clouds) {
+        c.x += c.v * dt;
+        if (c.x > W + 10) c.x = -c.s.w - 10;
+        ctx.globalAlpha = Math.min(1, c.a + flash * 0.3);
+        ctx.drawImage(c.s.c, c.x - c.s.ox, c.y - c.s.oy, c.s.w, c.s.h);
+      }
+      ctx.globalAlpha = 1;
+      if (flash > 0) { // the cloud deck glows from inside
+        ctx.globalCompositeOperation = 'lighter';
+        const glow = ctx.createLinearGradient(0, 0, 0, H * 0.75);
+        glow.addColorStop(0, 'rgba(170,160,255,' + (0.2 * flash).toFixed(3) + ')'); glow.addColorStop(1, 'rgba(170,160,255,0)');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H * 0.75);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      if (bolt) {
+        bolt.t += dt;
+        const life = bolt.t < 0.09 ? 1 : bolt.t < 0.16 ? 0.25 : bolt.t < 0.26 ? 0.9 : Math.max(0, 1 - (bolt.t - 0.26) / 0.35);
+        ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        for (const pass of [[10, 'rgba(150,130,255,'], [3.2, 'rgba(210,200,255,'], [1.2, 'rgba(255,255,255,']]) {
+          ctx.strokeStyle = pass[1] + (life * (pass[0] > 5 ? 0.25 : 1)).toFixed(3) + ')';
+          for (const s of bolt.segs) { ctx.lineWidth = pass[0] / (1 + s[4] * 1.4); ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(s[2], s[3]); ctx.stroke(); }
+        }
+        ctx.restore();
+        flash = Math.max(flash, life * 0.9);
+        if (bolt.t > 0.65) bolt = null;
+      }
+      if (kind === 'storm') {
+        nextBolt -= dt;
+        if (nextBolt <= 0 && !bolt) { bolt = makeBolt(); nextBolt = 4 + R() * 5; }
+      }
+      flash = Math.max(0, flash - dt * 2.2);
+      if (drops.length) {
+        const ground = H - 4;
+        ctx.lineCap = 'round';
+        for (const d of drops) {
+          const dy = d.v * dt; d.y += dy; d.x -= dy * wind;
+          if (d.y > ground - (1 - d.z) * H * 0.35) { // far drops land higher up, so the rain has depth
+            if (d.z > 0.7 && R() < 0.5) splashes.push({ x: d.x, y: ground - (1 - d.z) * 10, t: 0, z: d.z });
+            Object.assign(d, newDrop(false));
+            continue;
+          }
+          const al = 0.12 + d.z * 0.42 + flash * 0.3;
+          ctx.strokeStyle = 'rgba(190,210,255,' + al.toFixed(3) + ')';
+          ctx.lineWidth = 0.5 + d.z * 1.1;
+          ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + d.len * wind, d.y - d.len); ctx.stroke();
+        }
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const s = splashes[i]; s.t += dt;
+          if (s.t > 0.35) { splashes.splice(i, 1); continue; }
+          const k = s.t / 0.35;
+          ctx.strokeStyle = 'rgba(200,215,255,' + (0.5 * (1 - k)).toFixed(3) + ')'; ctx.lineWidth = 0.8;
+          ctx.beginPath(); ctx.ellipse(s.x, s.y, 2 + k * 9 * s.z, 0.6 + k * 2, 0, 0, TAU); ctx.stroke();
+          ctx.fillStyle = 'rgba(210,225,255,' + (0.6 * (1 - k)).toFixed(3) + ')';
+          for (let j = -1; j <= 1; j += 2) { ctx.beginPath(); ctx.arc(s.x + j * k * 7, s.y - Math.sin(k * Math.PI) * 6, 0.9, 0, TAU); ctx.fill(); }
+        }
+        const mist = ctx.createLinearGradient(0, H * 0.55, 0, H);
+        mist.addColorStop(0, 'rgba(150,165,210,0)'); mist.addColorStop(1, 'rgba(150,165,210,' + (kind === 'storm' ? 0.22 : 0.18) + ')');
+        ctx.fillStyle = mist; ctx.fillRect(0, H * 0.55, W, H * 0.45);
+      }
+      if (motes.length) { // dust floating in the sunlight
+        ctx.globalCompositeOperation = 'lighter';
+        for (const m of motes) {
+          m.y -= m.v * dt; m.x += Math.sin(t * 0.5 + m.p) * 4 * dt;
+          if (m.y < -4) { m.y = H + 4; m.x = R() * W; }
+          const near = Math.max(0, 1 - Math.hypot(m.x - sx, m.y - sy) / (W * 0.6));
+          ctx.fillStyle = 'rgba(255,225,180,' + (0.15 + near * 0.5).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, TAU); ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      if (sunny) { // faint lens ghosts along the line from the sun through the middle
+        ctx.globalCompositeOperation = 'lighter';
+        [[0.55, 9, 'rgba(160,140,255,.10)'], [1.25, 16, 'rgba(255,180,120,.07)'], [1.7, 5, 'rgba(140,200,255,.12)']].forEach(([k, r, c]) => {
+          const gx = sx + (W / 2 - sx) * k, gy = sy + (H / 2 - sy) * k;
+          ctx.fillStyle = c; ctx.beginPath(); ctx.arc(gx, gy, r, 0, TAU); ctx.fill();
+        });
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    };
+    let last = 0, raf = 0, visible = true;
+    const still = reduced();
+    const frame = (now) => {
+      raf = 0;
+      if (!cv.isConnected) return;
+      resize();
+      const t = now / 1000, dt = last ? Math.min(0.05, t - last) : 0.016;
+      last = t;
+      if (W) draw(t, dt);
+      if (!still && visible) raf = requestAnimationFrame(frame);
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        visible = es[es.length - 1].isIntersecting;
+        if (!cv.isConnected) { io.disconnect(); return; }
+        if (visible && !raf && !still) { last = 0; raf = requestAnimationFrame(frame); }
+      });
+      io.observe(scene);
+    }
+    raf = requestAnimationFrame(frame);
+    scene.classList.add('is-live');
+    return true;
+  };
   const buildScene = (kind) => {
     const scene = el('div', 'bx-scene');
     scene.setAttribute('data-kind', kind);
     scene.setAttribute('aria-hidden', 'true');
+    if (wxSky(scene, kind)) { scene.appendChild(el('span', 'bx-scene-tag', LABEL[kind])); return scene; }
     const cloud = (x, y, w, o, fill, ct, cd) => {
       const c = el('span', 'bx-cloud');
       c.style.setProperty('--cx', x); c.style.setProperty('--cy', y + 'px'); c.style.setProperty('--cw', w + 'px');
@@ -1835,53 +2132,116 @@
     const rows = res.data.map((d) => ({ ...d, points: Number(d.points) }));
     if (chartPick >= rows.length) chartPick = rows.length - 1;
     const w = Math.max(box.clientWidth, 280);
-    // on a phone the chart is laid out differently: the headline goes above it, the scale sits in its own column,
-    // dates lose the year and only the chosen point shows its number, so nothing overlaps
+    // on a phone the chart has its own layout: scale in its own column, dates without the year,
+    // only the chosen point carries its number, so nothing overlaps
     const narrow = w < 560;
-    const h = narrow ? 260 : Math.max(240, Math.min(340, w * 0.36));
-    const m = narrow ? { t: 34, r: 18, b: 34, l: 50 } : { t: 44, r: 30, b: 34, l: 30 };
+    const hint = document.querySelector('.bx-chart-title .h');
+    if (hint) hint.textContent = narrow ? 'Toque nos pontos' : 'Passe o mouse ou toque nos pontos';
+    const h = narrow ? 280 : Math.max(280, Math.min(380, w * 0.34));
+    const m = narrow ? { t: 34, r: 14, b: 40, l: 48 } : { t: 46, r: 30, b: 44, l: 72 };
     box.replaceChildren();
+
+    // headline chip: how far the last close is from the first point (the record)
+    const pct = (rows[rows.length - 1].points / rows[0].points - 1) * 100;
+    const chip = el('p', 'bx-chart-drop ' + (pct < 0 ? 'is-down' : 'is-up'));
+    chip.append(el('span', 'ar', pct < 0 ? '↓' : '↑'),
+      el('span', '', Math.abs(pct).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '% do ' + rows[0].label.toLowerCase() + ' ao ' + rows[rows.length - 1].label.toLowerCase()));
+    box.append(chip);
+
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`).attr('aria-hidden', 'true');
-    const x = d3.scalePoint(rows.map((d) => d.date), narrow ? [m.l + 16, w - m.r - 12] : [m.l + 40, w - m.r - 40]);
+    const x = d3.scalePoint(rows.map((d) => d.date), narrow ? [m.l + 14, w - m.r - 14] : [m.l + 30, w - m.r - 30]);
     const short = (dt) => String(dt).replace(/\/\d{4}$/, '');
     const tickTxt = (v) => (narrow ? fmtInt(Math.round(v / 1000)) + ' mil' : fmtInt(v));
     const lo = d3.min(rows, (d) => d.points), hi = d3.max(rows, (d) => d.points);
-    const pad = (hi - lo) * 0.25 || 1000;
-    const y = d3.scaleLinear([lo - pad, hi + pad], [h - m.b, m.t]);
-    const ticks = y.ticks(4);
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', narrow ? m.l - 4 : m.l).attr('x2', w - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).attr('stroke', 'rgba(255,255,255,0.07)');
-    if (narrow) svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 10).attr('y', (v) => y(v) + 4).attr('text-anchor', 'end').attr('fill', '#6e6e74').attr('font-size', 11).text(tickTxt);
-    else svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l).attr('y', (v) => y(v) - 6).attr('fill', '#6e6e74').attr('font-size', 11).text(tickTxt);
-    const grad = svg.append('defs').append('linearGradient').attr('id', 'bx-ibov-fade').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
-    [[0, .32], [.5, .1], [1, 0]].forEach(([o, a]) => grad.append('stop').attr('offset', o).attr('stop-color', '#8052ff').attr('stop-opacity', a));
-    svg.append('path').datum(rows).attr('d', d3.area().x((d) => x(d.date)).y0(h - m.b).y1((d) => y(d.points))).attr('fill', 'url(#bx-ibov-fade)');
-    const path = svg.append('path').datum(rows).attr('d', d3.line().x((d) => x(d.date)).y((d) => y(d.points))).attr('fill', 'none').attr('stroke', '#8052ff').attr('stroke-width', 2.5).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+    const pad = (hi - lo) * 0.22 || 1000;
+    const y = d3.scaleLinear([lo - pad * 1.25, hi + pad * 0.8], [h - m.b, m.t]);
+    const base = h - m.b;
+
+    const defs = svg.append('defs');
+    const fade = defs.append('linearGradient').attr('id', 'bx-ibov-fade').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+    [[0, .42], [.55, .12], [1, 0]].forEach(([o, a]) => fade.append('stop').attr('offset', o).attr('stop-color', '#8052ff').attr('stop-opacity', a));
+    const stroke = defs.append('linearGradient').attr('id', 'bx-ibov-line').attr('gradientUnits', 'userSpaceOnUse')
+      .attr('x1', x(rows[0].date)).attr('x2', x(rows[rows.length - 1].date)).attr('y1', 0).attr('y2', 0);
+    [[0, '#c9b8ff'], [.35, '#a98bff'], [1, '#8052ff']].forEach(([o, c]) => stroke.append('stop').attr('offset', o).attr('stop-color', c));
+    const glow = defs.append('filter').attr('id', 'bx-ibov-glow').attr('x', '-20%').attr('y', '-40%').attr('width', '140%').attr('height', '180%');
+    glow.append('feGaussianBlur').attr('stdDeviation', narrow ? 4 : 6);
+
+    // scale: soft dashed guides, numbers in their own column on the left
+    const ticks = y.ticks(4).filter((v) => y(v) <= base && y(v) >= m.t - 4);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v))
+      .attr('stroke', 'rgba(190,182,255,0.09)').attr('stroke-dasharray', '2 5');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 10).attr('y', (v) => y(v) + 4).attr('text-anchor', 'end')
+      .attr('fill', '#7f82b4').attr('font-size', 11).attr('font-variant-numeric', 'tabular-nums').text(tickTxt);
+
+    // the record as a reference line, so the fall reads at a glance
+    const top = rows.reduce((b, d, i) => (d.points > rows[b].points ? i : b), 0);
+    svg.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(hi)).attr('y2', y(hi))
+      .attr('stroke', '#ffb829').attr('stroke-opacity', 0.4).attr('stroke-dasharray', '4 6');
+    svg.append('text').attr('x', w - m.r).attr('y', y(hi) - 8).attr('text-anchor', 'end').attr('fill', '#ffb829').attr('fill-opacity', 0.85)
+      .attr('font-size', 11).attr('font-weight', 600).attr('letter-spacing', '.06em')
+      .text((/recorde/i.test(rows[top].label) ? 'RECORDE' : 'MÁXIMA') + ' · ' + fmtInt(Math.round(hi)));
+
+    const curve = d3.curveMonotoneX;
+    const area = svg.append('path').datum(rows).attr('d', d3.area().curve(curve).x((d) => x(d.date)).y0(base).y1((d) => y(d.points))).attr('fill', 'url(#bx-ibov-fade)');
+    const lineGen = d3.line().curve(curve).x((d) => x(d.date)).y((d) => y(d.points));
+    const halo = svg.append('path').datum(rows).attr('d', lineGen).attr('fill', 'none').attr('stroke', '#8052ff').attr('stroke-width', narrow ? 7 : 9)
+      .attr('stroke-opacity', 0.45).attr('filter', 'url(#bx-ibov-glow)');
+    const path = svg.append('path').datum(rows).attr('d', lineGen).attr('fill', 'none').attr('stroke', 'url(#bx-ibov-line)').attr('stroke-width', 3)
+      .attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
     if (!chartDrawn && !reduced()) {
       const len = path.node().getTotalLength();
-      path.attr('stroke-dasharray', len + ' ' + len).attr('stroke-dashoffset', len).transition().duration(1600).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0).on('end', () => path.attr('stroke-dasharray', null));
+      [path, halo].forEach((p) => p.attr('stroke-dasharray', len + ' ' + len).attr('stroke-dashoffset', len).transition().duration(1700).ease(d3.easeCubicOut)
+        .attr('stroke-dashoffset', 0).on('end', () => p.attr('stroke-dasharray', null)));
+      area.attr('opacity', 0).transition().delay(500).duration(1200).attr('opacity', 1);
     }
     chartDrawn = true;
-    const dropPct = (rows[rows.length - 1].points / rows[0].points - 1) * 100;
-    const dropTxt = dropPct.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '% do recorde ao último fechamento';
-    if (narrow) { const hd = el('p', 'bx-chart-drop', dropTxt); box.insertBefore(hd, box.firstChild); }
-    else svg.append('text').attr('x', (x(rows[0].date) + x(rows[rows.length - 1].date)) / 2).attr('y', m.t - 18).attr('text-anchor', 'middle').attr('fill', '#ffb829').attr('font-size', 13).attr('font-weight', 600).text(dropTxt);
-    svg.append('g').selectAll('text').data(rows).join('text').attr('x', (d) => x(d.date)).attr('y', h - 10).attr('text-anchor', 'middle').attr('fill', (d, i) => (i === chartPick ? '#ffb829' : '#a6a6ab')).attr('font-size', narrow ? 11 : 12).attr('font-weight', (d, i) => (narrow && i === chartPick ? 600 : 400)).text((d) => (narrow ? short(d.date) : d.date));
+
+    // the chosen day: a guide down to its date
+    const pd = rows[chartPick];
+    svg.append('line').attr('x1', x(pd.date)).attr('x2', x(pd.date)).attr('y1', y(pd.points) + 10).attr('y2', base + 4)
+      .attr('stroke', '#ffb829').attr('stroke-opacity', 0.5).attr('stroke-dasharray', '2 4');
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x', (d) => x(d.date)).attr('y', h - 12).attr('text-anchor', 'middle')
+      .attr('fill', (d, i) => (i === chartPick ? '#ffb829' : '#9396c4')).attr('font-size', narrow ? 11 : 12).attr('font-weight', (d, i) => (i === chartPick ? 600 : 400))
+      .text((d) => (narrow ? short(d.date) : d.date));
+
     const tip = el('div', 'bx-tip');
     box.appendChild(tip);
     const g = svg.selectAll('g.pt').data(rows).join('g').attr('class', 'pt');
     g.append('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.points)).attr('r', narrow ? Math.min(22, (x.step() || 44) / 2) : 22).attr('fill', 'transparent');
-    g.append('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.points)).attr('r', (d, i) => (i === chartPick ? 14 : 0)).attr('fill', 'rgba(255,184,41,0.18)');
-    g.append('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.points)).attr('r', (d, i) => (i === chartPick ? 7 : 5.5)).attr('fill', '#07072a').attr('stroke', '#ffb829').attr('stroke-width', 2.5);
-    if (narrow) {
-      // only the chosen point gets its number on a phone, kept inside the chart's edges
-      const pd = rows[chartPick], px0 = x(pd.date), lbl = fmtInt(pd.points), half = lbl.length * 3.6 + 2;
-      svg.append('text').attr('x', Math.max(m.l + half - 8, Math.min(w - half, px0))).attr('y', y(pd.points) - 18).attr('text-anchor', 'middle')
-        .attr('fill', '#ffffff').attr('font-size', 13).attr('font-weight', 600).attr('pointer-events', 'none').text(lbl);
-    } else g.append('text').attr('x', (d) => x(d.date)).attr('y', (d) => y(d.points) - 16).attr('text-anchor', 'middle').attr('fill', '#ffffff').attr('font-size', 14).text((d) => fmtInt(d.points));
+    g.filter((d, i) => i === chartPick).append('circle').attr('class', reduced() ? '' : 'bx-pulse').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.points)).attr('r', 15).attr('fill', 'rgba(255,184,41,0.16)');
+    g.append('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.points)).attr('r', (d, i) => (i === chartPick ? 7 : 4.5))
+      .attr('fill', '#07072a').attr('stroke', (d, i) => (i === chartPick ? '#ffb829' : '#c9b8ff')).attr('stroke-width', (d, i) => (i === chartPick ? 2.5 : 2));
+    g.filter((d, i) => i === chartPick).append('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.points)).attr('r', 2.6).attr('fill', '#ffb829');
+
+    // number labels sit in a small pill on the free side of the line: under a valley, over a peak,
+    // and on a slope beside the point, away from the rising segment, so the line never crosses a number
+    const fs = narrow ? 12 : 13;
+    const label = (i) => {
+      const d = rows[i], px = x(d.date), py = y(d.points), txt = fmtInt(d.points);
+      const pw = txt.length * fs * 0.6 + 18, ph = fs + 11, on = i === chartPick;
+      const prev = rows[i - 1], next = rows[i + 1];
+      const higher = (n) => n && n.points > d.points;
+      let cx = px, cy;
+      if (higher(prev) && higher(next)) cy = py + 16 + ph / 2;
+      else if (!higher(prev) && !higher(next)) cy = py - 16 - ph / 2;
+      else { cy = py - 14 - ph / 2; cx = higher(next) ? px - pw / 2 + 6 : px + pw / 2 - 6; }
+      if (!prev && higher(next)) { cy = py + 16 + ph / 2; cx = px; }
+      if (!next && higher(prev)) { cy = py + 16 + ph / 2; cx = px; }
+      cx = Math.max(m.l + pw / 2, Math.min(w - m.r - pw / 2 + 10, cx));
+      cy = Math.max(m.t - 18, Math.min(base - ph / 2 - 2, cy));
+      const lg = svg.append('g').attr('pointer-events', 'none');
+      lg.append('rect').attr('x', cx - pw / 2).attr('y', cy - ph / 2).attr('width', pw).attr('height', ph).attr('rx', ph / 2)
+        .attr('fill', on ? '#ffb829' : 'rgba(12,11,48,0.92)').attr('stroke', on ? 'none' : 'rgba(190,182,255,0.28)');
+      lg.append('text').attr('x', cx).attr('y', cy + fs * 0.36).attr('text-anchor', 'middle').attr('font-size', fs).attr('font-weight', on ? 700 : 500)
+        .attr('font-variant-numeric', 'tabular-nums').attr('fill', on ? '#140c2e' : '#ffffff').text(txt);
+    };
+    const roomy = !narrow && x.step() >= 120;
+    rows.forEach((d, i) => { if (roomy || i === chartPick) label(i); });
+
     if (narrow) g.on('click', (e, d) => { chartPick = rows.indexOf(d); drawChart(); });
     else g.on('mouseenter', (e, d) => {
       tip.replaceChildren(el('div', 'd', d.label + ' · ' + d.date), el('div', '', fmtInt(d.points) + ' pts'));
-      const px = x(d.date) / w * box.clientWidth, py = y(d.points) / h * box.clientHeight;
+      const sv = svg.node(), px = x(d.date) / w * sv.clientWidth, py = sv.offsetTop + y(d.points) / h * sv.clientHeight;
       tip.style.left = Math.min(Math.max(px + 16, 0), box.clientWidth - 180) + 'px';
       tip.style.top = Math.max(py - 24, 0) + 'px';
       tip.classList.add('on');
@@ -1891,8 +2251,10 @@
 
   /* ================= forces map ================= */
   let forceSel = { kind: 'front', name: null };
-  const effClass = (e) => (/sob|sobe/i.test(e) ? 'bx-up' : /cai|perd/i.test(e) ? 'bx-down' : 'bx-flat');
-  const effColor = (e) => (/sob/i.test(e) ? '#34c9a3' : '#ffb829');
+  const effClass = (e) => (/sob|sub|alta/i.test(e) ? 'bx-up' : /cai|caem|perd|queda|recu/i.test(e) ? 'bx-down' : 'bx-flat');
+  const effColor = (e) => ({ 'bx-up': '#34c9a3', 'bx-down': '#ffb829', 'bx-flat': '#aeb2d8' })[effClass(e)];
+  const effArrow = (e) => ({ 'bx-up': '↑', 'bx-down': '↓', 'bx-flat': '→' })[effClass(e)];
+  const effChip = (e) => { const s = el('span', 'e ' + effClass(e)); s.append(el('i', '', effArrow(e)), document.createTextNode(e)); return s; };
   const drawForces = () => {
     const box = document.getElementById('bx-fmap');
     const side = document.getElementById('bx-fside');
@@ -1902,13 +2264,38 @@
     const fronts = Array.from(new Set(rows.map((r) => r.front)));
     const assets = Array.from(new Set(rows.map((r) => r.asset)));
     if (!forceSel.name) forceSel = { kind: 'front', name: fronts[0] };
+    const narrow = (box.parentElement.clientWidth || box.clientWidth) < 560;
+    const sub = document.querySelector('#forcas .bx-sub');
+    if (sub) sub.textContent = narrow
+      ? 'Cada frente do noticiário empurra um ativo. Siga a seta: de onde vem a pressão, para onde vai o preço e por quê.'
+      : 'Cada frente do noticiário empurra um conjunto de ativos. Toque numa frente, ou num ativo, para ver a ligação e o motivo.';
+    box.classList.toggle('is-list', narrow);
+    side.classList.toggle('is-list', narrow);
+
+    if (narrow) {
+      // phone: no two-column map squeezed into the width; each force is one card that reads top to bottom,
+      // news front, arrow, asset and its move, then the reason
+      box.replaceChildren();
+      side.replaceChildren();
+      rows.forEach((r, i) => {
+        const c = el('div', 'bx-fcard ' + effClass(r.effect));
+        mark(c, { 'data-row': i });
+        c.style.animationDelay = (i * 0.06) + 's';
+        const fr = mark(el('p', 'fr', r.front), { 'data-field': 'front' });
+        const as = el('p', 'as');
+        as.append(mark(el('span', 'n', r.asset), { 'data-field': 'asset' }), mark(effChip(r.effect), { 'data-field': 'effect' }));
+        c.append(el('span', 'rail', ''), fr, as, mark(el('p', 'nt', r.note), { 'data-field': 'note' }));
+        side.appendChild(c);
+      });
+      return;
+    }
+
     const w = Math.max(box.clientWidth, 320);
-    const narrow = w < 560;
-    const fs = narrow ? 12 : 15;
-    const h = Math.max(fronts.length, assets.length) * (narrow ? 64 : 70) + 40;
-    // on a phone both name columns get a fixed share of the width and long names wrap onto more lines
-    const lx = narrow ? Math.round(w * 0.38) : Math.max(180, w * 0.27);
-    const rx = w - (narrow ? Math.round(w * 0.32) : Math.max(150, w * 0.24));
+    const fs = 15;
+    const head = 34;
+    const h = Math.max(fronts.length, assets.length) * 70 + 40 + head;
+    const lx = Math.max(180, w * 0.27);
+    const rx = w - Math.max(150, w * 0.24);
     const wrap = (sel, avail) => sel.each(function (t) {
       const max = Math.max(6, Math.floor(avail / (fs * 0.56)));
       const lines = []; let cur = '';
@@ -1918,30 +2305,60 @@
       node.text(null).attr('y', y0);
       lines.forEach((ln, i) => node.append('tspan').attr('x', x).attr('y', y0 + i * fs * 1.2).text(ln));
     });
-    const fy = d3.scalePoint(fronts, [40, h - 40]).padding(0.3);
-    const ay = d3.scalePoint(assets, [30, h - 30]).padding(0.2);
+    const fy = d3.scalePoint(fronts, [40 + head, h - 40]).padding(0.3);
+    const ay = d3.scalePoint(assets, [30 + head, h - 30]).padding(0.2);
     box.replaceChildren();
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`).attr('aria-hidden', 'true');
+    const defs = svg.append('defs');
+    ['#34c9a3', '#ffb829', '#aeb2d8'].forEach((c) => defs.append('marker').attr('id', 'bx-arr-' + c.slice(1)).attr('viewBox', '0 0 10 10').attr('refX', 8).attr('refY', 5)
+      .attr('markerWidth', 7).attr('markerHeight', 7).attr('orient', 'auto').append('path').attr('d', 'M0,1 L9,5 L0,9 z').attr('fill', c));
+    const gl = defs.append('filter').attr('id', 'bx-fglow').attr('x', '-10%').attr('y', '-50%').attr('width', '120%').attr('height', '200%');
+    gl.append('feGaussianBlur').attr('stdDeviation', 4);
+    rows.forEach((r, i) => {
+      const gr = defs.append('linearGradient').attr('id', 'bx-fl-' + i).attr('gradientUnits', 'userSpaceOnUse').attr('x1', lx).attr('x2', rx).attr('y1', 0).attr('y2', 0);
+      gr.append('stop').attr('offset', 0).attr('stop-color', '#8052ff');
+      gr.append('stop').attr('offset', 1).attr('stop-color', effColor(r.effect));
+    });
+    // column headings so the direction reads left to right
+    [[lx, 'end', 'FRENTES DO NOTICIÁRIO', -16], [rx, 'start', 'ATIVOS', 16]].forEach(([x0, anc, t, dx]) => svg.append('text').attr('x', x0 + dx).attr('y', 14)
+      .attr('text-anchor', anc).attr('fill', '#7f82b4').attr('font-size', 11).attr('font-weight', 600).attr('letter-spacing', '.12em').text(t));
+    svg.append('text').attr('x', (lx + rx) / 2).attr('y', 14).attr('text-anchor', 'middle').attr('fill', '#7f82b4').attr('font-size', 11).attr('letter-spacing', '.12em').text('PRESSIONA →');
+
     const isOn = (r) => (forceSel.kind === 'front' ? r.front === forceSel.name : r.asset === forceSel.name);
-    const lk = d3.linkHorizontal().source((r) => [lx + 10, fy(r.front)]).target((r) => [rx - 10, ay(r.asset)]);
+    const lk = d3.linkHorizontal().source((r) => [lx + 10, fy(r.front)]).target((r) => [rx - 12, ay(r.asset)]);
     svg.append('g').selectAll('path').data(rows).join('path').attr('class', 'link').attr('d', lk)
-      .attr('stroke', (r) => effColor(r.effect)).attr('stroke-width', (r) => (isOn(r) ? 2.4 : 1)).attr('opacity', (r) => (isOn(r) ? 0.95 : 0.14));
-    svg.append('g').selectAll('path').data(rows.filter(isOn)).join('path').attr('class', 'link flow').attr('d', lk)
-      .attr('stroke', '#ffffff').attr('stroke-width', 2).attr('opacity', 0.55);
+      .attr('stroke', (r, i) => 'url(#bx-fl-' + i + ')').attr('stroke-width', (r) => (isOn(r) ? 3 : 1.4)).attr('opacity', (r) => (isOn(r) ? 1 : 0.22));
+    const onRows = rows.filter(isOn);
+    svg.append('g').selectAll('path').data(onRows).join('path').attr('class', 'link').attr('d', lk)
+      .attr('stroke', (r) => effColor(r.effect)).attr('stroke-width', 8).attr('opacity', 0.35).attr('filter', 'url(#bx-fglow)');
+    svg.append('g').selectAll('path').data(onRows).join('path').attr('class', 'link flow').attr('d', lk)
+      .attr('stroke', '#ffffff').attr('stroke-width', 2).attr('opacity', 0.6).attr('marker-end', (r) => 'url(#bx-arr-' + effColor(r.effect).slice(1) + ')');
+    // what happens, written on the link itself, halfway along
+    const chips = svg.append('g').attr('pointer-events', 'none').selectAll('g').data(onRows).join('g')
+      .attr('transform', (r) => `translate(${(lx + rx) / 2},${(fy(r.front) + ay(r.asset)) / 2})`);
+    chips.append('rect').attr('x', (r) => -(r.effect.length * 7.4 + 34) / 2).attr('y', -13).attr('height', 26).attr('rx', 13)
+      .attr('width', (r) => r.effect.length * 7.4 + 34).attr('fill', '#0c0b30').attr('stroke', (r) => effColor(r.effect)).attr('stroke-opacity', 0.7);
+    chips.append('text').attr('y', 5).attr('text-anchor', 'middle').attr('font-size', 12).attr('font-weight', 700).attr('letter-spacing', '.06em')
+      .attr('fill', (r) => effColor(r.effect)).text((r) => effArrow(r.effect) + ' ' + r.effect.toUpperCase());
+
     const fg = svg.append('g').selectAll('g').data(fronts).join('g').attr('class', 'node')
       .on('click', (e, f) => { forceSel = { kind: 'front', name: f }; drawForces(); });
-    fg.append('circle').attr('cx', lx).attr('cy', (f) => fy(f)).attr('r', (f) => (forceSel.kind === 'front' && forceSel.name === f ? 9 : 6))
+    fg.append('circle').attr('cx', lx).attr('cy', (f) => fy(f)).attr('r', 18).attr('fill', 'transparent');
+    fg.filter((f) => forceSel.kind === 'front' && forceSel.name === f).append('circle').attr('cx', lx).attr('cy', (f) => fy(f)).attr('r', 15).attr('fill', 'rgba(128,82,255,0.22)');
+    fg.append('circle').attr('cx', lx).attr('cy', (f) => fy(f)).attr('r', (f) => (forceSel.kind === 'front' && forceSel.name === f ? 8 : 6))
       .attr('fill', (f) => (forceSel.kind === 'front' && forceSel.name === f ? '#8052ff' : '#07072a')).attr('stroke', '#8052ff').attr('stroke-width', 2);
-    fg.append('text').attr('x', lx - 16).attr('y', (f) => fy(f) + 5).attr('text-anchor', 'end').attr('font-size', fs).attr('font-weight', 600)
-      .attr('fill', (f) => (forceSel.kind === 'front' && forceSel.name === f ? '#ffffff' : '#a6a6ab')).text((f) => f)
-      .call((sel) => wrap(sel, lx - 22));
+    fg.append('text').attr('x', lx - 18).attr('y', (f) => fy(f) + 5).attr('text-anchor', 'end').attr('font-size', fs).attr('font-weight', 600)
+      .attr('fill', (f) => (forceSel.kind === 'front' && forceSel.name === f ? '#ffffff' : '#a6a9cf')).text((f) => f)
+      .call((sel) => wrap(sel, lx - 24));
+    const assetColor = (a) => { const es = Array.from(new Set(rows.filter((r) => r.asset === a).map((r) => effColor(r.effect)))); return es.length === 1 ? es[0] : '#ffb829'; };
     const ag = svg.append('g').selectAll('g').data(assets).join('g').attr('class', 'node')
       .on('click', (e, a) => { forceSel = { kind: 'asset', name: a }; drawForces(); });
-    ag.append('circle').attr('cx', rx).attr('cy', (a) => ay(a)).attr('r', (a) => (forceSel.kind === 'asset' && forceSel.name === a ? 9 : 6))
-      .attr('fill', (a) => (forceSel.kind === 'asset' && forceSel.name === a ? '#ffb829' : '#07072a')).attr('stroke', '#ffb829').attr('stroke-width', 2);
-    ag.append('text').attr('x', rx + 16).attr('y', (a) => ay(a) + 5).attr('font-size', fs).attr('font-weight', 600)
-      .attr('fill', (a) => (forceSel.kind === 'asset' && forceSel.name === a ? '#ffffff' : '#a6a6ab')).text((a) => a)
-      .call((sel) => wrap(sel, w - rx - 20));
+    ag.append('circle').attr('cx', rx).attr('cy', (a) => ay(a)).attr('r', 18).attr('fill', 'transparent');
+    ag.append('circle').attr('cx', rx).attr('cy', (a) => ay(a)).attr('r', (a) => (forceSel.kind === 'asset' && forceSel.name === a ? 8 : 6))
+      .attr('fill', (a) => (forceSel.kind === 'asset' && forceSel.name === a ? assetColor(a) : '#07072a')).attr('stroke', assetColor).attr('stroke-width', 2);
+    ag.append('text').attr('x', rx + 18).attr('y', (a) => ay(a) + 5).attr('font-size', fs).attr('font-weight', 600)
+      .attr('fill', (a) => (forceSel.kind === 'asset' && forceSel.name === a ? '#ffffff' : '#a6a9cf')).text((a) => a)
+      .call((sel) => wrap(sel, w - rx - 22));
 
     side.replaceChildren();
     side.append(el('h3', '', forceSel.kind === 'front' ? 'Frente' : 'Ativo'), el('p', 'front', forceSel.name));
@@ -1952,7 +2369,7 @@
       it.style.animationDelay = (side.children.length * 0.06) + 's';
       const a = el('p', 'a');
       a.append(mark(el('span', '', forceSel.kind === 'front' ? r.asset : r.front), { 'data-field': forceSel.kind === 'front' ? 'asset' : 'front' }),
-        mark(el('span', 'e ' + effClass(r.effect), r.effect), { 'data-field': 'effect' }));
+        mark(effChip(r.effect), { 'data-field': 'effect' }));
       it.append(a, mark(el('p', '', r.note), { 'data-field': 'note' }));
       side.appendChild(it);
     });

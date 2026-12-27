@@ -15,8 +15,13 @@ on:
         description: 'Só republicar (não chama a API, usa os dados já salvos)'
         type: boolean
         default: false
+      so_visual:
+        description: 'Só o visual: publica o código novo do site em cima do último site no ar (mesmos dados e vozes, sem regravar áudio nem gastar créditos)'
+        type: boolean
+        default: false
 
 permissions:
+  actions: read     # o modo "só o visual" baixa o último site publicado
   contents: write   # gravar os JSON do dia de volta no repositório
   pages: write
   id-token: write
@@ -27,6 +32,7 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ !inputs.so_visual }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -144,6 +150,13 @@ jobs:
         with:
           path: site
 
+      # cópia do site como foi ao ar, para republicar só o visual depois sem regravar as vozes
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-publicado
+          path: site
+          retention-days: 7
+
       # o mesmo site de hoje, para a segunda publicação com a voz do Dheryck
       - uses: actions/upload-artifact@v4
         with:
@@ -237,6 +250,12 @@ jobs:
           json.dump(m, open('site/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
           print('James:', len(keys), 'trechos')
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-publicado
+          path: site
+          retention-days: 7
+          overwrite: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
@@ -245,3 +264,46 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-dheryck
+
+  # Só o visual: pega o último site que foi ao ar (dados, narração e as vozes Dora, Caio e James)
+  # e troca só o código (páginas, estilos, scripts). Não chama nenhuma voz, então não gasta créditos.
+  visual:
+    if: ${{ inputs.so_visual }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar o último site publicado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          pick() { gh api "repos/${{ github.repository }}/actions/artifacts?name=$1&per_page=20" --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .id // empty'; }
+          ID=$(pick site-publicado); KIND=dir
+          if [ -z "$ID" ]; then
+            # antes desta opção existir: usa o pacote do GitHub Pages da última publicação
+            ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?per_page=50" --jq "[.artifacts[] | select(.expired == false and (.name == \"github-pages\" or .name == \"github-pages-dheryck\"))] | sort_by(.created_at) | last | .id // empty"); KIND=tar
+          fi
+          [ -n "$ID" ] || { echo "::error::Não achei o último site publicado. Publique normalmente (sem 'só o visual')."; exit 1; }
+          gh api "repos/${{ github.repository }}/actions/artifacts/$ID/zip" > /tmp/ultimo.zip
+          mkdir -p /tmp/ultimo && cd /tmp/ultimo && unzip -q /tmp/ultimo.zip
+          if [ "$KIND" = tar ]; then tar xf artifact.tar && rm artifact.tar; fi
+          ls data/audio || true
+      - name: Trocar só o código, mantendo dados e vozes
+        run: |
+          set -e
+          rsync -a --exclude 'data/' site/ /tmp/ultimo/
+          echo "Publicando o código de $(git rev-parse --short HEAD) com os dados e vozes do último site."
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/ultimo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-publicado
+          path: /tmp/ultimo
+          retention-days: 7
+      - id: deployment
+        uses: actions/deploy-pages@v4

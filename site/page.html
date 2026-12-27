@@ -419,7 +419,14 @@
   .bx-chart-title .t { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .bx-chart-title .h { font-size: 12px; color: var(--dim); }
   .bx-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .bx-chart-drop { font-size: 13px; font-weight: 600; color: var(--saffron); margin-bottom: 6px; }
+  .bx-chart { position: relative; }
+  .bx-chart-drop { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--saffron); margin-bottom: 10px;
+    padding: 6px 12px 6px 8px; border-radius: 999px; background: rgba(255, 184, 41, .1); border: 1px solid rgba(255, 184, 41, .28); }
+  .bx-chart-drop .ar { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--saffron); color: #140c2e; font-size: 12px; font-weight: 800; }
+  .bx-chart-drop.is-up { color: var(--mint); background: rgba(52, 201, 163, .1); border-color: rgba(52, 201, 163, .3); }
+  .bx-chart-drop.is-up .ar { background: var(--mint); }
+  .bx-chart .bx-pulse { transform-box: fill-box; transform-origin: center; animation: bx-pulse 2.4s ease-in-out infinite; }
+  @keyframes bx-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: .35; } }
   @media (max-width: 640px) {
     .bx-chartbox { min-height: 0; }
   }
@@ -449,7 +456,20 @@
   .bx-fside .front { font-size: 30px; font-weight: 500; letter-spacing: -0.03em; color: var(--bone); margin-bottom: 20px; }
   .bx-fitem { border-top: 1px solid var(--hair); padding: 16px 0; animation: bx-rise .45s cubic-bezier(.2, .7, .2, 1) both; }
   .bx-fitem .a { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 600; color: var(--bone); margin-bottom: 6px; }
-  .bx-fitem .e { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .bx-fitem .e, .bx-fcard .e { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    padding: 4px 10px 4px 6px; border-radius: 999px; background: currentColor; background: color-mix(in srgb, currentColor 13%, transparent); white-space: nowrap; align-self: center; }
+  .bx-fitem .e i, .bx-fcard .e i { font-style: normal; font-size: 13px; }
+  .bx-fmap.is-list { display: none; }
+  .bx-fside.is-list { display: flex; flex-direction: column; gap: 12px; }
+  .bx-fcard { position: relative; padding: 16px 16px 16px 34px; border-radius: 16px; background: rgba(12, 11, 48, .55); border: 1px solid var(--hair);
+    animation: bx-rise .45s cubic-bezier(.2, .7, .2, 1) both; overflow: hidden; }
+  .bx-fcard .rail { position: absolute; left: 16px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: linear-gradient(var(--iris), currentColor); }
+  .bx-fcard .rail::before { content: ''; position: absolute; left: -4px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--iris); }
+  .bx-fcard .rail::after { content: ''; position: absolute; left: -4px; bottom: -6px; border: 5px solid transparent; border-top: 7px solid currentColor; border-bottom: 0; }
+  .bx-fcard .fr { font-size: 14px; line-height: 1.4; color: var(--muted); margin-bottom: 10px; }
+  .bx-fcard .as { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .bx-fcard .as .n { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--bone); line-height: 1.25; }
+  .bx-fcard .nt { font-size: 15px; line-height: 1.5; color: var(--text); }
   .bx-fitem p { font-size: 15px; line-height: 1.55; color: var(--text); }
   .bx-concl { margin-top: 110px; padding-bottom: 50px; }
   .bx-concl-text { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.6vw, 50px); line-height: 1.22; letter-spacing: -0.015em; color: var(--bone); max-width: 1080px; }
@@ -1835,53 +1855,116 @@
     const rows = res.data.map((d) => ({ ...d, points: Number(d.points) }));
     if (chartPick >= rows.length) chartPick = rows.length - 1;
     const w = Math.max(box.clientWidth, 280);
-    // on a phone the chart is laid out differently: the headline goes above it, the scale sits in its own column,
-    // dates lose the year and only the chosen point shows its number, so nothing overlaps
+    // on a phone the chart has its own layout: scale in its own column, dates without the year,
+    // only the chosen point carries its number, so nothing overlaps
     const narrow = w < 560;
-    const h = narrow ? 260 : Math.max(240, Math.min(340, w * 0.36));
-    const m = narrow ? { t: 34, r: 18, b: 34, l: 50 } : { t: 44, r: 30, b: 34, l: 30 };
+    const hint = document.querySelector('.bx-chart-title .h');
+    if (hint) hint.textContent = narrow ? 'Toque nos pontos' : 'Passe o mouse ou toque nos pontos';
+    const h = narrow ? 280 : Math.max(280, Math.min(380, w * 0.34));
+    const m = narrow ? { t: 34, r: 14, b: 40, l: 48 } : { t: 46, r: 30, b: 44, l: 72 };
     box.replaceChildren();
+
+    // headline chip: how far the last close is from the first point (the record)
+    const pct = (rows[rows.length - 1].points / rows[0].points - 1) * 100;
+    const chip = el('p', 'bx-chart-drop ' + (pct < 0 ? 'is-down' : 'is-up'));
+    chip.append(el('span', 'ar', pct < 0 ? '↓' : '↑'),
+      el('span', '', Math.abs(pct).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '% do ' + rows[0].label.toLowerCase() + ' ao ' + rows[rows.length - 1].label.toLowerCase()));
+    box.append(chip);
+
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`).attr('aria-hidden', 'true');
-    const x = d3.scalePoint(rows.map((d) => d.date), narrow ? [m.l + 16, w - m.r - 12] : [m.l + 40, w - m.r - 40]);
+    const x = d3.scalePoint(rows.map((d) => d.date), narrow ? [m.l + 14, w - m.r - 14] : [m.l + 30, w - m.r - 30]);
     const short = (dt) => String(dt).replace(/\/\d{4}$/, '');
     const tickTxt = (v) => (narrow ? fmtInt(Math.round(v / 1000)) + ' mil' : fmtInt(v));
     const lo = d3.min(rows, (d) => d.points), hi = d3.max(rows, (d) => d.points);
-    const pad = (hi - lo) * 0.25 || 1000;
-    const y = d3.scaleLinear([lo - pad, hi + pad], [h - m.b, m.t]);
-    const ticks = y.ticks(4);
-    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', narrow ? m.l - 4 : m.l).attr('x2', w - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).attr('stroke', 'rgba(255,255,255,0.07)');
-    if (narrow) svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 10).attr('y', (v) => y(v) + 4).attr('text-anchor', 'end').attr('fill', '#6e6e74').attr('font-size', 11).text(tickTxt);
-    else svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l).attr('y', (v) => y(v) - 6).attr('fill', '#6e6e74').attr('font-size', 11).text(tickTxt);
-    const grad = svg.append('defs').append('linearGradient').attr('id', 'bx-ibov-fade').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
-    [[0, .32], [.5, .1], [1, 0]].forEach(([o, a]) => grad.append('stop').attr('offset', o).attr('stop-color', '#8052ff').attr('stop-opacity', a));
-    svg.append('path').datum(rows).attr('d', d3.area().x((d) => x(d.date)).y0(h - m.b).y1((d) => y(d.points))).attr('fill', 'url(#bx-ibov-fade)');
-    const path = svg.append('path').datum(rows).attr('d', d3.line().x((d) => x(d.date)).y((d) => y(d.points))).attr('fill', 'none').attr('stroke', '#8052ff').attr('stroke-width', 2.5).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+    const pad = (hi - lo) * 0.22 || 1000;
+    const y = d3.scaleLinear([lo - pad * 1.25, hi + pad * 0.8], [h - m.b, m.t]);
+    const base = h - m.b;
+
+    const defs = svg.append('defs');
+    const fade = defs.append('linearGradient').attr('id', 'bx-ibov-fade').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+    [[0, .42], [.55, .12], [1, 0]].forEach(([o, a]) => fade.append('stop').attr('offset', o).attr('stop-color', '#8052ff').attr('stop-opacity', a));
+    const stroke = defs.append('linearGradient').attr('id', 'bx-ibov-line').attr('gradientUnits', 'userSpaceOnUse')
+      .attr('x1', x(rows[0].date)).attr('x2', x(rows[rows.length - 1].date)).attr('y1', 0).attr('y2', 0);
+    [[0, '#c9b8ff'], [.35, '#a98bff'], [1, '#8052ff']].forEach(([o, c]) => stroke.append('stop').attr('offset', o).attr('stop-color', c));
+    const glow = defs.append('filter').attr('id', 'bx-ibov-glow').attr('x', '-20%').attr('y', '-40%').attr('width', '140%').attr('height', '180%');
+    glow.append('feGaussianBlur').attr('stdDeviation', narrow ? 4 : 6);
+
+    // scale: soft dashed guides, numbers in their own column on the left
+    const ticks = y.ticks(4).filter((v) => y(v) <= base && y(v) >= m.t - 4);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v))
+      .attr('stroke', 'rgba(190,182,255,0.09)').attr('stroke-dasharray', '2 5');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 10).attr('y', (v) => y(v) + 4).attr('text-anchor', 'end')
+      .attr('fill', '#7f82b4').attr('font-size', 11).attr('font-variant-numeric', 'tabular-nums').text(tickTxt);
+
+    // the record as a reference line, so the fall reads at a glance
+    const top = rows.reduce((b, d, i) => (d.points > rows[b].points ? i : b), 0);
+    svg.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(hi)).attr('y2', y(hi))
+      .attr('stroke', '#ffb829').attr('stroke-opacity', 0.4).attr('stroke-dasharray', '4 6');
+    svg.append('text').attr('x', w - m.r).attr('y', y(hi) - 8).attr('text-anchor', 'end').attr('fill', '#ffb829').attr('fill-opacity', 0.85)
+      .attr('font-size', 11).attr('font-weight', 600).attr('letter-spacing', '.06em')
+      .text((/recorde/i.test(rows[top].label) ? 'RECORDE' : 'MÁXIMA') + ' · ' + fmtInt(Math.round(hi)));
+
+    const curve = d3.curveMonotoneX;
+    const area = svg.append('path').datum(rows).attr('d', d3.area().curve(curve).x((d) => x(d.date)).y0(base).y1((d) => y(d.points))).attr('fill', 'url(#bx-ibov-fade)');
+    const lineGen = d3.line().curve(curve).x((d) => x(d.date)).y((d) => y(d.points));
+    const halo = svg.append('path').datum(rows).attr('d', lineGen).attr('fill', 'none').attr('stroke', '#8052ff').attr('stroke-width', narrow ? 7 : 9)
+      .attr('stroke-opacity', 0.45).attr('filter', 'url(#bx-ibov-glow)');
+    const path = svg.append('path').datum(rows).attr('d', lineGen).attr('fill', 'none').attr('stroke', 'url(#bx-ibov-line)').attr('stroke-width', 3)
+      .attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
     if (!chartDrawn && !reduced()) {
       const len = path.node().getTotalLength();
-      path.attr('stroke-dasharray', len + ' ' + len).attr('stroke-dashoffset', len).transition().duration(1600).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0).on('end', () => path.attr('stroke-dasharray', null));
+      [path, halo].forEach((p) => p.attr('stroke-dasharray', len + ' ' + len).attr('stroke-dashoffset', len).transition().duration(1700).ease(d3.easeCubicOut)
+        .attr('stroke-dashoffset', 0).on('end', () => p.attr('stroke-dasharray', null)));
+      area.attr('opacity', 0).transition().delay(500).duration(1200).attr('opacity', 1);
     }
     chartDrawn = true;
-    const dropPct = (rows[rows.length - 1].points / rows[0].points - 1) * 100;
-    const dropTxt = dropPct.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '% do recorde ao último fechamento';
-    if (narrow) { const hd = el('p', 'bx-chart-drop', dropTxt); box.insertBefore(hd, box.firstChild); }
-    else svg.append('text').attr('x', (x(rows[0].date) + x(rows[rows.length - 1].date)) / 2).attr('y', m.t - 18).attr('text-anchor', 'middle').attr('fill', '#ffb829').attr('font-size', 13).attr('font-weight', 600).text(dropTxt);
-    svg.append('g').selectAll('text').data(rows).join('text').attr('x', (d) => x(d.date)).attr('y', h - 10).attr('text-anchor', 'middle').attr('fill', (d, i) => (i === chartPick ? '#ffb829' : '#a6a6ab')).attr('font-size', narrow ? 11 : 12).attr('font-weight', (d, i) => (narrow && i === chartPick ? 600 : 400)).text((d) => (narrow ? short(d.date) : d.date));
+
+    // the chosen day: a guide down to its date
+    const pd = rows[chartPick];
+    svg.append('line').attr('x1', x(pd.date)).attr('x2', x(pd.date)).attr('y1', y(pd.points) + 10).attr('y2', base + 4)
+      .attr('stroke', '#ffb829').attr('stroke-opacity', 0.5).attr('stroke-dasharray', '2 4');
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x', (d) => x(d.date)).attr('y', h - 12).attr('text-anchor', 'middle')
+      .attr('fill', (d, i) => (i === chartPick ? '#ffb829' : '#9396c4')).attr('font-size', narrow ? 11 : 12).attr('font-weight', (d, i) => (i === chartPick ? 600 : 400))
+      .text((d) => (narrow ? short(d.date) : d.date));
+
     const tip = el('div', 'bx-tip');
     box.appendChild(tip);
     const g = svg.selectAll('g.pt').data(rows).join('g').attr('class', 'pt');
     g.append('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.points)).attr('r', narrow ? Math.min(22, (x.step() || 44) / 2) : 22).attr('fill', 'transparent');
-    g.append('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.points)).attr('r', (d, i) => (i === chartPick ? 14 : 0)).attr('fill', 'rgba(255,184,41,0.18)');
-    g.append('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.points)).attr('r', (d, i) => (i === chartPick ? 7 : 5.5)).attr('fill', '#07072a').attr('stroke', '#ffb829').attr('stroke-width', 2.5);
-    if (narrow) {
-      // only the chosen point gets its number on a phone, kept inside the chart's edges
-      const pd = rows[chartPick], px0 = x(pd.date), lbl = fmtInt(pd.points), half = lbl.length * 3.6 + 2;
-      svg.append('text').attr('x', Math.max(m.l + half - 8, Math.min(w - half, px0))).attr('y', y(pd.points) - 18).attr('text-anchor', 'middle')
-        .attr('fill', '#ffffff').attr('font-size', 13).attr('font-weight', 600).attr('pointer-events', 'none').text(lbl);
-    } else g.append('text').attr('x', (d) => x(d.date)).attr('y', (d) => y(d.points) - 16).attr('text-anchor', 'middle').attr('fill', '#ffffff').attr('font-size', 14).text((d) => fmtInt(d.points));
+    g.filter((d, i) => i === chartPick).append('circle').attr('class', reduced() ? '' : 'bx-pulse').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.points)).attr('r', 15).attr('fill', 'rgba(255,184,41,0.16)');
+    g.append('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.points)).attr('r', (d, i) => (i === chartPick ? 7 : 4.5))
+      .attr('fill', '#07072a').attr('stroke', (d, i) => (i === chartPick ? '#ffb829' : '#c9b8ff')).attr('stroke-width', (d, i) => (i === chartPick ? 2.5 : 2));
+    g.filter((d, i) => i === chartPick).append('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.points)).attr('r', 2.6).attr('fill', '#ffb829');
+
+    // number labels sit in a small pill on the free side of the line: under a valley, over a peak,
+    // and on a slope beside the point, away from the rising segment, so the line never crosses a number
+    const fs = narrow ? 12 : 13;
+    const label = (i) => {
+      const d = rows[i], px = x(d.date), py = y(d.points), txt = fmtInt(d.points);
+      const pw = txt.length * fs * 0.6 + 18, ph = fs + 11, on = i === chartPick;
+      const prev = rows[i - 1], next = rows[i + 1];
+      const higher = (n) => n && n.points > d.points;
+      let cx = px, cy;
+      if (higher(prev) && higher(next)) cy = py + 16 + ph / 2;
+      else if (!higher(prev) && !higher(next)) cy = py - 16 - ph / 2;
+      else { cy = py - 14 - ph / 2; cx = higher(next) ? px - pw / 2 + 6 : px + pw / 2 - 6; }
+      if (!prev && higher(next)) { cy = py + 16 + ph / 2; cx = px; }
+      if (!next && higher(prev)) { cy = py + 16 + ph / 2; cx = px; }
+      cx = Math.max(m.l + pw / 2, Math.min(w - m.r - pw / 2 + 10, cx));
+      cy = Math.max(m.t - 18, Math.min(base - ph / 2 - 2, cy));
+      const lg = svg.append('g').attr('pointer-events', 'none');
+      lg.append('rect').attr('x', cx - pw / 2).attr('y', cy - ph / 2).attr('width', pw).attr('height', ph).attr('rx', ph / 2)
+        .attr('fill', on ? '#ffb829' : 'rgba(12,11,48,0.92)').attr('stroke', on ? 'none' : 'rgba(190,182,255,0.28)');
+      lg.append('text').attr('x', cx).attr('y', cy + fs * 0.36).attr('text-anchor', 'middle').attr('font-size', fs).attr('font-weight', on ? 700 : 500)
+        .attr('font-variant-numeric', 'tabular-nums').attr('fill', on ? '#140c2e' : '#ffffff').text(txt);
+    };
+    const roomy = !narrow && x.step() >= 120;
+    rows.forEach((d, i) => { if (roomy || i === chartPick) label(i); });
+
     if (narrow) g.on('click', (e, d) => { chartPick = rows.indexOf(d); drawChart(); });
     else g.on('mouseenter', (e, d) => {
       tip.replaceChildren(el('div', 'd', d.label + ' · ' + d.date), el('div', '', fmtInt(d.points) + ' pts'));
-      const px = x(d.date) / w * box.clientWidth, py = y(d.points) / h * box.clientHeight;
+      const sv = svg.node(), px = x(d.date) / w * sv.clientWidth, py = sv.offsetTop + y(d.points) / h * sv.clientHeight;
       tip.style.left = Math.min(Math.max(px + 16, 0), box.clientWidth - 180) + 'px';
       tip.style.top = Math.max(py - 24, 0) + 'px';
       tip.classList.add('on');
@@ -1891,8 +1974,10 @@
 
   /* ================= forces map ================= */
   let forceSel = { kind: 'front', name: null };
-  const effClass = (e) => (/sob|sobe/i.test(e) ? 'bx-up' : /cai|perd/i.test(e) ? 'bx-down' : 'bx-flat');
-  const effColor = (e) => (/sob/i.test(e) ? '#34c9a3' : '#ffb829');
+  const effClass = (e) => (/sob|sub|alta/i.test(e) ? 'bx-up' : /cai|caem|perd|queda|recu/i.test(e) ? 'bx-down' : 'bx-flat');
+  const effColor = (e) => ({ 'bx-up': '#34c9a3', 'bx-down': '#ffb829', 'bx-flat': '#aeb2d8' })[effClass(e)];
+  const effArrow = (e) => ({ 'bx-up': '↑', 'bx-down': '↓', 'bx-flat': '→' })[effClass(e)];
+  const effChip = (e) => { const s = el('span', 'e ' + effClass(e)); s.append(el('i', '', effArrow(e)), document.createTextNode(e)); return s; };
   const drawForces = () => {
     const box = document.getElementById('bx-fmap');
     const side = document.getElementById('bx-fside');
@@ -1902,13 +1987,38 @@
     const fronts = Array.from(new Set(rows.map((r) => r.front)));
     const assets = Array.from(new Set(rows.map((r) => r.asset)));
     if (!forceSel.name) forceSel = { kind: 'front', name: fronts[0] };
+    const narrow = (box.parentElement.clientWidth || box.clientWidth) < 560;
+    const sub = document.querySelector('#forcas .bx-sub');
+    if (sub) sub.textContent = narrow
+      ? 'Cada frente do noticiário empurra um ativo. Siga a seta: de onde vem a pressão, para onde vai o preço e por quê.'
+      : 'Cada frente do noticiário empurra um conjunto de ativos. Toque numa frente, ou num ativo, para ver a ligação e o motivo.';
+    box.classList.toggle('is-list', narrow);
+    side.classList.toggle('is-list', narrow);
+
+    if (narrow) {
+      // phone: no two-column map squeezed into the width; each force is one card that reads top to bottom,
+      // news front, arrow, asset and its move, then the reason
+      box.replaceChildren();
+      side.replaceChildren();
+      rows.forEach((r, i) => {
+        const c = el('div', 'bx-fcard ' + effClass(r.effect));
+        mark(c, { 'data-row': i });
+        c.style.animationDelay = (i * 0.06) + 's';
+        const fr = mark(el('p', 'fr', r.front), { 'data-field': 'front' });
+        const as = el('p', 'as');
+        as.append(mark(el('span', 'n', r.asset), { 'data-field': 'asset' }), mark(effChip(r.effect), { 'data-field': 'effect' }));
+        c.append(el('span', 'rail', ''), fr, as, mark(el('p', 'nt', r.note), { 'data-field': 'note' }));
+        side.appendChild(c);
+      });
+      return;
+    }
+
     const w = Math.max(box.clientWidth, 320);
-    const narrow = w < 560;
-    const fs = narrow ? 12 : 15;
-    const h = Math.max(fronts.length, assets.length) * (narrow ? 64 : 70) + 40;
-    // on a phone both name columns get a fixed share of the width and long names wrap onto more lines
-    const lx = narrow ? Math.round(w * 0.38) : Math.max(180, w * 0.27);
-    const rx = w - (narrow ? Math.round(w * 0.32) : Math.max(150, w * 0.24));
+    const fs = 15;
+    const head = 34;
+    const h = Math.max(fronts.length, assets.length) * 70 + 40 + head;
+    const lx = Math.max(180, w * 0.27);
+    const rx = w - Math.max(150, w * 0.24);
     const wrap = (sel, avail) => sel.each(function (t) {
       const max = Math.max(6, Math.floor(avail / (fs * 0.56)));
       const lines = []; let cur = '';
@@ -1918,30 +2028,60 @@
       node.text(null).attr('y', y0);
       lines.forEach((ln, i) => node.append('tspan').attr('x', x).attr('y', y0 + i * fs * 1.2).text(ln));
     });
-    const fy = d3.scalePoint(fronts, [40, h - 40]).padding(0.3);
-    const ay = d3.scalePoint(assets, [30, h - 30]).padding(0.2);
+    const fy = d3.scalePoint(fronts, [40 + head, h - 40]).padding(0.3);
+    const ay = d3.scalePoint(assets, [30 + head, h - 30]).padding(0.2);
     box.replaceChildren();
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`).attr('aria-hidden', 'true');
+    const defs = svg.append('defs');
+    ['#34c9a3', '#ffb829', '#aeb2d8'].forEach((c) => defs.append('marker').attr('id', 'bx-arr-' + c.slice(1)).attr('viewBox', '0 0 10 10').attr('refX', 8).attr('refY', 5)
+      .attr('markerWidth', 7).attr('markerHeight', 7).attr('orient', 'auto').append('path').attr('d', 'M0,1 L9,5 L0,9 z').attr('fill', c));
+    const gl = defs.append('filter').attr('id', 'bx-fglow').attr('x', '-10%').attr('y', '-50%').attr('width', '120%').attr('height', '200%');
+    gl.append('feGaussianBlur').attr('stdDeviation', 4);
+    rows.forEach((r, i) => {
+      const gr = defs.append('linearGradient').attr('id', 'bx-fl-' + i).attr('gradientUnits', 'userSpaceOnUse').attr('x1', lx).attr('x2', rx).attr('y1', 0).attr('y2', 0);
+      gr.append('stop').attr('offset', 0).attr('stop-color', '#8052ff');
+      gr.append('stop').attr('offset', 1).attr('stop-color', effColor(r.effect));
+    });
+    // column headings so the direction reads left to right
+    [[lx, 'end', 'FRENTES DO NOTICIÁRIO', -16], [rx, 'start', 'ATIVOS', 16]].forEach(([x0, anc, t, dx]) => svg.append('text').attr('x', x0 + dx).attr('y', 14)
+      .attr('text-anchor', anc).attr('fill', '#7f82b4').attr('font-size', 11).attr('font-weight', 600).attr('letter-spacing', '.12em').text(t));
+    svg.append('text').attr('x', (lx + rx) / 2).attr('y', 14).attr('text-anchor', 'middle').attr('fill', '#7f82b4').attr('font-size', 11).attr('letter-spacing', '.12em').text('PRESSIONA →');
+
     const isOn = (r) => (forceSel.kind === 'front' ? r.front === forceSel.name : r.asset === forceSel.name);
-    const lk = d3.linkHorizontal().source((r) => [lx + 10, fy(r.front)]).target((r) => [rx - 10, ay(r.asset)]);
+    const lk = d3.linkHorizontal().source((r) => [lx + 10, fy(r.front)]).target((r) => [rx - 12, ay(r.asset)]);
     svg.append('g').selectAll('path').data(rows).join('path').attr('class', 'link').attr('d', lk)
-      .attr('stroke', (r) => effColor(r.effect)).attr('stroke-width', (r) => (isOn(r) ? 2.4 : 1)).attr('opacity', (r) => (isOn(r) ? 0.95 : 0.14));
-    svg.append('g').selectAll('path').data(rows.filter(isOn)).join('path').attr('class', 'link flow').attr('d', lk)
-      .attr('stroke', '#ffffff').attr('stroke-width', 2).attr('opacity', 0.55);
+      .attr('stroke', (r, i) => 'url(#bx-fl-' + i + ')').attr('stroke-width', (r) => (isOn(r) ? 3 : 1.4)).attr('opacity', (r) => (isOn(r) ? 1 : 0.22));
+    const onRows = rows.filter(isOn);
+    svg.append('g').selectAll('path').data(onRows).join('path').attr('class', 'link').attr('d', lk)
+      .attr('stroke', (r) => effColor(r.effect)).attr('stroke-width', 8).attr('opacity', 0.35).attr('filter', 'url(#bx-fglow)');
+    svg.append('g').selectAll('path').data(onRows).join('path').attr('class', 'link flow').attr('d', lk)
+      .attr('stroke', '#ffffff').attr('stroke-width', 2).attr('opacity', 0.6).attr('marker-end', (r) => 'url(#bx-arr-' + effColor(r.effect).slice(1) + ')');
+    // what happens, written on the link itself, halfway along
+    const chips = svg.append('g').attr('pointer-events', 'none').selectAll('g').data(onRows).join('g')
+      .attr('transform', (r) => `translate(${(lx + rx) / 2},${(fy(r.front) + ay(r.asset)) / 2})`);
+    chips.append('rect').attr('x', (r) => -(r.effect.length * 7.4 + 34) / 2).attr('y', -13).attr('height', 26).attr('rx', 13)
+      .attr('width', (r) => r.effect.length * 7.4 + 34).attr('fill', '#0c0b30').attr('stroke', (r) => effColor(r.effect)).attr('stroke-opacity', 0.7);
+    chips.append('text').attr('y', 5).attr('text-anchor', 'middle').attr('font-size', 12).attr('font-weight', 700).attr('letter-spacing', '.06em')
+      .attr('fill', (r) => effColor(r.effect)).text((r) => effArrow(r.effect) + ' ' + r.effect.toUpperCase());
+
     const fg = svg.append('g').selectAll('g').data(fronts).join('g').attr('class', 'node')
       .on('click', (e, f) => { forceSel = { kind: 'front', name: f }; drawForces(); });
-    fg.append('circle').attr('cx', lx).attr('cy', (f) => fy(f)).attr('r', (f) => (forceSel.kind === 'front' && forceSel.name === f ? 9 : 6))
+    fg.append('circle').attr('cx', lx).attr('cy', (f) => fy(f)).attr('r', 18).attr('fill', 'transparent');
+    fg.filter((f) => forceSel.kind === 'front' && forceSel.name === f).append('circle').attr('cx', lx).attr('cy', (f) => fy(f)).attr('r', 15).attr('fill', 'rgba(128,82,255,0.22)');
+    fg.append('circle').attr('cx', lx).attr('cy', (f) => fy(f)).attr('r', (f) => (forceSel.kind === 'front' && forceSel.name === f ? 8 : 6))
       .attr('fill', (f) => (forceSel.kind === 'front' && forceSel.name === f ? '#8052ff' : '#07072a')).attr('stroke', '#8052ff').attr('stroke-width', 2);
-    fg.append('text').attr('x', lx - 16).attr('y', (f) => fy(f) + 5).attr('text-anchor', 'end').attr('font-size', fs).attr('font-weight', 600)
-      .attr('fill', (f) => (forceSel.kind === 'front' && forceSel.name === f ? '#ffffff' : '#a6a6ab')).text((f) => f)
-      .call((sel) => wrap(sel, lx - 22));
+    fg.append('text').attr('x', lx - 18).attr('y', (f) => fy(f) + 5).attr('text-anchor', 'end').attr('font-size', fs).attr('font-weight', 600)
+      .attr('fill', (f) => (forceSel.kind === 'front' && forceSel.name === f ? '#ffffff' : '#a6a9cf')).text((f) => f)
+      .call((sel) => wrap(sel, lx - 24));
+    const assetColor = (a) => { const es = Array.from(new Set(rows.filter((r) => r.asset === a).map((r) => effColor(r.effect)))); return es.length === 1 ? es[0] : '#ffb829'; };
     const ag = svg.append('g').selectAll('g').data(assets).join('g').attr('class', 'node')
       .on('click', (e, a) => { forceSel = { kind: 'asset', name: a }; drawForces(); });
-    ag.append('circle').attr('cx', rx).attr('cy', (a) => ay(a)).attr('r', (a) => (forceSel.kind === 'asset' && forceSel.name === a ? 9 : 6))
-      .attr('fill', (a) => (forceSel.kind === 'asset' && forceSel.name === a ? '#ffb829' : '#07072a')).attr('stroke', '#ffb829').attr('stroke-width', 2);
-    ag.append('text').attr('x', rx + 16).attr('y', (a) => ay(a) + 5).attr('font-size', fs).attr('font-weight', 600)
-      .attr('fill', (a) => (forceSel.kind === 'asset' && forceSel.name === a ? '#ffffff' : '#a6a6ab')).text((a) => a)
-      .call((sel) => wrap(sel, w - rx - 20));
+    ag.append('circle').attr('cx', rx).attr('cy', (a) => ay(a)).attr('r', 18).attr('fill', 'transparent');
+    ag.append('circle').attr('cx', rx).attr('cy', (a) => ay(a)).attr('r', (a) => (forceSel.kind === 'asset' && forceSel.name === a ? 8 : 6))
+      .attr('fill', (a) => (forceSel.kind === 'asset' && forceSel.name === a ? assetColor(a) : '#07072a')).attr('stroke', assetColor).attr('stroke-width', 2);
+    ag.append('text').attr('x', rx + 18).attr('y', (a) => ay(a) + 5).attr('font-size', fs).attr('font-weight', 600)
+      .attr('fill', (a) => (forceSel.kind === 'asset' && forceSel.name === a ? '#ffffff' : '#a6a9cf')).text((a) => a)
+      .call((sel) => wrap(sel, w - rx - 22));
 
     side.replaceChildren();
     side.append(el('h3', '', forceSel.kind === 'front' ? 'Frente' : 'Ativo'), el('p', 'front', forceSel.name));
@@ -1952,7 +2092,7 @@
       it.style.animationDelay = (side.children.length * 0.06) + 's';
       const a = el('p', 'a');
       a.append(mark(el('span', '', forceSel.kind === 'front' ? r.asset : r.front), { 'data-field': forceSel.kind === 'front' ? 'asset' : 'front' }),
-        mark(el('span', 'e ' + effClass(r.effect), r.effect), { 'data-field': 'effect' }));
+        mark(effChip(r.effect), { 'data-field': 'effect' }));
       it.append(a, mark(el('p', '', r.note), { 'data-field': 'note' }));
       side.appendChild(it);
     });

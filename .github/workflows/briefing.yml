@@ -119,7 +119,7 @@ jobs:
         env:
           VOZ_FILES: '1'
           VOZ_ONLY: caio
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY || secrets.ELEVEN_LABS_API_KEY }}
         run: |
           if [ -z "$ELEVENLABS_API_KEY" ]; then echo "Sem ELEVENLABS_API_KEY: hoje sem o Caio."; exit 0; fi
           mkdir -p /tmp/voz-caio

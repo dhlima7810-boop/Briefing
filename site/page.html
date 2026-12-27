@@ -2540,6 +2540,50 @@
       if (N.src) { N.src.onended = null; try { N.src.stop(); } catch (e) { } N.src = null; }
       if (N.ctx && N.ctx.state === 'suspended') N.ctx.resume().catch(() => {});
     };
+    /* ---- Ritmo: the speed changes, the voice does not. playbackRate on a buffer also moves the pitch
+       (calmo = deeper and dragged, rápido = higher and tense), so the audio is time-stretched instead (WSOLA):
+       the same voice, only slower or faster. Runs in slices so the page never freezes. ---- */
+    const rateNow = () => { const r = (Number(rateSel.value) || 0.96) / 0.96; return Math.abs(r - 1) < 0.005 ? 1 : r; };
+    const stretchPCM = async (chs, sr, r) => {
+      const len = chs[0].length, nc = chs.length;
+      const N = Math.max(256, Math.round(sr * 0.03)) & ~1, Hs = N >> 1, Ha = Hs * r;
+      const tol = Math.round(sr * 0.012), d = Math.max(1, Math.round(sr / 8000));
+      const outLen = Math.ceil(len / r);
+      const w = new Float32Array(N); for (let i = 0; i < N; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
+      const outs = chs.map(() => new Float32Array(outLen + N)), norm = new Float32Array(outLen + N);
+      let x = chs[0];
+      if (nc > 1) { x = new Float32Array(len); chs.forEach((c) => { for (let i = 0; i < len; i++) x[i] += c[i] / nc; }); }
+      const score = (a, b, step) => { let s = 0, e = 1e-9; for (let i = 0; i < N; i += step) { const ia = a + i, ib = b + i; const v = ib >= 0 && ib < len ? x[ib] : 0; s += (ia >= 0 && ia < len ? x[ia] : 0) * v; e += v * v; } return s / Math.sqrt(e); };
+      let prev = -Hs, k = 0, o = 0, t = performance.now();
+      while (o < outLen) {
+        const nom = Math.round(k * Ha), nat = prev + Hs; let best = 0;
+        if (k > 0) { // the piece that best continues the previous one, near where it should be
+          let bs = -Infinity;
+          for (let dl = -tol; dl <= tol; dl += d) { const sc = score(nat, nom + dl, d * 2); if (sc > bs) { bs = sc; best = dl; } }
+          const c0 = best; bs = -Infinity;
+          for (let dl = c0 - d + 1; dl <= c0 + d - 1; dl++) { const sc = score(nat, nom + dl, 2); if (sc > bs) { bs = sc; best = dl; } }
+        }
+        const p0 = nom + best;
+        for (let i = 0; i < N; i++) { const q = p0 + i; if (q < 0 || q >= len) continue; const wi = w[i]; norm[o + i] += wi; for (let c = 0; c < nc; c++) outs[c][o + i] += chs[c][q] * wi; }
+        prev = p0; k++; o += Hs;
+        if (performance.now() - t > 30) { await new Promise((res) => setTimeout(res, 0)); t = performance.now(); }
+      }
+      return outs.map((out) => { const y = new Float32Array(outLen); for (let i = 0; i < outLen; i++) y[i] = norm[i] > 1e-3 ? out[i] / norm[i] : 0; return y; });
+    };
+    const rated = async (key, buf) => {
+      const r = rateNow();
+      if (r === 1 || !buf) return { play: buf, r: 1 };
+      const ck = neuralName() + ':' + key + '@' + r.toFixed(3);
+      if (!N.cache.has(ck)) N.cache.set(ck, (async () => {
+        const chs = []; for (let c = 0; c < buf.numberOfChannels; c++) chs.push(buf.getChannelData(c));
+        const ys = await stretchPCM(chs, buf.sampleRate, r);
+        const out = N.ctx.createBuffer(ys.length, ys[0].length, buf.sampleRate);
+        ys.forEach((y, c) => out.getChannelData(c).set(y));
+        return out;
+      })().catch(() => null));
+      const play = await N.cache.get(ck);
+      return play ? { play, r } : { play: buf, r: 1 };
+    };
     const isMale = (v) => !!v && MALE.test(v.name);
 
     /* ---- speech text ---- */
@@ -2748,10 +2792,10 @@
     };
     const sentencesOf = (text) => { const t = String(text || ''); const parts = t.match(/[^.!?]+[.!?]*\s*/g) || [t]; let at = 0; const tot = t.length || 1; return parts.map((p) => { const o = { at: at / tot, text: p }; at += p.length; return o; }); };
     let followRaf = 0;
-    const trackNeural = (seg, src, buf) => {
+    const trackNeural = (seg, src, buf, at, dur) => { // buf = what plays (maybe stretched); at = start in it; dur = original length, so seg._at stays in original seconds
       cancelAnimationFrame(followRaf);
-      const marks = sentencesOf(seg.text); const off = seg._at || 0; const t0 = N.ctx.currentTime - off / (src.playbackRate.value || 1); let k = 0; // the first sentence is the block itself
-      N.pos = () => ({ seg, src, frac: (N.ctx.currentTime - t0) * src.playbackRate.value / (buf.duration || 1), dur: buf.duration || 0, marks });
+      const marks = sentencesOf(seg.text); const t0 = N.ctx.currentTime - at / (src.playbackRate.value || 1); let k = 0; // the first sentence is the block itself
+      N.pos = () => ({ seg, src, frac: (N.ctx.currentTime - t0) * src.playbackRate.value / (buf.duration || 1), dur: dur || 0, marks });
       if (seg.el && seg.el.id === 'bx-wx' && marks[0]) follow(seg, marks[0].text);
       const tick = () => {
         if (N.src !== src) return;
@@ -2817,12 +2861,14 @@
       focusSeg(seg); setUI();
       const nn = neuralName();
       if (!N.cache.has(nn + ':' + seg.key) && voiceData(nn).status !== 'ok') status.textContent = 'Preparando a voz…';
-      getBuffer(seg.key).then((buf) => {
+      getBuffer(seg.key).then(async (orig) => {
         if (my !== token || state !== 'playing') return;
-        if (!buf) { seg.noNeural = true; speakPhrase(); return; }
+        if (!orig) { seg.noNeural = true; speakPhrase(); return; }
+        const { play: buf, r } = await rated(seg.key, orig);
+        if (my !== token || state !== 'playing') return;
         const src = N.ctx.createBufferSource();
         src.buffer = buf;
-        src.playbackRate.value = (Number(rateSel.value) || 0.96) / 0.96;
+        src.playbackRate.value = 1;
         src.connect(N.ctx.destination);
         N.src = src; voiceOk = true; setUI();
         src.onended = () => {
@@ -2831,9 +2877,9 @@
           if (my !== token || state !== 'playing') return;
           gi++; pi = 0; clearTimeout(timer); timer = setTimeout(speakPhrase, 600);
         };
-        const at = Math.min(Math.max(0, seg._at || 0), Math.max(0, (buf.duration || 0) - 0.2));
-        src.start(0, at); trackNeural(seg, src, buf); seg._at = 0;
-        const nx = nextSeg(); if (nx && nx.key) getBuffer(nx.key).catch(() => {});
+        const at = Math.min(Math.max(0, seg._at || 0), Math.max(0, (orig.duration || 0) - 0.2)) / r;
+        src.start(0, at); trackNeural(seg, src, buf, at, orig.duration); seg._at = 0;
+        const nx = nextSeg(); if (nx && nx.key) getBuffer(nx.key).then((b) => rated(nx.key, b)).catch(() => {});
       }).catch(() => { if (my !== token || state !== 'playing') return; seg.noNeural = true; speakPhrase(); });
     };
     const cut = () => { token++; clearTimeout(timer); if (ok) synth.cancel(); stopNeural(); };
@@ -3431,7 +3477,13 @@
       const nn = neuralName(); if (nn) voiceData(nn);
       if (state === 'playing' || state === 'paused') { cut(); state = 'playing'; pi = 0; speakPhrase(); } else setUI();
     });
-    rateSel.addEventListener('change', () => { if (N.src) N.src.playbackRate.value = (Number(rateSel.value) || 0.96) / 0.96; });
+    rateSel.addEventListener('change', () => { // continue from the same point, now with the audio stretched to the new rhythm
+      if (state !== 'playing' || !N.src || !N.pos) return;
+      const p = N.pos(), sec = script[si], seg = sec && sec.segs[gi];
+      if (!seg || p.seg !== seg || p.src !== N.src) return;
+      seg._at = Math.max(0, p.frac * p.dur - 0.25);
+      cut(); state = 'playing'; playNeural(seg);
+    });
     const stageEl = document.getElementById('bx-stage');
     const warm = () => { const nn = neuralName(); if (nn) voiceData(nn); narration(); };
     stageEl.addEventListener('pointerenter', warm, { once: true });

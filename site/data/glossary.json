@@ -2,7 +2,8 @@
  {
   "term": "Selic",
   "aliases": [
-   "taxa Selic"
+   "taxa Selic",
+   "juros básicos"
   ],
   "section": "mercado",
   "text": "É a taxa básica de juros do Brasil. Serve de referência para empréstimos e investimentos."
@@ -13,16 +14,41 @@
    "Comitê de Política Monetária"
   ],
   "section": "mercado",
-  "text": "É o grupo do Banco Central que decide a Selic. Reúne-se a cada 45 dias, mais ou menos."
+  "text": "É o grupo do Banco Central que decide a Selic. Ele se reúne oito vezes por ano."
  },
  {
   "term": "Ibovespa",
   "aliases": [
    "Ibov",
-   "Bovespa"
+   "índice da bolsa"
   ],
   "section": "mercado",
-  "text": "É o principal índice da bolsa brasileira. Mostra a média das ações mais negociadas."
+  "text": "É o principal índice da bolsa brasileira, a B3. Mostra a média das ações mais negociadas."
+ },
+ {
+  "term": "B3",
+  "aliases": [
+   "bolsa de valores",
+   "Brasil Bolsa Balcão"
+  ],
+  "section": "mercado",
+  "text": "É a bolsa de valores do Brasil, em São Paulo. Lá são negociadas ações e outros papéis."
+ },
+ {
+  "term": "pregão",
+  "aliases": [
+   "sessão da bolsa"
+  ],
+  "section": "mercado",
+  "text": "É o período do dia em que a bolsa funciona e as ações são compradas e vendidas."
+ },
+ {
+  "term": "IPCA-15",
+  "aliases": [
+   "prévia da inflação"
+  ],
+  "section": "noticias",
+  "text": "É uma prévia da inflação oficial, feita pelo IBGE. Mede os preços de meados do mês anterior a meados do mês atual."
  },
  {
   "term": "IPCA",
@@ -30,7 +56,16 @@
    "inflação oficial"
   ],
   "section": "noticias",
-  "text": "É o índice oficial de inflação do Brasil, medido pelo IBGE. Mostra quanto os preços subiram."
+  "text": "É o índice oficial de inflação do Brasil, calculado pelo IBGE. A meta do governo é medida por ele."
+ },
+ {
+  "term": "teto da meta",
+  "aliases": [
+   "meta de inflação",
+   "limite da meta"
+  ],
+  "section": "noticias",
+  "text": "A meta de inflação é 3% ao ano, com tolerância de 1,5 ponto. Acima de 4,5%, a inflação passa do teto."
  },
  {
   "term": "IBGE",
@@ -38,24 +73,45 @@
    "Instituto Brasileiro de Geografia e Estatística"
   ],
   "section": "noticias",
-  "text": "É o órgão do governo que mede dados do país, como inflação, emprego e população."
+  "text": "É o órgão do governo que mede inflação, emprego, população e outros dados do país."
  },
  {
-  "term": "ETF",
+  "term": "Tesouro Nacional",
   "aliases": [
-   "fundo de índice",
-   "ETFs"
+   "Tesouro"
   ],
-  "section": "mercado",
-  "text": "É um fundo vendido na bolsa, que segue um índice ou um ativo, como o bitcoin."
+  "section": "noticias",
+  "text": "É a área do governo que cuida do caixa federal e da dívida pública."
  },
  {
-  "term": "Brent",
+  "term": "Ministério da Fazenda",
   "aliases": [
-   "petróleo Brent"
+   "Fazenda"
   ],
-  "section": "dossie",
-  "text": "É o tipo de petróleo usado como referência de preço no mundo."
+  "section": "noticias",
+  "text": "É o ministério que cuida da economia do governo, como impostos, gastos e dívida."
+ },
+ {
+  "term": "Caricom",
+  "aliases": [
+   "Comunidade do Caribe"
+  ],
+  "section": "noticias",
+  "text": "É um bloco de 15 países do Caribe que coopera em economia e política."
+ },
+ {
+  "term": "Hezbollah",
+  "aliases": [],
+  "section": "noticias",
+  "text": "É um grupo político e armado xiita do Líbano, apoiado pelo Irã."
+ },
+ {
+  "term": "cessar-fogo",
+  "aliases": [
+   "trégua"
+  ],
+  "section": "noticias",
+  "text": "É um acordo para parar os combates por um tempo, sem encerrar a guerra de vez."
  },
  {
   "term": "Estreito de Ormuz",
@@ -63,136 +119,86 @@
    "Ormuz"
   ],
   "section": "dossie",
-  "text": "É uma passagem de mar entre o Irã e a Península Arábica. Por ali passa muito do petróleo do mundo."
+  "text": "É um canal estreito entre o Irã e a península Arábica. Por ele passa grande parte do petróleo do mundo."
  },
  {
-  "term": "Ajuste fiscal",
+  "term": "exportação de chips",
   "aliases": [
-   "pacote fiscal",
-   "PLP do ajuste"
+   "controle de exportação",
+   "lei de chips"
   ],
   "section": "noticias",
-  "text": "São medidas para equilibrar as contas do governo, cortando gastos ou aumentando receitas."
+  "text": "São regras que limitam a venda de chips avançados a outros países, como a China."
  },
  {
-  "term": "Texto-base",
+  "term": "chip",
   "aliases": [
-   "texto principal"
+   "semicondutor",
+   "processador"
   ],
   "section": "noticias",
-  "text": "É a parte central de um projeto. Depois dela, os parlamentares votam mudanças separadas."
+  "text": "É a peça eletrônica que processa dados em celulares, computadores e sistemas de IA."
  },
  {
-  "term": "Destaque",
+  "term": "TSMC",
   "aliases": [
-   "destaques"
+   "Taiwan Semiconductor"
   ],
   "section": "noticias",
-  "text": "É um pedido para votar separadamente um trecho de um projeto já aprovado."
+  "text": "É a maior fabricante de chips sob encomenda do mundo, com sede em Taiwan."
  },
  {
-  "term": "Benefício fiscal",
+  "term": "bitcoin",
   "aliases": [
-   "incentivo fiscal",
-   "renúncia fiscal"
-  ],
-  "section": "noticias",
-  "text": "É um desconto de imposto dado pelo governo a um setor ou atividade."
- },
- {
-  "term": "Fed",
-  "aliases": [
-   "Federal Reserve",
-   "Banco Central americano"
+   "BTC"
   ],
   "section": "mercado",
-  "text": "É o banco central dos Estados Unidos. Decide os juros de lá."
+  "text": "É a maior criptomoeda do mundo. Funciona sem banco central, numa rede de computadores."
  },
  {
-  "term": "Nvidia",
-  "aliases": [],
-  "section": "ia",
-  "text": "É a empresa americana que faz a maioria dos chips usados para treinar inteligência artificial."
- },
- {
-  "term": "CEO",
+  "term": "Claude",
   "aliases": [
-   "presidente-executivo",
-   "executivo-chefe"
+   "Claude Opus",
+   "Claude Sonnet"
   ],
   "section": "ia",
-  "text": "É a pessoa que comanda o dia a dia de uma empresa."
- },
- {
-  "term": "Interino",
-  "aliases": [
-   "interina"
-  ],
-  "section": "ia",
-  "text": "É quem ocupa um cargo de forma temporária, até alguém ser escolhido."
- },
- {
-  "term": "IPO",
-  "aliases": [
-   "oferta pública inicial",
-   "estreia na bolsa"
-  ],
-  "section": "ia",
-  "text": "É quando uma empresa começa a vender ações na bolsa pela primeira vez."
+  "text": "É o assistente de inteligência artificial da empresa Anthropic."
  },
  {
   "term": "API",
-  "aliases": [],
-  "section": "ia",
-  "text": "É uma porta de acesso para programas conversarem entre si. Empresas usam para ligar a IA aos seus sistemas."
- },
- {
-  "term": "Token",
   "aliases": [
-   "tokens"
+   "interface de programação"
   ],
   "section": "ia",
-  "text": "É um pedacinho de texto que a IA lê ou escreve. Serve para medir o uso e o preço."
+  "text": "É a forma de um programa usar outro. Empresas pagam pela API para usar a IA em seus produtos."
  },
  {
-  "term": "Agente de IA",
+  "term": "agente de IA",
   "aliases": [
    "agente",
    "agentes"
   ],
   "section": "ia",
-  "text": "É uma IA que faz tarefas sozinha, como pesquisar, preencher formulários ou comprar."
- },
- {
-  "term": "CoreWeave",
-  "aliases": [],
-  "section": "ia",
-  "text": "É uma empresa americana que aluga computadores potentes para empresas de IA."
+  "text": "É uma IA que executa tarefas sozinha, como marcar compromissos ou fazer compras, em nome de alguém."
  },
  {
   "term": "ByteDance",
   "aliases": [],
   "section": "ia",
-  "text": "É a empresa chinesa dona do TikTok."
+  "text": "É a empresa chinesa dona do TikTok. Ela também desenvolve modelos de inteligência artificial."
  },
  {
-  "term": "DNA",
+  "term": "Casa Rosada",
   "aliases": [],
-  "section": "ia",
-  "text": "É a molécula que guarda as instruções genéticas de cada ser vivo."
+  "section": "dossie",
+  "text": "É a sede do governo da Argentina, em Buenos Aires."
  },
  {
-  "term": "APEC",
+  "term": "Itamaraty",
   "aliases": [
-   "Cooperação Econômica Ásia-Pacífico"
+   "Ministério das Relações Exteriores"
   ],
   "section": "noticias",
-  "text": "É um fórum de países da Ásia e do Pacífico para discutir comércio e economia."
- },
- {
-  "term": "Kremlin",
-  "aliases": [],
-  "section": "noticias",
-  "text": "É a sede do governo da Rússia, em Moscou. O nome também indica o próprio governo russo."
+  "text": "É o ministério que cuida da diplomacia do Brasil."
  }
 ]

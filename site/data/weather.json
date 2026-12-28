@@ -1,62 +1,62 @@
 [
  {
   "day_label": "Hoje",
-  "date": "2026-11-13",
-  "weekday": "Sexta-feira",
+  "date": "2026-12-28",
+  "weekday": "Segunda-feira",
   "condition": "Chuva",
-  "high": 25,
-  "low": 17,
-  "precip": 96,
-  "tip": "Leve guarda-chuva. Há risco de pancadas com trovoadas à tarde."
+  "high": 33,
+  "low": 22,
+  "precip": 91,
+  "tip": "Calor forte e pancadas à tarde e à noite. Leve guarda-chuva."
  },
  {
   "day_label": "Amanhã",
-  "date": "2026-11-14",
-  "weekday": "Sábado",
-  "condition": "Chuva",
-  "high": 26,
-  "low": 17,
-  "precip": 59,
-  "tip": "Pode chover pouco. Planeje o passeio com um plano B coberto."
- },
- {
-  "day_label": "Dom",
-  "date": "2026-11-15",
-  "weekday": "Domingo",
-  "condition": "Nublado",
-  "high": 27,
-  "low": 17,
-  "precip": 0,
-  "tip": "Dia firme, com muitas nuvens. Bom para resolver coisas na rua."
- },
- {
-  "day_label": "Seg",
-  "date": "2026-11-16",
-  "weekday": "Segunda-feira",
-  "condition": "Chuva",
-  "high": 29,
-  "low": 16,
-  "precip": 87,
-  "tip": "Calor e pancada rápida. Use roupa leve e tenha um guarda-chuva."
- },
- {
-  "day_label": "Ter",
-  "date": "2026-11-17",
+  "date": "2026-12-29",
   "weekday": "Terça-feira",
-  "condition": "Nublado",
-  "high": 28,
-  "low": 18,
-  "precip": 0,
-  "tip": "Tempo firme e quente. Beba água ao longo do dia."
+  "condition": "Chuva",
+  "high": 35,
+  "low": 22,
+  "precip": 76,
+  "tip": "Tarde muito quente. A chuva deve vir à noite. Beba bastante água."
  },
  {
   "day_label": "Qua",
-  "date": "2026-11-18",
+  "date": "2026-12-30",
   "weekday": "Quarta-feira",
+  "condition": "Poucas nuvens",
+  "high": 36,
+  "low": 23,
+  "precip": 49,
+  "tip": "Calor de 36 graus. Evite sol forte entre 10h e 16h."
+ },
+ {
+  "day_label": "Qui",
+  "date": "2026-12-31",
+  "weekday": "Quinta-feira",
+  "condition": "Sol",
+  "high": 36,
+  "low": 23,
+  "precip": 10,
+  "tip": "Véspera de Ano-Novo com sol e nuvens à tarde. Protetor solar e água."
+ },
+ {
+  "day_label": "Sex",
+  "date": "2027-01-01",
+  "weekday": "Sexta-feira",
+  "condition": "Poucas nuvens",
+  "high": 30,
+  "low": 23,
+  "precip": 20,
+  "tip": "Primeiro dia do ano mais ameno, com sol entre nuvens."
+ },
+ {
+  "day_label": "Sáb",
+  "date": "2027-01-02",
+  "weekday": "Sábado",
   "condition": "Chuva",
   "high": 25,
-  "low": 19,
-  "precip": 86,
-  "tip": "Chuva mais forte prevista. Saia com antecedência por causa do trânsito."
+  "low": 21,
+  "precip": 88,
+  "tip": "Queda de temperatura e pancadas à tarde. Planeje programas cobertos."
  }
 ]

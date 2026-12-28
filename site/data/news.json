@@ -2,51 +2,226 @@
  {
   "id": "n1",
   "tag": "Brasil",
-  "headline": "Senado aprova o texto principal do ajuste fiscal",
-  "summary": "Por 45 votos a 31, o Senado aprovou a base do pacote de contenção de gastos.",
-  "what": "O texto limita o aumento real dos gastos a 2% em anos de aperto. Também corta benefícios fiscais. Quatro destaques ficam para terça, dia 17.",
-  "why": "O governo espera melhorar as contas de 2027 entre R$ 45 e 56 bilhões. Depois do Senado, o projeto vai à Câmara.",
-  "source": "Agência Senado",
-  "date": "12/11/2026"
+  "headline": "Trabuco anuncia a equipe econômica do quarto mandato de Lula",
+  "summary": "O futuro ministro da Fazenda, Luiz Carlos Trabuco, apresentou seis nomes novos depois de reunião com Lula.",
+  "what": "Felipe Salto vai para o Tesouro, Samuel Pessôa para Política Econômica e Laura Carvalho para Reformas Econômicas. George Santoro será o secretário-executivo.",
+  "known": [
+   {
+    "text": "Rodrigo Toneto será chefe de gabinete, e Bráulio Borges, secretário-adjunto de Política Econômica.",
+    "kind": "Fato",
+    "source": "Agência Brasil"
+   },
+   {
+    "text": "Robinson Barreirinhas continua na Receita Federal, e Anelize Almeida, na Procuradoria da Fazenda.",
+    "kind": "Fato",
+    "source": "Agência Brasil"
+   },
+   {
+    "text": "Segundo a Agência Brasil, a equipe mistura defensores de ajuste fiscal, como Salto e Pessôa, e de investimento público, como Laura Carvalho.",
+    "kind": "Análise",
+    "source": "Agência Brasil"
+   },
+   {
+    "text": "Para Rebecca Nossig, da Nomad, o mercado reagiu bem aos nomes, e a bolsa subiu 0,63% no dia.",
+    "kind": "Análise",
+    "source": "BPMoney"
+   }
+  ],
+  "why": "Essa equipe vai cuidar das contas públicas a partir de 2027. Juros, dólar e impostos dependem das escolhas dela.",
+  "uncertain": "Ainda não há data de posse da equipe. As primeiras medidas também não foram anunciadas.",
+  "status": "Confirmado",
+  "sources": [
+   {
+    "name": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/trabuco-anuncia-equipe-economica-do-ministerio-da-fazenda",
+    "published": "23/12/2026 18:22"
+   },
+   {
+    "name": "BPMoney",
+    "url": "https://bpmoney.com.br/mercado/ibovespa-sobe-063-fecha-166-mil-pontos-dolar-cai-564/",
+    "published": "23/12/2026 18:24"
+   }
+  ],
+  "source": "Agência Brasil; BPMoney",
+  "date": "23/12/2026"
  },
  {
   "id": "n2",
   "tag": "Brasil",
-  "headline": "Inflação de outubro fica abaixo do esperado",
-  "summary": "O IPCA subiu 0,14% em outubro, depois de 0,82% em setembro, segundo o IBGE.",
-  "what": "Em 12 meses, a inflação está em 4,63%. O mercado esperava 0,25% no mês. Alimentos subiram, mas transporte e habitação caíram.",
-  "why": "Inflação menor alivia o bolso. Mas, por enquanto, não mudou as apostas para os juros.",
-  "source": "Forbes Brasil, com dados do IBGE",
-  "date": "12/11/2026"
+  "headline": "Prévia da inflação sobe 0,67% e passa do teto da meta",
+  "summary": "O IPCA-15 de dezembro subiu 0,67%, segundo o IBGE. Em 12 meses, a alta é de 5,08%.",
+  "what": "Em novembro, a prévia tinha subido 0,22%. Alimentos, transporte e habitação responderam por cerca de 82% da alta.",
+  "known": [
+   {
+    "text": "Alimentos e bebidas subiram 1,34%. Tomate subiu 16,52%, cebola 15,76% e batata 11,81%.",
+    "kind": "Fato",
+    "source": "InfoMoney"
+   },
+   {
+    "text": "As passagens aéreas subiram 12,47%, e a energia elétrica de casa, 1,39%.",
+    "kind": "Fato",
+    "source": "InfoMoney"
+   },
+   {
+    "text": "O resultado veio perto do esperado. A pesquisa da Reuters previa 0,66% no mês.",
+    "kind": "Fato",
+    "source": "InfoMoney"
+   },
+   {
+    "text": "A meta de inflação é de 3%, com tolerância até 4,5%. Os 5,08% ficam acima desse teto.",
+    "kind": "Fato",
+    "source": "InfoMoney"
+   }
+  ],
+  "why": "Comida e transporte mais caros pesam no orçamento das famílias. Inflação alta também segura os juros em 13,75%.",
+  "uncertain": "O IPCA oficial de dezembro só sai em janeiro. Ele pode ficar diferente da prévia.",
+  "status": "Confirmado",
+  "sources": [
+   {
+    "name": "InfoMoney, com dados do IBGE",
+    "url": "https://infomoney.com.br/economia/ipca-15-previa-inflacao-ibge-dezembro-ano-2026",
+    "published": "23/12/2026 09:01"
+   },
+   {
+    "name": "BPMoney",
+    "url": "https://bpmoney.com.br/mercado/ibovespa-sobe-063-fecha-166-mil-pontos-dolar-cai-564/",
+    "published": "23/12/2026 18:24"
+   }
+  ],
+  "source": "InfoMoney, com dados do IBGE; BPMoney",
+  "date": "23/12/2026"
  },
  {
   "id": "n3",
-  "tag": "Oriente Médio",
-  "headline": "Trump diz que não precisa de acordo com o Irã",
-  "summary": "O presidente encerrou as conversas com Teerã e tirou o vice JD Vance da negociação.",
-  "what": "Trump disse que os dias de acordo já passaram. Vance culpou a guerra pela derrota republicana nas eleições de meio de mandato.",
-  "why": "Sem conversa, cresce o risco de novo conflito. O petróleo Brent subiu 3,3% no dia.",
-  "source": "Roll Call; BPMoney",
-  "date": "12/11/2026"
+  "tag": "Américas",
+  "headline": "Países do Caribe se oferecem para mediar a tensão entre EUA e Cuba",
+  "summary": "A Caricom ofereceu mediação, com medo de um ataque americano a Cuba. Trump disse que decide nas próximas semanas.",
+  "what": "Em nota no domingo, a maioria dos líderes do bloco de 15 países alertou para os riscos de uma ação militar. A mediação depende do aceite dos dois governos.",
+  "known": [
+   {
+    "text": "Trump disse à NBC que vai decidir sobre uma ação militar nas próximas semanas. Sobre troca de regime, disse: vamos ver.",
+    "kind": "Fato",
+    "source": "Al Jazeera, com Reuters"
+   },
+   {
+    "text": "O Itamaraty repudiou, em nota de 23/12, a possibilidade de ação militar e criticou os exercícios americanos perto de Cuba.",
+    "kind": "Fato",
+    "source": "O Povo, com Agência Estado"
+   },
+   {
+    "text": "O embaixador americano na ONU, Mike Waltz, afirma que Cuba nunca esteve tão isolada. A Al Jazeera aponta que a conta dele somou votos contra, abstenções e ausências.",
+    "kind": "Alegação",
+    "source": "Al Jazeera, com Reuters"
+   },
+   {
+    "text": "Guiana reservou sua posição, e Trinidad e Tobago se afastou da nota.",
+    "kind": "Fato",
+    "source": "Al Jazeera, com Reuters"
+   }
+  ],
+  "why": "Um ataque a Cuba seria uma crise militar perto do Brasil. Afetaria a diplomacia da região e o petróleo.",
+  "uncertain": "Não se sabe se Washington ou Havana aceitam a mediação. Trump não disse que tipo de ação estuda.",
+  "status": "Confirmado",
+  "sources": [
+   {
+    "name": "Al Jazeera, com Reuters",
+    "url": "https://www.aljazeera.com/news/2026/12/27/caricom-offers-to-mediate-between-cuba-and-the-us-amid-rising-tensions",
+    "published": "27/12/2026 19:20"
+   },
+   {
+    "name": "O Povo, com Agência Estado",
+    "url": "https://www.opovo.com.br/noticias/mundo/2026/12/24/itamaraty-repudia-possibilidade-de-acao-militar-dos-eua-em-cuba.html",
+    "published": "24/12/2026 07:34"
+   }
+  ],
+  "source": "Al Jazeera, com Reuters; O Povo, com Agência Estado",
+  "date": "27/12/2026"
  },
  {
   "id": "n4",
-  "tag": "Europa",
-  "headline": "Putin recebe enviados de Trump em Moscou",
-  "summary": "Witkoff e Kushner conversaram com Putin sobre a guerra na Ucrânia. O Kremlin chamou o encontro de útil.",
-  "what": "Não houve avanço sobre território, o principal impasse. Uma nova rodada a três foi combinada, agora com europeus.",
-  "why": "A guerra afeta energia e comida no mundo todo. Putin deve falar com Trump na cúpula da APEC, ainda este mês.",
-  "source": "Reuters, via The Moscow Times",
-  "date": "12/11/2026"
+  "tag": "Oriente Médio",
+  "headline": "Ataque de Israel mata comandante do Hezbollah no Líbano",
+  "summary": "Mohammad Ali Sharaf, conhecido como Abu Issa, morreu num ataque ao sul de Beirute, mesmo com cessar-fogo.",
+  "what": "O ataque foi na sexta, 26/12. O Hezbollah confirmou a morte. O presidente do Líbano, Joseph Aoun, condenou a ação.",
+  "known": [
+   {
+    "text": "Segundo a AFP, o governo israelense disse ter atingido um membro da estrutura militar do Hezbollah.",
+    "kind": "Relato",
+    "source": "Brasil de Fato, com AFP"
+   },
+   {
+    "text": "Aoun chamou o ataque, e outros no Vale do Bekaa, de violação do cessar-fogo mediado pelos EUA.",
+    "kind": "Relato",
+    "source": "Brasil de Fato, com AFP"
+   },
+   {
+    "text": "O Irã, em nota citada pela agência Tasnim, chamou o ataque de ato terrorista.",
+    "kind": "Relato",
+    "source": "Brasil de Fato"
+   },
+   {
+    "text": "Apoiadores do Hezbollah bloquearam o acesso ao aeroporto de Beirute por mais de 18 horas.",
+    "kind": "Relato",
+    "source": "Brasil de Fato"
+   }
+  ],
+  "why": "O ataque testa o cessar-fogo no Líbano. Uma nova guerra ali envolveria Irã e Israel de novo.",
+  "uncertain": "Não se sabe se o Hezbollah vai revidar. O exército israelense não detalhou a operação.",
+  "status": "Reportado",
+  "sources": [
+   {
+    "name": "Brasil de Fato, com AFP e Tasnim",
+    "url": "https://www.brasildefato.com.br/2026/12/27/ataque-israelense-mata-comandante-do-hezbollah-no-libano-ira-condena-operacao/",
+    "published": "27/12/2026 11:20"
+   }
+  ],
+  "source": "Brasil de Fato, com AFP",
+  "date": "27/12/2026"
  },
  {
   "id": "n5",
   "tag": "Tecnologia",
-  "headline": "Jensen Huang deixa o comando da Nvidia",
-  "summary": "O fundador saiu do cargo de presidente-executivo depois de 33 anos. A diretora financeira, Colette Kress, assume interinamente.",
-  "what": "A Nvidia não deu motivo. A saída veio dias depois de Huang admitir um caso extraconjugal, ligado a suspeitas de espionagem.",
-  "why": "A Nvidia faz os chips que movem a IA. As ações chegaram a cair 14%, e as bolsas americanas fecharam em queda.",
-  "source": "TechCrunch; Al Jazeera",
-  "date": "12/11/2026"
+  "headline": "Trump deixa a lei que limita chips para a China entrar em vigor",
+  "summary": "Segundo a CoinDesk, Trump disse que não vai assinar a lei, mas vai deixá-la valer. Ele a chamou de hostil à China.",
+  "what": "O Congresso aprovou a lei por unanimidade. Na véspera de Natal, Trump tinha dito que ia assiná-la.",
+  "known": [
+   {
+    "text": "A lei exige aviso ao Congresso sobre licenças de exportação e recursos contra contrabando de chips.",
+    "kind": "Fato",
+    "source": "AP, via OPB"
+   },
+   {
+    "text": "Ela também pressiona aliados, como a Holanda, a não vender máquinas de chips avançados à China.",
+    "kind": "Fato",
+    "source": "AP, via OPB"
+   },
+   {
+    "text": "A China prometeu contramedidas firmes, segundo seu Ministério das Relações Exteriores.",
+    "kind": "Fato",
+    "source": "AP, via OPB"
+   },
+   {
+    "text": "Segundo a CoinDesk, ações de chips caíram na Ásia nesta segunda, lideradas por Samsung, SK Hynix e TSMC.",
+    "kind": "Relato",
+    "source": "CoinDesk"
+   }
+  ],
+  "why": "Chips são a base da inteligência artificial. A disputa pode encarecer aparelhos e reabrir a briga comercial entre EUA e China.",
+  "uncertain": "Não se sabe como a China vai responder. A data exata em que a lei passa a valer não foi informada.",
+  "status": "Reportado",
+  "sources": [
+   {
+    "name": "CoinDesk",
+    "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs",
+    "published": "28/12/2026 01:04"
+   },
+   {
+    "name": "AP, via OPB",
+    "url": "https://www.opb.org/article/2026/12/25/trump-says-he-will-sign-a-bill-curbing-china-s-access-to-advanced-u-s-chips/",
+    "published": "25/12/2026 16:37"
+   }
+  ],
+  "source": "CoinDesk; AP, via OPB",
+  "date": "28/12/2026"
  }
 ]

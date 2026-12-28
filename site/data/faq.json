@@ -1,0 +1,368 @@
+[
+ {
+  "q": "Como fica o tempo hoje em Guarulhos?",
+  "alt": [
+   "vai chover hoje",
+   "previsão de hoje",
+   "como está o clima hoje"
+  ],
+  "section": "clima",
+  "a": "Hoje faz até 33 graus, com mínima de 22. A chance de chuva é de 91%, com pancadas à tarde e à noite."
+ },
+ {
+  "q": "Vai fazer calor no Ano-Novo?",
+  "alt": [
+   "como fica o tempo no réveillon",
+   "previsão para 31 de dezembro",
+   "vai chover na virada"
+  ],
+  "section": "clima",
+  "a": "Sim. A quinta, 31, deve ter até 36 graus, com sol e nuvens à tarde. A chance de chuva é baixa."
+ },
+ {
+  "q": "Qual o dia mais quente da semana?",
+  "alt": [
+   "quando faz mais calor",
+   "dia mais quente"
+  ],
+  "section": "clima",
+  "a": "Quarta e quinta devem chegar a 36 graus em Guarulhos."
+ },
+ {
+  "q": "Quando volta a esfriar?",
+  "alt": [
+   "quando a temperatura cai",
+   "vai refrescar quando"
+  ],
+  "section": "clima",
+  "a": "No sábado, 2 de janeiro, a máxima cai para 25 graus, com chuva à tarde."
+ },
+ {
+  "q": "Quanto está o dólar?",
+  "alt": [
+   "cotação do dólar",
+   "valor do dólar",
+   "dólar hoje"
+  ],
+  "section": "mercado",
+  "a": "O dólar fechou a R$ 5,648 na quarta, 23 de dezembro, com queda de 0,10%. Foi o último pregão antes do Natal."
+ },
+ {
+  "q": "Por que o dólar caiu?",
+  "alt": [
+   "motivo da queda do dólar",
+   "o que fez o dólar cair"
+  ],
+  "section": "mercado",
+  "a": "Foi a segunda queda seguida, num dia de pouco movimento. Segundo uma analista da Nomad, o mercado gostou da nova equipe da Fazenda."
+ },
+ {
+  "q": "Quanto fechou a bolsa?",
+  "alt": [
+   "como fechou o Ibovespa",
+   "Ibovespa hoje",
+   "quantos pontos tem o Ibovespa"
+  ],
+  "section": "mercado",
+  "a": "O Ibovespa fechou a 166.987,43 pontos na quarta, 23, com alta de 0,63%. Na semana, subiu 1,17%."
+ },
+ {
+  "q": "Por que a bolsa subiu?",
+  "alt": [
+   "motivo da alta do Ibovespa",
+   "o que fez a bolsa subir"
+  ],
+  "section": "mercado",
+  "a": "Petrobras, Vale e bancos como o Itaú puxaram a alta. Uma analista da Nomad citou a boa reação à equipe de Trabuco."
+ },
+ {
+  "q": "A bolsa abre hoje?",
+  "alt": [
+   "tem pregão hoje",
+   "a B3 funciona hoje"
+  ],
+  "section": "mercado",
+  "a": "Sim, a B3 volta a abrir nesta segunda, 28. Ela fecha de novo em 31 de dezembro e em 1º de janeiro."
+ },
+ {
+  "q": "Quanto está o bitcoin?",
+  "alt": [
+   "preço do bitcoin",
+   "cotação do bitcoin"
+  ],
+  "section": "mercado",
+  "a": "O bitcoin estava perto de 48.500 dólares na madrugada desta segunda, com queda de cerca de 2%, segundo a CoinDesk."
+ },
+ {
+  "q": "Por que o bitcoin caiu?",
+  "alt": [
+   "motivo da queda do bitcoin",
+   "o que derrubou o bitcoin"
+  ],
+  "section": "mercado",
+  "a": "Segundo a CoinDesk, caiu junto com ações de chips na Ásia, depois da lei americana que limita chips para a China."
+ },
+ {
+  "q": "O bitcoin vai subir?",
+  "alt": [
+   "vale comprar bitcoin",
+   "o bitcoin vai cair mais"
+  ],
+  "section": "mercado",
+  "a": "Ninguém sabe, e o briefing não faz previsão de preço nem recomendação de investimento."
+ },
+ {
+  "q": "Qual é a Selic hoje?",
+  "alt": [
+   "quanto está a Selic",
+   "taxa de juros atual"
+  ],
+  "section": "mercado",
+  "a": "A Selic está em 13,75% ao ano. O Copom manteve a taxa por unanimidade em 9 de dezembro."
+ },
+ {
+  "q": "Quando os juros vão cair?",
+  "alt": [
+   "a Selic vai cair",
+   "quando corta a Selic"
+  ],
+  "section": "mercado",
+  "a": "O Banco Central não disse. Ele pediu serenidade e cautela, e o briefing não faz previsão."
+ },
+ {
+  "q": "Quem é o novo ministro da Fazenda?",
+  "alt": [
+   "quem vai comandar a Fazenda",
+   "ministro da Fazenda 2027"
+  ],
+  "section": "noticias",
+  "a": "É Luiz Carlos Trabuco, futuro ministro da Fazenda do quarto mandato de Lula."
+ },
+ {
+  "q": "Quem faz parte da nova equipe econômica?",
+  "alt": [
+   "nomes da equipe de Trabuco",
+   "quem Trabuco escolheu"
+  ],
+  "section": "noticias",
+  "a": "Felipe Salto vai para o Tesouro, Samuel Pessôa para Política Econômica e Laura Carvalho para Reformas. George Santoro será o secretário-executivo."
+ },
+ {
+  "q": "Quando foi anunciada a equipe da Fazenda?",
+  "alt": [
+   "quando Trabuco anunciou"
+  ],
+  "section": "noticias",
+  "a": "Em 23 de dezembro, depois de uma reunião de Trabuco com Lula no Palácio da Alvorada."
+ },
+ {
+  "q": "Quanto subiu a prévia da inflação?",
+  "alt": [
+   "IPCA-15 de dezembro",
+   "quanto foi a inflação"
+  ],
+  "section": "noticias",
+  "a": "O IPCA-15 de dezembro subiu 0,67%. Em 12 meses, a alta é de 5,08%."
+ },
+ {
+  "q": "A inflação passou do teto da meta?",
+  "alt": [
+   "inflação acima da meta",
+   "estourou a meta"
+  ],
+  "section": "noticias",
+  "a": "Sim. A prévia de 5,08% em 12 meses está acima do teto de 4,5%. O número oficial do ano sai em janeiro."
+ },
+ {
+  "q": "O que mais subiu de preço?",
+  "alt": [
+   "o que ficou mais caro",
+   "vilões da inflação"
+  ],
+  "section": "noticias",
+  "a": "Tomate subiu 16,52%, cebola 15,76% e batata 11,81%. As passagens aéreas subiram 12,47%."
+ },
+ {
+  "q": "Os EUA vão atacar Cuba?",
+  "alt": [
+   "vai ter guerra com Cuba",
+   "Trump vai invadir Cuba"
+  ],
+  "section": "noticias",
+  "a": "Ninguém sabe. Trump disse à NBC que decide nas próximas semanas sobre uma ação militar."
+ },
+ {
+  "q": "O que é a mediação da Caricom?",
+  "alt": [
+   "quem quer mediar EUA e Cuba",
+   "Caricom ofereceu o quê"
+  ],
+  "section": "noticias",
+  "a": "A Caricom, bloco de 15 países do Caribe, ofereceu mediar a tensão entre EUA e Cuba, se os dois governos aceitarem."
+ },
+ {
+  "q": "O que o Brasil disse sobre Cuba?",
+  "alt": [
+   "posição do Brasil sobre Cuba",
+   "nota do Itamaraty"
+  ],
+  "section": "noticias",
+  "a": "Em nota de 23 de dezembro, o Itamaraty repudiou a possibilidade de ação militar e criticou os exercícios americanos perto de Cuba."
+ },
+ {
+  "q": "Quem Israel matou no Líbano?",
+  "alt": [
+   "comandante do Hezbollah morto",
+   "quem morreu no ataque"
+  ],
+  "section": "noticias",
+  "a": "Mohammad Ali Sharaf, conhecido como Abu Issa, comandante militar do Hezbollah. O ataque foi na sexta, 26."
+ },
+ {
+  "q": "O cessar-fogo no Líbano acabou?",
+  "alt": [
+   "a trégua no Líbano caiu"
+  ],
+  "section": "noticias",
+  "a": "Não oficialmente. O presidente do Líbano, Joseph Aoun, chamou o ataque de violação do cessar-fogo."
+ },
+ {
+  "q": "O que diz a lei de chips?",
+  "alt": [
+   "lei que limita chips para a China",
+   "o que é a lei de exportação de chips"
+  ],
+  "section": "noticias",
+  "a": "Ela exige aviso ao Congresso sobre licenças, recursos contra contrabando e pressiona aliados a não vender máquinas de chips à China."
+ },
+ {
+  "q": "Trump assinou a lei de chips?",
+  "alt": [
+   "a lei de chips vai valer",
+   "Trump vetou a lei de chips"
+  ],
+  "section": "noticias",
+  "a": "Segundo a CoinDesk, Trump disse que não vai assinar, mas vai deixar a lei valer. Na véspera de Natal, ele tinha dito que assinaria."
+ },
+ {
+  "q": "Como a China reagiu à lei de chips?",
+  "alt": [
+   "resposta da China",
+   "China vai retaliar"
+  ],
+  "section": "noticias",
+  "a": "O Ministério das Relações Exteriores da China prometeu contramedidas firmes. Ainda não disse quais."
+ },
+ {
+  "q": "O que mudou no Claude?",
+  "alt": [
+   "novo Claude",
+   "Claude Opus 5.6"
+  ],
+  "section": "ia",
+  "a": "A Anthropic lançou o Opus 5.6 e o Sonnet 5.6 em 21 de dezembro. Eles melhoram em código e visão, pelo mesmo preço."
+ },
+ {
+  "q": "Até quando vale o uso em dobro do Claude?",
+  "alt": [
+   "bônus do Claude",
+   "Claude em dobro"
+  ],
+  "section": "ia",
+  "a": "Até 3 de janeiro, às 16h do horário do Pacífico, ou 21h em Brasília, para contas pagas elegíveis."
+ },
+ {
+  "q": "O que é o GPT-6.2 Cyber?",
+  "alt": [
+   "novo modelo da OpenAI de segurança"
+  ],
+  "section": "ia",
+  "a": "É um modelo da OpenAI que acha falhas em programas e escreve correções. Só organizações aprovadas têm acesso."
+ },
+ {
+  "q": "O que é o Muse Network?",
+  "alt": [
+   "agentes da Meta",
+   "Meta Muse"
+  ],
+  "section": "ia",
+  "a": "É um recurso da Meta em que o agente de uma pessoa combina planos com o agente de outra, como marcar um jantar."
+ },
+ {
+  "q": "O que a OpenAI propôs ao governo americano?",
+  "alt": [
+   "agência federal de IA",
+   "proposta de Sam Altman"
+  ],
+  "section": "ia",
+  "a": "Uma agência federal com poder de inspecionar e limitar os sistemas de IA mais poderosos."
+ },
+ {
+  "q": "Por que o chefe de IA da ByteDance saiu?",
+  "alt": [
+   "Wu Yonghui saiu"
+  ],
+  "section": "ia",
+  "a": "Não há motivo oficial. Segundo fontes anônimas do SCMP, ele perdeu poder e a direção estava insatisfeita com os modelos."
+ },
+ {
+  "q": "Os EUA querem conversar com o Irã?",
+  "alt": [
+   "conversa direta com o Irã",
+   "negociação EUA Irã"
+  ],
+  "section": "dossie",
+  "a": "Segundo a Reuters, JD Vance propôs conversa direta no início de dezembro. O Irã ainda não respondeu."
+ },
+ {
+  "q": "Trump vai atacar o Irã de novo?",
+  "alt": [
+   "nova guerra com o Irã"
+  ],
+  "section": "dossie",
+  "a": "Trump disse que decide os próximos passos no ano novo e que não tem plano imediato de nova ação militar."
+ },
+ {
+  "q": "Milei vai à posse de Lula?",
+  "alt": [
+   "Milei foi convidado",
+   "posse de Lula Argentina"
+  ],
+  "section": "dossie",
+  "a": "Não. Segundo o Diario de Pernambuco, Lula deixou Milei fora e convidou a vice Victoria Villarruel."
+ },
+ {
+  "q": "Quando é a posse de Lula?",
+  "alt": [
+   "data da posse"
+  ],
+  "section": "dossie",
+  "a": "Em 5 de janeiro de 2027, em Brasília."
+ },
+ {
+  "q": "Brasil e Argentina têm embaixador?",
+  "alt": [
+   "embaixada do Brasil na Argentina"
+  ],
+  "section": "dossie",
+  "a": "Não. Os dois países estão sem embaixadores, segundo o Diario de Pernambuco."
+ },
+ {
+  "q": "Qual a leitura geopolítica do dia?",
+  "alt": [
+   "resumo da geopolítica",
+   "o que pesa no mercado"
+  ],
+  "section": "geopolitica",
+  "a": "Chips, Cuba e Irã são as três frentes de fora. Na nossa análise, o mercado reagiu mais à nova Fazenda. Isso não é previsão."
+ },
+ {
+  "q": "O que isso muda para mim?",
+  "alt": [
+   "como isso me afeta",
+   "impacto no meu bolso"
+  ],
+  "section": "noticias",
+  "a": "A inflação de 5,08% encarece comida e passagens. Com ela, os juros seguem altos, em 13,75%, o que encarece crédito."
+ }
+]

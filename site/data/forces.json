@@ -1,44 +1,38 @@
 [
  {
-  "front": "Fim da negociação com o Irã",
-  "asset": "Petróleo",
+  "front": "Nova equipe da Fazenda",
+  "asset": "Ibovespa",
   "effect": "sobe",
-  "note": "O Brent subiu 3,3%, para 95,82 dólares."
+  "note": "Analista da Nomad disse que o mercado gostou dos nomes escolhidos por Trabuco."
  },
  {
-  "front": "Pacote fiscal visto como tímido",
+  "front": "Nova equipe da Fazenda",
   "asset": "Dólar",
-  "effect": "sobe",
-  "note": "Fechou a R$ 5,652, maior valor desde junho de 2025."
+  "effect": "cai",
+  "note": "Recuou 0,10%, para R$ 5,648, a segunda queda seguida."
  },
  {
-  "front": "Lucro 66,5% menor",
-  "asset": "Ações do Banco do Brasil",
+  "front": "Lei americana de chips",
+  "asset": "Ações de chips na Ásia",
   "effect": "caem",
-  "note": "Recuaram mais de 8% e puxaram o Ibovespa."
+  "note": "Samsung, SK Hynix e TSMC lideraram vendas, segundo a CoinDesk."
  },
  {
-  "front": "Petróleo em alta",
-  "asset": "Ações da Petrobras",
-  "effect": "sobem",
-  "note": "As preferenciais subiram 2,64%."
- },
- {
-  "front": "Saída de Jensen Huang",
-  "asset": "Ações de tecnologia",
-  "effect": "caem",
-  "note": "O Nasdaq caiu 0,39%."
- },
- {
-  "front": "Saídas dos ETFs e crise na Nvidia",
+  "front": "Lei americana de chips",
   "asset": "Bitcoin",
-  "effect": "perde fluxo",
-  "note": "Caiu 3,8%, para cerca de 71,5 mil dólares."
+  "effect": "cai",
+  "note": "Recuou cerca de 2%, para perto de US$ 48.500."
  },
  {
-  "front": "Inflação abaixo do esperado",
-  "asset": "Juros futuros",
-  "effect": "estáveis",
-  "note": "O IPCA de 0,14% não mudou as apostas para a Selic."
+  "front": "Inflação acima do teto",
+  "asset": "Selic",
+  "effect": "fica parada",
+  "note": "Prévia de 5,08% em 12 meses deixa os juros em 13,75%."
+ },
+ {
+  "front": "Risco de guerra no Golfo",
+  "asset": "Petróleo",
+  "effect": "fica sensível",
+  "note": "Nova luta ameaça o Estreito de Ormuz, segundo a Reuters."
  }
 ]

@@ -3,22 +3,22 @@
   "block": "A",
   "country": "EUA",
   "title": "Bloco A — Trump, Irã e instrumentos executivos",
-  "summary": "Trump encerrou a negociação com o Irã. Não achamos ordem executiva nova sobre o tema.",
+  "summary": "Os EUA propuseram conversa direta ao Irã, segundo a Reuters. Não achamos ordem executiva nova sobre o Irã.",
   "events": [
    {
-    "date": "12/11/2026",
-    "headline": "Sem acordo com Teerã",
-    "detail": "Trump disse que não precisa de acordo e tirou JD Vance da negociação."
+    "date": "início de dezembro de 2026",
+    "headline": "Convite para conversa direta",
+    "detail": "Uma autoridade iraniana disse à Reuters que JD Vance propôs negociar sem intermediários. Teerã ainda não respondeu."
    },
    {
-    "date": "12/11/2026",
-    "headline": "Comando militar nega preparo de guerra",
-    "detail": "A TV israelense Kan disse que os EUA pediram preparo a Israel. O comando chamou isso de especulação."
+    "date": "27/12/2026",
+    "headline": "Mensagem com WhatsApp",
+    "detail": "Segundo a Axios, citada pela Reuters, Scott Bessent também assinou a mensagem."
    },
    {
-    "date": "12/11/2026",
-    "headline": "Petróleo dispara",
-    "detail": "O Brent subiu 3,3%, para 95,82 dólares, com medo de novo conflito."
+    "date": "semana de 21/12/2026",
+    "headline": "Decisão fica para o ano novo",
+    "detail": "Trump disse que não tem plano imediato de nova ação militar contra o Irã."
    }
   ]
  },
@@ -26,17 +26,22 @@
   "block": "B",
   "country": "Brasil",
   "title": "Bloco B — Planalto em tensão diplomática com a Argentina",
-  "summary": "Sem fato oficial novo entre os dois governos. O último foi em 11 de novembro. As embaixadas seguem sem embaixador.",
+  "summary": "Lula deixou Milei fora da posse de 5 de janeiro e convidou a vice Victoria Villarruel. Os dois países seguem sem embaixador.",
   "events": [
    {
-    "date": "08/11/2026",
-    "headline": "Soberania no pronunciamento",
-    "detail": "Lula disse que o Brasil não cabe no quintal de ninguém."
+    "date": "22/12/2026",
+    "headline": "Milei fora da posse",
+    "detail": "Lula convidou Villarruel, rompida com Milei, e nomes da oposição argentina, segundo o Diario de Pernambuco, citando o UOL."
    },
    {
-    "date": "11/11/2026",
-    "headline": "Irã mira forças argentinas",
-    "detail": "Teerã chamou militares argentinos de terroristas. O Brasil não comentou."
+    "date": "22/12/2026",
+    "headline": "Embaixadas vazias",
+    "detail": "O Brasil não nomeou embaixador depois que membros do governo Milei questionaram, sem provas, a vitória de Lula."
+   },
+   {
+    "date": "22/12/2026",
+    "headline": "Sem reação oficial",
+    "detail": "Não achamos resposta oficial da Casa Rosada ao convite."
    }
   ]
  },
@@ -44,22 +49,22 @@
   "block": "C",
   "country": "Análise",
   "title": "Bloco C — Leitura cruzada",
-  "summary": "O Senado avançou no ajuste, mas o dólar subiu forte. O medo veio de fora e da dúvida fiscal.",
+  "summary": "Nossa leitura: a semana trouxe pressão militar dos EUA no Caribe e no Golfo. O Brasil reage com notas e com a escolha da equipe econômica.",
   "events": [
    {
-    "date": "12/11/2026",
-    "headline": "Dólar no maior valor desde junho de 2025",
-    "detail": "Fechou a R$ 5,652, alta de 1,62%."
+    "date": "23/12/2026",
+    "headline": "Itamaraty contra ação em Cuba",
+    "detail": "O Brasil defendeu a não intervenção e criticou os exercícios americanos."
    },
    {
-    "date": "12/11/2026",
-    "headline": "Ajuste passa no Senado",
-    "detail": "Texto-base aprovado por 45 a 31. Destaques ficam para terça."
+    "date": "23/12/2026",
+    "headline": "Mercado aprova a nova Fazenda",
+    "detail": "A bolsa subiu e o dólar caiu no dia em que Trabuco anunciou a equipe."
    },
    {
-    "date": "12/11/2026",
-    "headline": "Inflação abaixo do esperado",
-    "detail": "O IPCA subiu 0,14% em outubro. Em 12 meses, 4,63%."
+    "date": "27/12/2026",
+    "headline": "Duas frentes abertas",
+    "detail": "Irã e Cuba dependem de decisões de Trump no início de 2027."
    }
   ]
  }

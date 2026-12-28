@@ -6,33 +6,27 @@
   "note": "Maior fechamento da história, segundo a Suno."
  },
  {
-  "label": "Sexta queda",
-  "date": "03/11/2026",
-  "points": 164993,
-  "note": "Queda de 1,74%, na véspera do Copom."
+  "label": "Último briefing",
+  "date": "12/11/2026",
+  "points": 171324.31,
+  "note": "Queda de 0,43%, com Banco do Brasil e tecnologia."
  },
  {
-  "label": "Fim da semana",
-  "date": "06/11/2026",
-  "points": 168498.45,
-  "note": "Alta de 1,39%. Na semana, subiu 0,34%."
+  "label": "Semana parada",
+  "date": "18/12/2026",
+  "points": 165061,
+  "note": "Alta de só 0,02%, segundo o BB Investalk."
  },
  {
-  "label": "Alívio do petróleo",
-  "date": "09/11/2026",
-  "points": 172236.05,
-  "note": "Alta de 2,22%, na máxima do dia."
- },
- {
-  "label": "Pacote fiscal",
-  "date": "11/11/2026",
-  "points": 172060.44,
-  "note": "Alta de 0,42%, com o pacote no radar."
+  "label": "Blue chips",
+  "date": "21/12/2026",
+  "points": 167388.4,
+  "note": "Alta de 1,41%, com Petrobras, bancos e Vale."
  },
  {
   "label": "Último fechamento",
-  "date": "12/11/2026",
-  "points": 171324.31,
-  "note": "Queda de 0,43%, com Banco do Brasil e Nvidia."
+  "date": "23/12/2026",
+  "points": 166987.43,
+  "note": "Alta de 0,63%, último pregão antes do Natal."
  }
 ]

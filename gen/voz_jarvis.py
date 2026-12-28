@@ -43,7 +43,7 @@ SAY = [
 SAY_EL = [(r'\bZyra\b', 'Záira'), (r'\bRyck\b', 'Rique'), (r'\bDheryck\b', 'Dérik'), (r'\bIA\b', 'I A'), (r'\bEUA\b', 'Estados Unidos'),
           (r'\bpts\b', 'pontos'), (r'\bp\.p\.', 'pontos percentuais')]
 
-def speakable(s, say=None):
+def speakable(s, say=None, words=False):
     s = str(s or '')
     s = re.sub(r'(\d{1,2})/(\d{1,2})/(\d{4})', lambda m: f"{int(m[1])} de {MONTHS[int(m[2]) - 1]} de {m[3]}" if 1 <= int(m[2]) <= 12 else m[0], s)
     s = re.sub(r'(\d{1,2})/(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)/(\d{4})', lambda m: f"{int(m[1])} de {MONTHS[MON3[m[2].lower()]]} de {m[3]}", s, flags=re.I)
@@ -65,7 +65,107 @@ def speakable(s, say=None):
         s = re.sub(pat, rep, s)
     s = re.sub(r'(\w)\s?[–—]\s?(\w)', r'\1, \2', s)
     s = re.sub(r'[▾▲▼·•"“”]', ' ', s)
+    if words: s = por_extenso(s)
     return re.sub(r'\s+', ' ', s).strip()
+
+# ---- numbers spelled out in Portuguese (for voices that read digits badly, like ElevenLabs Flash) ----
+_UN = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze',
+       'catorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove']
+_DEZ = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa']
+_CEN = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos']
+_FEM = {'um': 'uma', 'dois': 'duas'}
+
+def _ate999(n, fem=False):
+    if n == 100: return 'cem'
+    c, r = divmod(n, 100)
+    parts = []
+    if c:
+        w = _CEN[c]
+        parts.append(w[:-2] + 'as' if fem and c > 1 else w)
+    if r:
+        if r < 20: w = _UN[r]
+        else:
+            d, u = divmod(r, 10)
+            w = _DEZ[d] + (' e ' + _UN[u] if u else '')
+        if fem: w = ' '.join(_FEM.get(x, x) for x in w.split())
+        parts.append(w)
+    return ' e '.join(parts)
+
+def extenso(n, fem=False):
+    """int -> words: 166987 -> 'cento e sessenta e seis mil novecentos e oitenta e sete'."""
+    n = int(n)
+    if n < 0: return 'menos ' + extenso(-n, fem)
+    if n < 1000: return _UN[n] if n == 0 else _ate999(n, fem)
+    groups = []                                   # [(value, scale index)] from the top
+    i = 0
+    while n:
+        n, g = divmod(n, 1000)
+        if g: groups.append((g, i))
+        i += 1
+    groups.reverse()
+    out = []
+    for g, sc in groups:
+        if sc == 0: w = _ate999(g, fem)
+        elif sc == 1: w = 'mil' if g == 1 else _ate999(g, fem) + ' mil'
+        else:
+            nome = [('milhão', 'milhões'), ('bilhão', 'bilhões'), ('trilhão', 'trilhões')][min(sc, 4) - 2]
+            w = _ate999(g) + ' ' + (nome[0] if g == 1 else nome[1])
+        out.append((g, w))
+    s = out[0][1]
+    for k, (g, w) in enumerate(out[1:], 2):
+        last = k == len(out)
+        s += (' e ' if last and (g < 100 or g % 100 == 0) else ' ') + w     # 'mil e cem', 'mil duzentos e cinquenta'
+    return s
+
+def _decimais(d):
+    """digits after the comma: '43' -> 'quarenta e três', '05' -> 'zero cinco', '648' -> 'seiscentos e quarenta e oito'."""
+    zeros = len(d) - len(d.lstrip('0'))
+    resto = d.lstrip('0')
+    return ' '.join(['zero'] * zeros + ([extenso(int(resto))] if resto else []))
+
+# nouns that make 'um/dois/duzentos' feminine: 'duas horas', 'duzentas pessoas'
+_FEM_NOUN = r'(?:horas?|pessoas?|vezes|semanas?|toneladas?|libras?|ações|empresas?|vagas?|mortes?|vítimas?|crianças?|mulheres|cidades?|páginas?|unidades?|doses?|famílias?|escolas?|tropas?|casas?)'
+_ORD_M = ['', 'primeiro', 'segundo', 'terceiro', 'quarto', 'quinto', 'sexto', 'sétimo', 'oitavo', 'nono', 'décimo']
+
+def _num(m, fem_next):
+    inteiro, dec = m.group(1), m.group(2)
+    fem = bool(fem_next)
+    w = extenso(int(inteiro), fem and not dec)
+    if dec: w += ' vírgula ' + _decimais(dec)
+    return w
+
+def por_extenso(s):
+    """Spell out every number left in an already 'speakable' sentence (dates, R$, %, thousands dots done before)."""
+    # money with exactly 2 decimals: '5,64 reais' -> 'cinco reais e sessenta e quatro centavos'
+    def money(m):
+        i, c, moeda = int(m[1]), int(m[2]), m[3]
+        um = {'reais': 'real', 'dólares': 'dólar', 'euros': 'euro'}[moeda]
+        cent = extenso(c) + (' centavo' if c == 1 else ' centavos')
+        if i == 0 and c: return cent
+        return extenso(i) + ' ' + (um if i == 1 else moeda) + (' e ' + cent if c else '')
+    s = re.sub(r'(?<![\d,])(\d+),(\d{2})\s(reais|dólares|euros)\b', money, s)
+    # temperatures: 31°C, 18°
+    s = re.sub(r'(\d+)\s?°\s?C?(?![A-Za-z])', lambda m: extenso(int(m[1])) + (' grau' if int(m[1]) == 1 else ' graus'), s)
+    s = re.sub(r'(?<=[A-Za-z])-(?=\d)', ' ', s)      # GPT-4 -> GPT 4
+    # ordinals: 1º, 2ª
+    def ordinal(m):
+        n = int(m[1])
+        if not 1 <= n <= 10: return extenso(n)
+        return _ORD_M[n][:-1] + 'a' if m[2] == 'ª' else _ORD_M[n]
+    s = re.sub(r'\b(\d{1,2})\s?([ºª])', ordinal, s)
+    # times: 17:00, 7:30, 14h, 14h30
+    def hora(h, mi):
+        h, mi = int(h), int(mi or 0)
+        w = extenso(h, fem=True) + (' hora' if h in (0, 1) else ' horas')
+        return w + (' e ' + extenso(mi) if mi else '')
+    s = re.sub(r'\b(\d{1,2}):(\d{2})\b', lambda m: hora(m[1], m[2]) if int(m[1]) < 24 and int(m[2]) < 60 else m[0], s)
+    s = re.sub(r'\b(\d{1,2})h(\d{2})?\b', lambda m: hora(m[1], m[2]) if int(m[1]) < 24 else m[0], s)
+    # versions written with a dot: 'Gemini 2.5' -> 'dois ponto cinco'
+    s = re.sub(r'(?<![\d,])(\d+)\.(\d{1,2})(?![\d])', lambda m: extenso(int(m[1])) + ' ponto ' + _decimais(m[2]), s)
+    # everything else: 166987,43 / 2026 / 48 / COP30
+    s = re.sub(r'(\d+)(?:,(\d+))?(?=(\s+(?:de\s+)?' + _FEM_NOUN + r'\b)?)',
+               lambda m: ' ' + _num(m, m.group(3)) + ' ', s)
+    return re.sub(r'\s+', ' ', s).replace(' ,', ',').replace(' .', '.').strip()
 
 def arr(v):
     if isinstance(v, list): return v
@@ -325,7 +425,7 @@ EL_FOR = 'caio'
 
 def el_mp3(text):
     import urllib.request
-    body = json.dumps({'text': speakable(text, SAY_EL), 'model_id': EL_MODEL, 'language_code': 'pt',
+    body = json.dumps({'text': speakable(text, SAY_EL, words=True), 'model_id': EL_MODEL, 'language_code': 'pt',
                        'voice_settings': {'stability': 0.5, 'similarity_boost': 0.75, 'speed': 0.97}}).encode()
     req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{EL_VOICE}?output_format=mp3_22050_32',
                                  data=body, headers={'xi-api-key': EL_KEY, 'Content-Type': 'application/json', 'Accept': 'audio/mpeg'})
@@ -356,7 +456,7 @@ def eleven_voice(units):
     except Exception as e:
         print(f'::warning::ElevenLabs falhou ({getattr(e, "code", "") or e}); hoje sem a voz Caio (James e Dora seguem).')
         return None
-    print(f'ElevenLabs: {len(out)} trechos, {sum(len(speakable(u["text"], SAY_EL)) for u, _, _ in out)} caracteres')
+    print(f'ElevenLabs: {len(out)} trechos, {sum(len(speakable(u["text"], SAY_EL, words=True)) for u, _, _ in out)} caracteres')
     return out
 
 def to_mp3_bytes(x, sr):

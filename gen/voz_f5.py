@@ -35,7 +35,7 @@ def main():
     m = F5TTS(model='F5TTS_Base', ckpt_file=hf_hub_download(MODEL_REPO, MODEL_FILE), device='cpu')
     t0 = time.time(); chars = 0
     for u in units:
-        text = vj.speakable(u['text'], vj.SAY_EL)
+        text = vj.speakable(u['text'], vj.SAY_EL, words=True)
         if not text: continue
         with tempfile.TemporaryDirectory() as t:
             w = os.path.join(t, 'a.wav')

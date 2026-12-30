@@ -6,27 +6,27 @@
   "note": "Maior fechamento da história, segundo a Suno."
  },
  {
-  "label": "Último briefing",
-  "date": "12/11/2026",
-  "points": 171324.31,
-  "note": "Queda de 0,43%, com Banco do Brasil e tecnologia."
+  "label": "Mínima do ano",
+  "date": "14/12/2026",
+  "points": 163550.43,
+  "note": "Queda de 0,98%, menor fechamento desde 13 de janeiro, segundo a Reuters."
  },
  {
-  "label": "Semana parada",
-  "date": "18/12/2026",
-  "points": 165061,
-  "note": "Alta de só 0,02%, segundo o BB Investalk."
+  "label": "Antes do Natal",
+  "date": "23/12/2026",
+  "points": 166987.43,
+  "note": "Alta de 0,63%, com a nova equipe da Fazenda."
  },
  {
-  "label": "Blue chips",
-  "date": "21/12/2026",
-  "points": 167388.4,
-  "note": "Alta de 1,41%, com Petrobras, bancos e Vale."
+  "label": "Ataque a Cuba",
+  "date": "28/12/2026",
+  "points": 166994.78,
+  "note": "Estável, com alta de 0,01%, segundo a B3."
  },
  {
   "label": "Último fechamento",
-  "date": "23/12/2026",
-  "points": 166987.43,
-  "note": "Alta de 0,63%, último pregão antes do Natal."
+  "date": "29/12/2026",
+  "points": 168224,
+  "note": "Alta de 0,74%, com emprego recorde e Banco do Brasil."
  }
 ]

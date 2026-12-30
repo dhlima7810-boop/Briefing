@@ -1,38 +1,38 @@
 [
  {
-  "front": "Nova equipe da Fazenda",
-  "asset": "Ibovespa",
-  "effect": "sobe",
-  "note": "Analista da Nomad disse que o mercado gostou dos nomes escolhidos por Trabuco."
- },
- {
-  "front": "Nova equipe da Fazenda",
+  "front": "Ataque dos EUA a Cuba",
   "asset": "Dólar",
-  "effect": "cai",
-  "note": "Recuou 0,10%, para R$ 5,648, a segunda queda seguida."
+  "effect": "sobe",
+  "note": "Subiu 0,56% na segunda, para R$ 5,68, e devolveu um pouco na terça."
  },
  {
-  "front": "Lei americana de chips",
-  "asset": "Ações de chips na Ásia",
-  "effect": "caem",
-  "note": "Samsung, SK Hynix e TSMC lideraram vendas, segundo a CoinDesk."
- },
- {
-  "front": "Lei americana de chips",
+  "front": "Ataque dos EUA a Cuba",
   "asset": "Bitcoin",
   "effect": "cai",
-  "note": "Recuou cerca de 2%, para perto de US$ 48.500."
+  "note": "Caiu perto de 3% na segunda, para cerca de 48 mil dólares."
+ },
+ {
+  "front": "Desemprego recorde de baixa",
+  "asset": "Ibovespa",
+  "effect": "sobe",
+  "note": "Analista da Nomad disse que os dados vieram como esperado e ajudaram a bolsa."
+ },
+ {
+  "front": "Troca no Banco do Brasil",
+  "asset": "Ações do Banco do Brasil",
+  "effect": "sobem",
+  "note": "Alta de 2,54% com a escolha de Rossano Maranhão, segundo a Folha."
+ },
+ {
+  "front": "Irã recusa conversa",
+  "asset": "Petróleo",
+  "effect": "fica sensível",
+  "note": "Ormuz e o bloqueio naval seguem no centro do risco."
  },
  {
   "front": "Inflação acima do teto",
   "asset": "Selic",
   "effect": "fica parada",
-  "note": "Prévia de 5,08% em 12 meses deixa os juros em 13,75%."
- },
- {
-  "front": "Risco de guerra no Golfo",
-  "asset": "Petróleo",
-  "effect": "fica sensível",
-  "note": "Nova luta ameaça o Estreito de Ormuz, segundo a Reuters."
+  "note": "Juros em 13,75%, e o Focus subiu a inflação de 2026 para 5,21%."
  }
 ]

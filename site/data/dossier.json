@@ -3,22 +3,22 @@
   "block": "A",
   "country": "EUA",
   "title": "Bloco A — Trump, Irã e instrumentos executivos",
-  "summary": "Os EUA propuseram conversa direta ao Irã, segundo a Reuters. Não achamos ordem executiva nova sobre o Irã.",
+  "summary": "O Irã recusou conversa direta sem fim das sanções. Trump voltou a ameaçar um alvo nuclear, mas não deu ordem de ataque.",
   "events": [
    {
-    "date": "início de dezembro de 2026",
-    "headline": "Convite para conversa direta",
-    "detail": "Uma autoridade iraniana disse à Reuters que JD Vance propôs negociar sem intermediários. Teerã ainda não respondeu."
+    "date": "29/12/2026",
+    "headline": "Teerã põe condições",
+    "detail": "O porta-voz Esmaeil Baqaei disse que conversar é inútil sem tirar sanções e o bloqueio naval."
    },
    {
-    "date": "27/12/2026",
-    "headline": "Mensagem com WhatsApp",
-    "detail": "Segundo a Axios, citada pela Reuters, Scott Bessent também assinou a mensagem."
+    "date": "28/12/2026",
+    "headline": "Ameaça à montanha Pickaxe",
+    "detail": "Trump disse que viu pouca atividade no local, mas que pouca já é demais, segundo o Jerusalem Post."
    },
    {
-    "date": "semana de 21/12/2026",
-    "headline": "Decisão fica para o ano novo",
-    "detail": "Trump disse que não tem plano imediato de nova ação militar contra o Irã."
+    "date": "28/12/2026",
+    "headline": "Cuba no mesmo pacote",
+    "detail": "Trump disse que os drones de Cuba poderiam ser do Irã. Não apresentou provas."
    }
   ]
  },
@@ -26,22 +26,17 @@
   "block": "B",
   "country": "Brasil",
   "title": "Bloco B — Planalto em tensão diplomática com a Argentina",
-  "summary": "Lula deixou Milei fora da posse de 5 de janeiro e convidou a vice Victoria Villarruel. Os dois países seguem sem embaixador.",
+  "summary": "Sem fato novo desde 22/12, quando Lula deixou Milei fora da posse. O Planalto agora concentra a diplomacia em Cuba.",
   "events": [
    {
     "date": "22/12/2026",
-    "headline": "Milei fora da posse",
-    "detail": "Lula convidou Villarruel, rompida com Milei, e nomes da oposição argentina, segundo o Diario de Pernambuco, citando o UOL."
+    "headline": "Último fato",
+    "detail": "Lula convidou a vice Victoria Villarruel, e não Milei, para a posse."
    },
    {
-    "date": "22/12/2026",
-    "headline": "Embaixadas vazias",
-    "detail": "O Brasil não nomeou embaixador depois que membros do governo Milei questionaram, sem provas, a vitória de Lula."
-   },
-   {
-    "date": "22/12/2026",
-    "headline": "Sem reação oficial",
-    "detail": "Não achamos resposta oficial da Casa Rosada ao convite."
+    "date": "28/12/2026",
+    "headline": "Foco em Cuba",
+    "detail": "Lula pediu reunião urgente do Conselho de Segurança da ONU sobre o ataque americano."
    }
   ]
  },
@@ -49,22 +44,22 @@
   "block": "C",
   "country": "Análise",
   "title": "Bloco C — Leitura cruzada",
-  "summary": "Nossa leitura: a semana trouxe pressão militar dos EUA no Caribe e no Golfo. O Brasil reage com notas e com a escolha da equipe econômica.",
+  "summary": "Nossa leitura: os EUA passaram da ameaça à ação em Cuba e mantêm pressão sobre o Irã. O Brasil escolheu a ONU como palco.",
   "events": [
    {
-    "date": "23/12/2026",
-    "headline": "Itamaraty contra ação em Cuba",
-    "detail": "O Brasil defendeu a não intervenção e criticou os exercícios americanos."
+    "date": "28/12/2026",
+    "headline": "Da ameaça ao ataque",
+    "detail": "O ataque a Havana tirou a dúvida que o briefing anterior registrava."
    },
    {
-    "date": "23/12/2026",
-    "headline": "Mercado aprova a nova Fazenda",
-    "detail": "A bolsa subiu e o dólar caiu no dia em que Trabuco anunciou a equipe."
+    "date": "29/12/2026",
+    "headline": "Mercado calmo",
+    "detail": "A bolsa subiu 0,74% e o dólar ficou parado, um dia depois do susto."
    },
    {
-    "date": "27/12/2026",
-    "headline": "Duas frentes abertas",
-    "detail": "Irã e Cuba dependem de decisões de Trump no início de 2027."
+    "date": "29/12/2026",
+    "headline": "Isolamento parcial",
+    "detail": "China, Rússia e França criticaram o ataque, e a Colômbia apoiou, segundo a Al Jazeera."
    }
   ]
  }

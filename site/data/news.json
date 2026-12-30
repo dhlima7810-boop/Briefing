@@ -1,227 +1,216 @@
 [
  {
   "id": "n1",
-  "tag": "Brasil",
-  "headline": "Trabuco anuncia a equipe econômica do quarto mandato de Lula",
-  "summary": "O futuro ministro da Fazenda, Luiz Carlos Trabuco, apresentou seis nomes novos depois de reunião com Lula.",
-  "what": "Felipe Salto vai para o Tesouro, Samuel Pessôa para Política Econômica e Laura Carvalho para Reformas Econômicas. George Santoro será o secretário-executivo.",
+  "tag": "Américas",
+  "headline": "EUA atacam Havana, e a ONU discute o caso em reunião de emergência",
+  "summary": "Trump anunciou um ataque a instalações militares em Havana. Guterres disse que a ação viola o direito internacional.",
+  "what": "Na madrugada de 28/12, os EUA atingiram uma instalação militar e um estaleiro naval em Havana. No dia 29, o Conselho de Segurança da ONU fez reunião de emergência.",
+  "since": "28/12",
+  "changed": "No último briefing, Trump ainda dizia que decidiria nas próximas semanas. Agora o ataque aconteceu, e o caso chegou à ONU.",
   "known": [
    {
-    "text": "Rodrigo Toneto será chefe de gabinete, e Bráulio Borges, secretário-adjunto de Política Econômica.",
+    "text": "Trump disse que o alvo era um programa cubano de drones e mísseis. Ele não apresentou provas.",
+    "kind": "Alegação",
+    "source": "ONU News"
+   },
+   {
+    "text": "O secretário-geral da ONU, António Guterres, disse que o ataque viola o direito internacional e pediu contenção.",
+    "kind": "Fato",
+    "source": "ONU News"
+   },
+   {
+    "text": "Segundo a Al Jazeera, China, Rússia e França também criticaram o ataque, e a Colômbia apoiou os EUA. Não houve votação.",
+    "kind": "Relato",
+    "source": "Al Jazeera"
+   },
+   {
+    "text": "Lula pediu, em carta, que o Conselho se reunisse com urgência. Ele disse que o ataque afronta a América Latina.",
     "kind": "Fato",
     "source": "Agência Brasil"
-   },
-   {
-    "text": "Robinson Barreirinhas continua na Receita Federal, e Anelize Almeida, na Procuradoria da Fazenda.",
-    "kind": "Fato",
-    "source": "Agência Brasil"
-   },
-   {
-    "text": "Segundo a Agência Brasil, a equipe mistura defensores de ajuste fiscal, como Salto e Pessôa, e de investimento público, como Laura Carvalho.",
-    "kind": "Análise",
-    "source": "Agência Brasil"
-   },
-   {
-    "text": "Para Rebecca Nossig, da Nomad, o mercado reagiu bem aos nomes, e a bolsa subiu 0,63% no dia.",
-    "kind": "Análise",
-    "source": "BPMoney"
    }
   ],
-  "why": "Essa equipe vai cuidar das contas públicas a partir de 2027. Juros, dólar e impostos dependem das escolhas dela.",
-  "uncertain": "Ainda não há data de posse da equipe. As primeiras medidas também não foram anunciadas.",
+  "why": "Uma guerra perto do continente mexe com dólar, petróleo e com a diplomacia do Brasil.",
+  "uncertain": "Não há número de vítimas divulgado. Trump diz que Marco Rubio entregou termos a Cuba, mas eles não foram tornados públicos.",
   "status": "Confirmado",
   "sources": [
    {
-    "name": "Agência Brasil",
-    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/trabuco-anuncia-equipe-economica-do-ministerio-da-fazenda",
-    "published": "23/12/2026 18:22"
+    "name": "ONU News",
+    "url": "https://news.un.org/feed/view/pt/story/2026/12/1855260",
+    "published": "28/12/2026 12:00"
    },
    {
-    "name": "BPMoney",
-    "url": "https://bpmoney.com.br/mercado/ibovespa-sobe-063-fecha-166-mil-pontos-dolar-cai-564/",
-    "published": "23/12/2026 18:24"
+    "name": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/lula-pede-reuniao-do-conselho-de-seguranca-da-onu-para-tratar-de-cuba",
+    "published": "28/12/2026 21:23"
+   },
+   {
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law",
+    "published": "29/12/2026 16:15"
    }
   ],
-  "source": "Agência Brasil; BPMoney",
-  "date": "23/12/2026"
+  "source": "ONU News; Agência Brasil; Al Jazeera",
+  "date": "29/12/2026"
  },
  {
   "id": "n2",
   "tag": "Brasil",
-  "headline": "Prévia da inflação sobe 0,67% e passa do teto da meta",
-  "summary": "O IPCA-15 de dezembro subiu 0,67%, segundo o IBGE. Em 12 meses, a alta é de 5,08%.",
-  "what": "Em novembro, a prévia tinha subido 0,22%. Alimentos, transporte e habitação responderam por cerca de 82% da alta.",
+  "headline": "Desemprego cai para 5%, o menor da série do IBGE",
+  "summary": "A taxa de desocupação ficou em 5,0% no trimestre até novembro, segundo o IBGE. É a menor desde 2012.",
+  "what": "No trimestre até agosto, a taxa era de 5,3%. O país tem 5,5 milhões de desempregados.",
   "known": [
    {
-    "text": "Alimentos e bebidas subiram 1,34%. Tomate subiu 16,52%, cebola 15,76% e batata 11,81%.",
+    "text": "São 103,8 milhões de pessoas ocupadas, recorde da pesquisa.",
     "kind": "Fato",
-    "source": "InfoMoney"
+    "source": "Agência Gov"
    },
    {
-    "text": "As passagens aéreas subiram 12,47%, e a energia elétrica de casa, 1,39%.",
+    "text": "A renda média chegou a R$ 3.843, também recorde, com alta de 2,8% em um ano.",
     "kind": "Fato",
-    "source": "InfoMoney"
+    "source": "Agência Gov"
    },
    {
-    "text": "O resultado veio perto do esperado. A pesquisa da Reuters previa 0,66% no mês.",
+    "text": "A informalidade ficou em 37,4% dos ocupados.",
     "kind": "Fato",
-    "source": "InfoMoney"
+    "source": "Agência Gov"
    },
    {
-    "text": "A meta de inflação é de 3%, com tolerância até 4,5%. Os 5,08% ficam acima desse teto.",
-    "kind": "Fato",
-    "source": "InfoMoney"
+    "text": "Para William Kratochwill, analista do IBGE, a queda reflete a sazonalidade típica do segundo semestre.",
+    "kind": "Análise",
+    "source": "Agência Gov"
    }
   ],
-  "why": "Comida e transporte mais caros pesam no orçamento das famílias. Inflação alta também segura os juros em 13,75%.",
-  "uncertain": "O IPCA oficial de dezembro só sai em janeiro. Ele pode ficar diferente da prévia.",
+  "why": "Mais gente empregada e renda maior sustentam o consumo. Isso também pesa nas decisões do Banco Central sobre juros.",
+  "uncertain": "Parte da queda é sazonal, de fim de ano. Não se sabe se o nível se mantém em 2027.",
   "status": "Confirmado",
   "sources": [
    {
-    "name": "InfoMoney, com dados do IBGE",
-    "url": "https://infomoney.com.br/economia/ipca-15-previa-inflacao-ibge-dezembro-ano-2026",
-    "published": "23/12/2026 09:01"
+    "name": "Agência Gov (IBGE)",
+    "url": "https://agenciagov.ebc.com.br/noticias/202612/ibge-desocupacao-cai-para-5-e-atinge-menor-taxa-da-serie-historica",
+    "published": "29/12/2026 09:00"
    },
    {
-    "name": "BPMoney",
-    "url": "https://bpmoney.com.br/mercado/ibovespa-sobe-063-fecha-166-mil-pontos-dolar-cai-564/",
-    "published": "23/12/2026 18:24"
+    "name": "Bem Paraná (Folhapress)",
+    "url": "https://www.bemparana.com.br/noticias/economia/dolar-fecha-em-leve-queda-em-dia-de-cautela-e-baixa-liquidez-bolsa-sobe/",
+    "published": "29/12/2026 18:54"
    }
   ],
-  "source": "InfoMoney, com dados do IBGE; BPMoney",
-  "date": "23/12/2026"
+  "source": "Agência Gov (IBGE); Folhapress",
+  "date": "29/12/2026"
  },
  {
   "id": "n3",
-  "tag": "Américas",
-  "headline": "Países do Caribe se oferecem para mediar a tensão entre EUA e Cuba",
-  "summary": "A Caricom ofereceu mediação, com medo de um ataque americano a Cuba. Trump disse que decide nas próximas semanas.",
-  "what": "Em nota no domingo, a maioria dos líderes do bloco de 15 países alertou para os riscos de uma ação militar. A mediação depende do aceite dos dois governos.",
+  "tag": "Oriente Médio",
+  "headline": "Irã recusa conversa direta com os EUA sem fim das sanções",
+  "summary": "O Irã confirmou a proposta americana, mas diz que conversar é inútil sem tirar sanções e o bloqueio naval.",
+  "what": "O porta-voz da chancelaria iraniana, Esmaeil Baqaei, falou no dia 29. Trump voltou a ameaçar uma instalação nuclear iraniana.",
+  "since": "28/12",
+  "changed": "No último briefing, Teerã ainda não tinha respondido. Agora respondeu: só conversa se as sanções e o bloqueio entrarem na pauta.",
   "known": [
    {
-    "text": "Trump disse à NBC que vai decidir sobre uma ação militar nas próximas semanas. Sobre troca de regime, disse: vamos ver.",
+    "text": "Baqaei disse que a proposta veio de JD Vance e Scott Bessent, por intermediários, em 5 de dezembro.",
     "kind": "Fato",
-    "source": "Al Jazeera, com Reuters"
+    "source": "The Defense Post"
    },
    {
-    "text": "O Itamaraty repudiou, em nota de 23/12, a possibilidade de ação militar e criticou os exercícios americanos perto de Cuba.",
-    "kind": "Fato",
-    "source": "O Povo, com Agência Estado"
+    "text": "Segundo o Jerusalem Post, citado pelo Defense Post, Trump ameaçou atacar a montanha Pickaxe, ligada ao programa nuclear.",
+    "kind": "Relato",
+    "source": "The Defense Post"
    },
    {
-    "text": "O embaixador americano na ONU, Mike Waltz, afirma que Cuba nunca esteve tão isolada. A Al Jazeera aponta que a conta dele somou votos contra, abstenções e ausências.",
+    "text": "O Irã afirma que ataques a ele ou aliados terão um preço bem mais alto. Não detalhou o que faria.",
     "kind": "Alegação",
-    "source": "Al Jazeera, com Reuters"
-   },
-   {
-    "text": "Guiana reservou sua posição, e Trinidad e Tobago se afastou da nota.",
-    "kind": "Fato",
-    "source": "Al Jazeera, com Reuters"
+    "source": "The Defense Post"
    }
   ],
-  "why": "Um ataque a Cuba seria uma crise militar perto do Brasil. Afetaria a diplomacia da região e o petróleo.",
-  "uncertain": "Não se sabe se Washington ou Havana aceitam a mediação. Trump não disse que tipo de ação estuda.",
+  "why": "O Irã fica perto do Estreito de Ormuz, rota de boa parte do petróleo do mundo. Tensão ali mexe no preço do combustível.",
+  "uncertain": "Não se sabe se os EUA aceitam incluir as sanções. Trump não anunciou ordem de ataque.",
   "status": "Confirmado",
   "sources": [
    {
-    "name": "Al Jazeera, com Reuters",
-    "url": "https://www.aljazeera.com/news/2026/12/27/caricom-offers-to-mediate-between-cuba-and-the-us-amid-rising-tensions",
-    "published": "27/12/2026 19:20"
+    "name": "IRNA, via Anadolu e The Defense Post",
+    "url": "https://thedefensepost.com/2026/12/29/iran-us-talks-sanctions/",
+    "published": "29/12/2026 09:54"
    },
    {
-    "name": "O Povo, com Agência Estado",
-    "url": "https://www.opovo.com.br/noticias/mundo/2026/12/24/itamaraty-repudia-possibilidade-de-acao-militar-dos-eua-em-cuba.html",
-    "published": "24/12/2026 07:34"
+    "name": "Haaretz",
+    "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-29/ty-article/iran-rejects-u-s-direct-talks-offer-unless-sanctions-and-naval-blockade-end/000001a2-c04f-d347-a7a3-c5cf11a60000",
+    "published": "29/12/2026 08:00"
    }
   ],
-  "source": "Al Jazeera, com Reuters; O Povo, com Agência Estado",
-  "date": "27/12/2026"
+  "source": "IRNA; The Defense Post; Haaretz",
+  "date": "29/12/2026"
  },
  {
   "id": "n4",
-  "tag": "Oriente Médio",
-  "headline": "Ataque de Israel mata comandante do Hezbollah no Líbano",
-  "summary": "Mohammad Ali Sharaf, conhecido como Abu Issa, morreu num ataque ao sul de Beirute, mesmo com cessar-fogo.",
-  "what": "O ataque foi na sexta, 26/12. O Hezbollah confirmou a morte. O presidente do Líbano, Joseph Aoun, condenou a ação.",
+  "tag": "Brasil",
+  "headline": "Salário mínimo será de R$ 1.743 a partir de 1º de janeiro",
+  "summary": "Um decreto fixou o mínimo de 2027 em R$ 1.743. Hoje ele é de R$ 1.621.",
+  "what": "O aumento é de 7,53%. O decreto saiu no Diário Oficial da União em 23 de dezembro.",
   "known": [
    {
-    "text": "Segundo a AFP, o governo israelense disse ter atingido um membro da estrutura militar do Hezbollah.",
-    "kind": "Relato",
-    "source": "Brasil de Fato, com AFP"
+    "text": "O novo valor vale a partir de 1º de janeiro de 2027.",
+    "kind": "Fato",
+    "source": "Agência Senado"
    },
    {
-    "text": "Aoun chamou o ataque, e outros no Vale do Bekaa, de violação do cessar-fogo mediado pelos EUA.",
-    "kind": "Relato",
-    "source": "Brasil de Fato, com AFP"
-   },
-   {
-    "text": "O Irã, em nota citada pela agência Tasnim, chamou o ataque de ato terrorista.",
-    "kind": "Relato",
-    "source": "Brasil de Fato"
-   },
-   {
-    "text": "Apoiadores do Hezbollah bloquearam o acesso ao aeroporto de Beirute por mais de 18 horas.",
-    "kind": "Relato",
-    "source": "Brasil de Fato"
+    "text": "A alta fica acima da inflação esperada para 2026, de cerca de 5%, segundo a Agência Senado.",
+    "kind": "Fato",
+    "source": "Agência Senado"
    }
   ],
-  "why": "O ataque testa o cessar-fogo no Líbano. Uma nova guerra ali envolveria Irã e Israel de novo.",
-  "uncertain": "Não se sabe se o Hezbollah vai revidar. O exército israelense não detalhou a operação.",
-  "status": "Reportado",
+  "why": "O mínimo corrige aposentadorias do INSS, benefícios sociais e muitos salários. Também pesa nas contas do governo.",
+  "uncertain": "A Agência Senado não detalhou a conta usada para chegar ao valor.",
+  "status": "Confirmado",
   "sources": [
    {
-    "name": "Brasil de Fato, com AFP e Tasnim",
-    "url": "https://www.brasildefato.com.br/2026/12/27/ataque-israelense-mata-comandante-do-hezbollah-no-libano-ira-condena-operacao/",
-    "published": "27/12/2026 11:20"
+    "name": "Agência Senado",
+    "url": "https://www12.senado.leg.br/noticias/materias/2026/12/28/salario-minimo-sera-de-r-1-743-em-2027",
+    "published": "28/12/2026 13:52"
    }
   ],
-  "source": "Brasil de Fato, com AFP",
-  "date": "27/12/2026"
+  "source": "Agência Senado",
+  "date": "28/12/2026"
  },
  {
   "id": "n5",
-  "tag": "Tecnologia",
-  "headline": "Trump deixa a lei que limita chips para a China entrar em vigor",
-  "summary": "Segundo a CoinDesk, Trump disse que não vai assinar a lei, mas vai deixá-la valer. Ele a chamou de hostil à China.",
-  "what": "O Congresso aprovou a lei por unanimidade. Na véspera de Natal, Trump tinha dito que ia assiná-la.",
+  "tag": "Brasil",
+  "headline": "Rossano Maranhão deve voltar ao comando do Banco do Brasil",
+  "summary": "Lula escolheu Rossano Maranhão para substituir Tarciana Medeiros, segundo a Folha. As ações do banco subiram 2,54%.",
+  "what": "Segundo a Folha, Lula avisou Tarciana numa reunião no Planalto, no dia 28. Maranhão já presidiu o banco no primeiro governo Lula.",
   "known": [
    {
-    "text": "A lei exige aviso ao Congresso sobre licenças de exportação e recursos contra contrabando de chips.",
-    "kind": "Fato",
-    "source": "AP, via OPB"
-   },
-   {
-    "text": "Ela também pressiona aliados, como a Holanda, a não vender máquinas de chips avançados à China.",
-    "kind": "Fato",
-    "source": "AP, via OPB"
-   },
-   {
-    "text": "A China prometeu contramedidas firmes, segundo seu Ministério das Relações Exteriores.",
-    "kind": "Fato",
-    "source": "AP, via OPB"
-   },
-   {
-    "text": "Segundo a CoinDesk, ações de chips caíram na Ásia nesta segunda, lideradas por Samsung, SK Hynix e TSMC.",
+    "text": "Segundo fontes ouvidas pela Folha de S.Paulo, citadas pela Exame, Maranhão vai assumir a presidência do banco.",
     "kind": "Relato",
-    "source": "CoinDesk"
+    "source": "Exame"
+   },
+   {
+    "text": "As ações do Banco do Brasil subiram 2,54% no dia 29.",
+    "kind": "Fato",
+    "source": "Folhapress"
+   },
+   {
+    "text": "O Banco do Brasil não comentou, segundo a Exame.",
+    "kind": "Fato",
+    "source": "Exame"
    }
   ],
-  "why": "Chips são a base da inteligência artificial. A disputa pode encarecer aparelhos e reabrir a briga comercial entre EUA e China.",
-  "uncertain": "Não se sabe como a China vai responder. A data exata em que a lei passa a valer não foi informada.",
+  "why": "O Banco do Brasil é o maior banco público do país. Quem o comanda influencia crédito, juros e o preço da ação.",
+  "uncertain": "Não há data de posse nem anúncio oficial do banco.",
   "status": "Reportado",
   "sources": [
    {
-    "name": "CoinDesk",
-    "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs",
-    "published": "28/12/2026 01:04"
+    "name": "Exame (citando a Folha)",
+    "url": "https://exame.com/invest/mercados/banco-do-brasil-lidera-alta-entre-bancos-apos-noticia-sobre-troca-no-comando/",
+    "published": "29/12/2026 14:16"
    },
    {
-    "name": "AP, via OPB",
-    "url": "https://www.opb.org/article/2026/12/25/trump-says-he-will-sign-a-bill-curbing-china-s-access-to-advanced-u-s-chips/",
-    "published": "25/12/2026 16:37"
+    "name": "Bem Paraná (Folhapress)",
+    "url": "https://www.bemparana.com.br/noticias/economia/dolar-fecha-em-leve-queda-em-dia-de-cautela-e-baixa-liquidez-bolsa-sobe/",
+    "published": "29/12/2026 18:54"
    }
   ],
-  "source": "CoinDesk; AP, via OPB",
-  "date": "28/12/2026"
+  "source": "Folha de S.Paulo, via Exame; Folhapress",
+  "date": "29/12/2026"
  }
 ]

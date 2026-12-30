@@ -7,362 +7,393 @@
    "como está o clima hoje"
   ],
   "section": "clima",
-  "a": "Hoje faz até 33 graus, com mínima de 22. A chance de chuva é de 91%, com pancadas à tarde e à noite."
+  "a": "Hoje faz sol com poucas nuvens, máxima de 35 e mínima de 23 graus. Sem chuva prevista."
  },
  {
-  "q": "Vai fazer calor no Ano-Novo?",
+  "q": "Vai chover no Réveillon?",
   "alt": [
-   "como fica o tempo no réveillon",
-   "previsão para 31 de dezembro",
-   "vai chover na virada"
+   "chuva na virada",
+   "tempo no ano novo",
+   "vai chover dia 31"
   ],
   "section": "clima",
-  "a": "Sim. A quinta, 31, deve ter até 36 graus, com sol e nuvens à tarde. A chance de chuva é baixa."
+  "a": "No dia 31 a previsão é de sol e 36 graus, sem chuva. A chuva volta no dia 1º, com 79% de chance."
  },
  {
-  "q": "Qual o dia mais quente da semana?",
+  "q": "Quando volta a chover?",
   "alt": [
-   "quando faz mais calor",
-   "dia mais quente"
+   "quando chove de novo",
+   "chuva no fim de semana",
+   "previsão do fim de semana"
   ],
   "section": "clima",
-  "a": "Quarta e quinta devem chegar a 36 graus em Guarulhos."
+  "a": "A chuva volta na sexta, dia 1º. Sábado e domingo têm 91% de chance, e segunda deve ter chuva forte."
  },
  {
-  "q": "Quando volta a esfriar?",
+  "q": "Por que o dólar ficou parado?",
   "alt": [
-   "quando a temperatura cai",
-   "vai refrescar quando"
+   "o que aconteceu com o dólar",
+   "dólar hoje",
+   "dólar caiu ou subiu"
   ],
-  "section": "clima",
-  "a": "No sábado, 2 de janeiro, a máxima cai para 25 graus, com chuva à tarde."
+  "section": "mercado",
+  "a": "O dólar fechou o dia 29 em R$ 5,677, queda de 0,02%. Para Emerson Junior, da Convexa, a tensão com Cuba perdeu força sem fatos novos."
  },
  {
   "q": "Quanto está o dólar?",
   "alt": [
    "cotação do dólar",
    "valor do dólar",
-   "dólar hoje"
+   "preço do dólar"
   ],
   "section": "mercado",
-  "a": "O dólar fechou a R$ 5,648 na quarta, 23 de dezembro, com queda de 0,10%. Foi o último pregão antes do Natal."
- },
- {
-  "q": "Por que o dólar caiu?",
-  "alt": [
-   "motivo da queda do dólar",
-   "o que fez o dólar cair"
-  ],
-  "section": "mercado",
-  "a": "Foi a segunda queda seguida, num dia de pouco movimento. Segundo uma analista da Nomad, o mercado gostou da nova equipe da Fazenda."
- },
- {
-  "q": "Quanto fechou a bolsa?",
-  "alt": [
-   "como fechou o Ibovespa",
-   "Ibovespa hoje",
-   "quantos pontos tem o Ibovespa"
-  ],
-  "section": "mercado",
-  "a": "O Ibovespa fechou a 166.987,43 pontos na quarta, 23, com alta de 0,63%. Na semana, subiu 1,17%."
+  "a": "O dólar fechou a terça, 29 de dezembro, em R$ 5,677."
  },
  {
   "q": "Por que a bolsa subiu?",
   "alt": [
-   "motivo da alta do Ibovespa",
-   "o que fez a bolsa subir"
+   "o que fez o Ibovespa subir",
+   "motivo da alta da bolsa",
+   "Ibovespa hoje"
   ],
   "section": "mercado",
-  "a": "Petrobras, Vale e bancos como o Itaú puxaram a alta. Uma analista da Nomad citou a boa reação à equipe de Trabuco."
+  "a": "O Ibovespa subiu 0,74% no dia 29, para 168.224 pontos. Banco do Brasil e Petrobras puxaram, e os dados de emprego ajudaram, segundo a Nomad."
  },
  {
-  "q": "A bolsa abre hoje?",
+  "q": "Quanto fechou o Ibovespa?",
   "alt": [
-   "tem pregão hoje",
-   "a B3 funciona hoje"
+   "pontos do Ibovespa",
+   "fechamento da bolsa",
+   "quanto está a bolsa"
   ],
   "section": "mercado",
-  "a": "Sim, a B3 volta a abrir nesta segunda, 28. Ela fecha de novo em 31 de dezembro e em 1º de janeiro."
+  "a": "O Ibovespa fechou a terça, 29/12, em 168.224 pontos, alta de 0,74%."
+ },
+ {
+  "q": "O ataque a Cuba derrubou a bolsa?",
+  "alt": [
+   "Cuba e a bolsa",
+   "efeito de Cuba no mercado",
+   "mercado reagiu a Cuba"
+  ],
+  "section": "mercado",
+  "a": "Não. Na segunda, dia do ataque, a bolsa ficou estável e o dólar subiu 0,56%. Na terça, a bolsa subiu."
  },
  {
   "q": "Quanto está o bitcoin?",
   "alt": [
    "preço do bitcoin",
-   "cotação do bitcoin"
+   "cotação do bitcoin",
+   "bitcoin hoje"
   ],
   "section": "mercado",
-  "a": "O bitcoin estava perto de 48.500 dólares na madrugada desta segunda, com queda de cerca de 2%, segundo a CoinDesk."
+  "a": "O bitcoin estava em 48.744 dólares hoje às 3h10, alta de 0,47% em 24 horas, segundo a CoinGecko."
  },
  {
   "q": "Por que o bitcoin caiu?",
   "alt": [
-   "motivo da queda do bitcoin",
-   "o que derrubou o bitcoin"
+   "queda do bitcoin",
+   "o que derrubou o bitcoin",
+   "bitcoin caindo"
   ],
   "section": "mercado",
-  "a": "Segundo a CoinDesk, caiu junto com ações de chips na Ásia, depois da lei americana que limita chips para a China."
+  "a": "Ele caiu perto de 3% na segunda, com o ataque a Cuba. Carteiras da antiga Mt. Gox também moveram 34.358 bitcoins, sem venda confirmada."
+ },
+ {
+  "q": "Quanto está a Selic?",
+  "alt": [
+   "taxa de juros",
+   "juros básicos",
+   "Selic hoje"
+  ],
+  "section": "mercado",
+  "a": "A Selic está em 13,75% ao ano, mantida pelo Copom em 9 de dezembro."
  },
  {
   "q": "O bitcoin vai subir?",
   "alt": [
    "vale comprar bitcoin",
-   "o bitcoin vai cair mais"
+   "previsão do bitcoin",
+   "o dólar vai cair"
   ],
   "section": "mercado",
   "a": "Ninguém sabe, e o briefing não faz previsão de preço nem recomendação de investimento."
  },
  {
-  "q": "Qual é a Selic hoje?",
+  "q": "O que aconteceu em Cuba?",
   "alt": [
-   "quanto está a Selic",
-   "taxa de juros atual"
+   "ataque dos EUA a Cuba",
+   "EUA atacaram Cuba",
+   "bombardeio em Havana"
+  ],
+  "section": "noticias",
+  "a": "Na madrugada de 28/12, os EUA atacaram uma instalação militar e um estaleiro naval em Havana, segundo Trump."
+ },
+ {
+  "q": "Por que os EUA atacaram Cuba?",
+  "alt": [
+   "motivo do ataque a Cuba",
+   "justificativa do ataque",
+   "o que Trump disse sobre Cuba"
+  ],
+  "section": "noticias",
+  "a": "Trump disse que Cuba tinha um programa de drones e mísseis que ameaçava os EUA. Ele não apresentou provas."
+ },
+ {
+  "q": "Teve mortos no ataque a Cuba?",
+  "alt": [
+   "vítimas em Cuba",
+   "quantos morreram em Cuba",
+   "feridos no ataque"
+  ],
+  "section": "noticias",
+  "a": "Nenhum número de vítimas foi divulgado nas fontes do briefing."
+ },
+ {
+  "q": "O que a ONU disse sobre Cuba?",
+  "alt": [
+   "reação da ONU",
+   "Guterres e Cuba",
+   "Conselho de Segurança Cuba"
+  ],
+  "section": "noticias",
+  "a": "António Guterres disse que o ataque viola o direito internacional. O Conselho de Segurança fez reunião de emergência no dia 29, sem votação."
+ },
+ {
+  "q": "O que o Brasil fez sobre Cuba?",
+  "alt": [
+   "Lula e Cuba",
+   "reação do Brasil ao ataque",
+   "o que Lula disse"
+  ],
+  "section": "noticias",
+  "a": "Lula pediu reunião urgente do Conselho de Segurança. Ele disse que o ataque afronta a América Latina e o Caribe."
+ },
+ {
+  "q": "Quem apoiou o ataque a Cuba?",
+  "alt": [
+   "países a favor do ataque",
+   "quem criticou o ataque",
+   "reação dos países"
+  ],
+  "section": "noticias",
+  "a": "Segundo a Al Jazeera, a Colômbia apoiou os EUA. China, Rússia e França criticaram, e o Reino Unido disse que não pode apoiar."
+ },
+ {
+  "q": "Quanto está o desemprego?",
+  "alt": [
+   "taxa de desemprego",
+   "desemprego no Brasil",
+   "IBGE desemprego"
+  ],
+  "section": "noticias",
+  "a": "O desemprego ficou em 5,0% no trimestre até novembro, o menor da série do IBGE, iniciada em 2012."
+ },
+ {
+  "q": "Quantas pessoas estão desempregadas?",
+  "alt": [
+   "número de desempregados",
+   "quantos desempregados"
+  ],
+  "section": "noticias",
+  "a": "São 5,5 milhões de desempregados, segundo o IBGE. Os ocupados somam 103,8 milhões, recorde."
+ },
+ {
+  "q": "Qual é a renda média do brasileiro?",
+  "alt": [
+   "salário médio",
+   "rendimento médio"
+  ],
+  "section": "noticias",
+  "a": "A renda média chegou a R$ 3.843 no trimestre até novembro, recorde, segundo o IBGE."
+ },
+ {
+  "q": "Qual vai ser o salário mínimo?",
+  "alt": [
+   "salário mínimo 2027",
+   "valor do mínimo",
+   "novo salário mínimo"
+  ],
+  "section": "noticias",
+  "a": "O salário mínimo será de R$ 1.743 a partir de 1º de janeiro de 2027. Hoje ele é de R$ 1.621."
+ },
+ {
+  "q": "Quanto o salário mínimo aumentou?",
+  "alt": [
+   "reajuste do mínimo",
+   "aumento do salário mínimo"
+  ],
+  "section": "noticias",
+  "a": "O aumento é de 7,53%, de R$ 1.621 para R$ 1.743."
+ },
+ {
+  "q": "O que muda para mim com o novo mínimo?",
+  "alt": [
+   "mínimo e aposentadoria",
+   "quem ganha com o mínimo"
+  ],
+  "section": "noticias",
+  "a": "O mínimo corrige aposentadorias do INSS, benefícios sociais e muitos salários a partir de janeiro."
+ },
+ {
+  "q": "Quem vai presidir o Banco do Brasil?",
+  "alt": [
+   "novo presidente do Banco do Brasil",
+   "troca no Banco do Brasil",
+   "Rossano Maranhão"
+  ],
+  "section": "noticias",
+  "a": "Segundo a Folha, Lula escolheu Rossano Maranhão no lugar de Tarciana Medeiros. Ainda não há anúncio oficial do banco."
+ },
+ {
+  "q": "Por que as ações do Banco do Brasil subiram?",
+  "alt": [
+   "Banco do Brasil na bolsa",
+   "BBAS3 subiu"
   ],
   "section": "mercado",
-  "a": "A Selic está em 13,75% ao ano. O Copom manteve a taxa por unanimidade em 9 de dezembro."
+  "a": "Subiram 2,54% no dia 29, depois da notícia da escolha de Rossano Maranhão para presidir o banco."
  },
  {
-  "q": "Quando os juros vão cair?",
+  "q": "O Irã vai negociar com os EUA?",
   "alt": [
-   "a Selic vai cair",
-   "quando corta a Selic"
-  ],
-  "section": "mercado",
-  "a": "O Banco Central não disse. Ele pediu serenidade e cautela, e o briefing não faz previsão."
- },
- {
-  "q": "Quem é o novo ministro da Fazenda?",
-  "alt": [
-   "quem vai comandar a Fazenda",
-   "ministro da Fazenda 2027"
+   "Irã e EUA",
+   "conversa com o Irã",
+   "Irã aceitou conversar"
   ],
   "section": "noticias",
-  "a": "É Luiz Carlos Trabuco, futuro ministro da Fazenda do quarto mandato de Lula."
+  "a": "Por enquanto não. O Irã diz que conversar é inútil sem tirar as sanções e o bloqueio naval."
  },
  {
-  "q": "Quem faz parte da nova equipe econômica?",
+  "q": "Quem mandou a proposta ao Irã?",
   "alt": [
-   "nomes da equipe de Trabuco",
-   "quem Trabuco escolheu"
-  ],
-  "section": "noticias",
-  "a": "Felipe Salto vai para o Tesouro, Samuel Pessôa para Política Econômica e Laura Carvalho para Reformas. George Santoro será o secretário-executivo."
- },
- {
-  "q": "Quando foi anunciada a equipe da Fazenda?",
-  "alt": [
-   "quando Trabuco anunciou"
-  ],
-  "section": "noticias",
-  "a": "Em 23 de dezembro, depois de uma reunião de Trabuco com Lula no Palácio da Alvorada."
- },
- {
-  "q": "Quanto subiu a prévia da inflação?",
-  "alt": [
-   "IPCA-15 de dezembro",
-   "quanto foi a inflação"
-  ],
-  "section": "noticias",
-  "a": "O IPCA-15 de dezembro subiu 0,67%. Em 12 meses, a alta é de 5,08%."
- },
- {
-  "q": "A inflação passou do teto da meta?",
-  "alt": [
-   "inflação acima da meta",
-   "estourou a meta"
-  ],
-  "section": "noticias",
-  "a": "Sim. A prévia de 5,08% em 12 meses está acima do teto de 4,5%. O número oficial do ano sai em janeiro."
- },
- {
-  "q": "O que mais subiu de preço?",
-  "alt": [
-   "o que ficou mais caro",
-   "vilões da inflação"
-  ],
-  "section": "noticias",
-  "a": "Tomate subiu 16,52%, cebola 15,76% e batata 11,81%. As passagens aéreas subiram 12,47%."
- },
- {
-  "q": "Os EUA vão atacar Cuba?",
-  "alt": [
-   "vai ter guerra com Cuba",
-   "Trump vai invadir Cuba"
-  ],
-  "section": "noticias",
-  "a": "Ninguém sabe. Trump disse à NBC que decide nas próximas semanas sobre uma ação militar."
- },
- {
-  "q": "O que é a mediação da Caricom?",
-  "alt": [
-   "quem quer mediar EUA e Cuba",
-   "Caricom ofereceu o quê"
-  ],
-  "section": "noticias",
-  "a": "A Caricom, bloco de 15 países do Caribe, ofereceu mediar a tensão entre EUA e Cuba, se os dois governos aceitarem."
- },
- {
-  "q": "O que o Brasil disse sobre Cuba?",
-  "alt": [
-   "posição do Brasil sobre Cuba",
-   "nota do Itamaraty"
-  ],
-  "section": "noticias",
-  "a": "Em nota de 23 de dezembro, o Itamaraty repudiou a possibilidade de ação militar e criticou os exercícios americanos perto de Cuba."
- },
- {
-  "q": "Quem Israel matou no Líbano?",
-  "alt": [
-   "comandante do Hezbollah morto",
-   "quem morreu no ataque"
-  ],
-  "section": "noticias",
-  "a": "Mohammad Ali Sharaf, conhecido como Abu Issa, comandante militar do Hezbollah. O ataque foi na sexta, 26."
- },
- {
-  "q": "O cessar-fogo no Líbano acabou?",
-  "alt": [
-   "a trégua no Líbano caiu"
-  ],
-  "section": "noticias",
-  "a": "Não oficialmente. O presidente do Líbano, Joseph Aoun, chamou o ataque de violação do cessar-fogo."
- },
- {
-  "q": "O que diz a lei de chips?",
-  "alt": [
-   "lei que limita chips para a China",
-   "o que é a lei de exportação de chips"
-  ],
-  "section": "noticias",
-  "a": "Ela exige aviso ao Congresso sobre licenças, recursos contra contrabando e pressiona aliados a não vender máquinas de chips à China."
- },
- {
-  "q": "Trump assinou a lei de chips?",
-  "alt": [
-   "a lei de chips vai valer",
-   "Trump vetou a lei de chips"
-  ],
-  "section": "noticias",
-  "a": "Segundo a CoinDesk, Trump disse que não vai assinar, mas vai deixar a lei valer. Na véspera de Natal, ele tinha dito que assinaria."
- },
- {
-  "q": "Como a China reagiu à lei de chips?",
-  "alt": [
-   "resposta da China",
-   "China vai retaliar"
-  ],
-  "section": "noticias",
-  "a": "O Ministério das Relações Exteriores da China prometeu contramedidas firmes. Ainda não disse quais."
- },
- {
-  "q": "O que mudou no Claude?",
-  "alt": [
-   "novo Claude",
-   "Claude Opus 5.6"
-  ],
-  "section": "ia",
-  "a": "A Anthropic lançou o Opus 5.6 e o Sonnet 5.6 em 21 de dezembro. Eles melhoram em código e visão, pelo mesmo preço."
- },
- {
-  "q": "Até quando vale o uso em dobro do Claude?",
-  "alt": [
-   "bônus do Claude",
-   "Claude em dobro"
-  ],
-  "section": "ia",
-  "a": "Até 3 de janeiro, às 16h do horário do Pacífico, ou 21h em Brasília, para contas pagas elegíveis."
- },
- {
-  "q": "O que é o GPT-6.2 Cyber?",
-  "alt": [
-   "novo modelo da OpenAI de segurança"
-  ],
-  "section": "ia",
-  "a": "É um modelo da OpenAI que acha falhas em programas e escreve correções. Só organizações aprovadas têm acesso."
- },
- {
-  "q": "O que é o Muse Network?",
-  "alt": [
-   "agentes da Meta",
-   "Meta Muse"
-  ],
-  "section": "ia",
-  "a": "É um recurso da Meta em que o agente de uma pessoa combina planos com o agente de outra, como marcar um jantar."
- },
- {
-  "q": "O que a OpenAI propôs ao governo americano?",
-  "alt": [
-   "agência federal de IA",
-   "proposta de Sam Altman"
-  ],
-  "section": "ia",
-  "a": "Uma agência federal com poder de inspecionar e limitar os sistemas de IA mais poderosos."
- },
- {
-  "q": "Por que o chefe de IA da ByteDance saiu?",
-  "alt": [
-   "Wu Yonghui saiu"
-  ],
-  "section": "ia",
-  "a": "Não há motivo oficial. Segundo fontes anônimas do SCMP, ele perdeu poder e a direção estava insatisfeita com os modelos."
- },
- {
-  "q": "Os EUA querem conversar com o Irã?",
-  "alt": [
-   "conversa direta com o Irã",
-   "negociação EUA Irã"
+   "proposta americana ao Irã",
+   "Vance e Irã"
   ],
   "section": "dossie",
-  "a": "Segundo a Reuters, JD Vance propôs conversa direta no início de dezembro. O Irã ainda não respondeu."
+  "a": "Segundo o Irã, JD Vance e Scott Bessent mandaram a proposta por intermediários em 5 de dezembro."
  },
  {
-  "q": "Trump vai atacar o Irã de novo?",
+  "q": "Trump vai atacar o Irã?",
   "alt": [
-   "nova guerra com o Irã"
+   "ataque ao Irã",
+   "guerra com o Irã",
+   "ameaça de Trump ao Irã"
   ],
   "section": "dossie",
-  "a": "Trump disse que decide os próximos passos no ano novo e que não tem plano imediato de nova ação militar."
+  "a": "Trump ameaçou a montanha Pickaxe, ligada ao programa nuclear, mas não anunciou ordem de ataque. O briefing não faz previsão."
  },
  {
-  "q": "Milei vai à posse de Lula?",
+  "q": "E a Argentina?",
   "alt": [
-   "Milei foi convidado",
-   "posse de Lula Argentina"
+   "Lula e Milei",
+   "Brasil e Argentina",
+   "novidade com a Argentina"
   ],
   "section": "dossie",
-  "a": "Não. Segundo o Diario de Pernambuco, Lula deixou Milei fora e convidou a vice Victoria Villarruel."
+  "a": "Não houve fato novo desde 22/12, quando Lula deixou Milei fora da posse e convidou a vice Victoria Villarruel."
  },
  {
-  "q": "Quando é a posse de Lula?",
-  "alt": [
-   "data da posse"
-  ],
-  "section": "dossie",
-  "a": "Em 5 de janeiro de 2027, em Brasília."
- },
- {
-  "q": "Brasil e Argentina têm embaixador?",
-  "alt": [
-   "embaixada do Brasil na Argentina"
-  ],
-  "section": "dossie",
-  "a": "Não. Os dois países estão sem embaixadores, segundo o Diario de Pernambuco."
- },
- {
-  "q": "Qual a leitura geopolítica do dia?",
+  "q": "Qual é a leitura do dia?",
   "alt": [
    "resumo da geopolítica",
-   "o que pesa no mercado"
+   "conclusão do dia",
+   "análise do dia"
   ],
   "section": "geopolitica",
-  "a": "Chips, Cuba e Irã são as três frentes de fora. Na nossa análise, o mercado reagiu mais à nova Fazenda. Isso não é previsão."
+  "a": "Nossa análise: com pouco volume, o mercado tratou o ataque a Cuba como susto de um dia, e os dados do Brasil pesaram mais. Não é previsão."
  },
  {
-  "q": "O que isso muda para mim?",
+  "q": "O petróleo vai subir por causa do Irã?",
   "alt": [
-   "como isso me afeta",
-   "impacto no meu bolso"
+   "preço do petróleo",
+   "gasolina vai subir"
   ],
-  "section": "noticias",
-  "a": "A inflação de 5,08% encarece comida e passagens. Com ela, os juros seguem altos, em 13,75%, o que encarece crédito."
+  "section": "geopolitica",
+  "a": "O briefing não faz previsão. O risco está no Estreito de Ormuz, rota de boa parte do petróleo, que segue sob tensão."
+ },
+ {
+  "q": "O que aconteceu com o Claude?",
+  "alt": [
+   "Anthropic coletou dados",
+   "teste do Claude Desktop",
+   "Claude espionou"
+  ],
+  "section": "ia",
+  "a": "Um teste antifraude no Claude Desktop coletou dados do aparelho de menos de 10% dos usuários, de 15 a 27 de dezembro. A Anthropic desligou e vai apagar os dados."
+ },
+ {
+  "q": "O Claude leu minhas conversas?",
+  "alt": [
+   "Claude viu meus arquivos",
+   "Anthropic leu chats"
+  ],
+  "section": "ia",
+  "a": "Segundo a Anthropic, o teste não leu conversas, documentos nem o que foi digitado. Coletou dados do aparelho."
+ },
+ {
+  "q": "O que devo fazer se uso o Claude no computador?",
+  "alt": [
+   "como me proteger no Claude",
+   "atualizar o Claude"
+  ],
+  "section": "ia",
+  "a": "Atualize o aplicativo Claude Desktop. Isso remove o código que sobrou do teste."
+ },
+ {
+  "q": "O que roubaram do Google?",
+  "alt": [
+   "invasão do Google",
+   "Gemini foi hackeado",
+   "código do Gemini copiado"
+  ],
+  "section": "ia",
+  "a": "Um invasor copiou código do Gemini 4 Hydrogen e do Carbon, nos dias 24 e 25. O Google diz que dados de clientes não foram acessados."
+ },
+ {
+  "q": "Por que não dar a senha do banco para a IA?",
+  "alt": [
+   "alerta da FCA",
+   "agente de IA e banco"
+  ],
+  "section": "ia",
+  "a": "O regulador britânico FCA alertou que agentes de IA não devem ter acesso bancário. O usuário deve aprovar cada operação."
+ },
+ {
+  "q": "Os chatbots dão bons conselhos médicos?",
+  "alt": [
+   "IA e saúde",
+   "estudo da Science"
+  ],
+  "section": "ia",
+  "a": "Num estudo da Science, os modelos acertaram 96% das primeiras respostas, mas mudaram de ideia em 82,6% das conversas quando o paciente insistiu."
+ },
+ {
+  "q": "O que a OpenAI quer para 2027?",
+  "alt": [
+   "OpenAI na bolsa",
+   "IPO da OpenAI",
+   "memorando de Brockman"
+  ],
+  "section": "ia",
+  "a": "Segundo o Financial Times, a OpenAI quer priorizar a receita e abrir capital no primeiro semestre de 2027."
+ },
+ {
+  "q": "O que a DeepSeek mudou?",
+  "alt": [
+   "DeepSeek e Huawei",
+   "chips chineses"
+  ],
+  "section": "ia",
+  "a": "Segundo o Nikkei, a DeepSeek treinou o modelo V4.1-Flash também em chips Huawei Ascend, reduzindo a dependência da Nvidia."
+ },
+ {
+  "q": "O que há de novo no Codex?",
+  "alt": [
+   "Codex Cloud",
+   "OpenAI apps de iPhone"
+  ],
+  "section": "ia",
+  "a": "A OpenAI ligou prévias ao vivo de apps de iPhone e iPad no Codex Cloud. Ainda é preciso um Mac para publicar."
  }
 ]

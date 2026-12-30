@@ -20,52 +20,70 @@
   "term": "Ibovespa",
   "aliases": [
    "Ibov",
-   "índice da bolsa"
+   "bolsa"
   ],
   "section": "mercado",
-  "text": "É o principal índice da bolsa brasileira, a B3. Mostra a média das ações mais negociadas."
+  "text": "É o principal índice da bolsa brasileira. Mostra a média das ações mais negociadas."
  },
  {
   "term": "B3",
   "aliases": [
-   "bolsa de valores",
-   "Brasil Bolsa Balcão"
+   "bolsa de valores"
   ],
   "section": "mercado",
-  "text": "É a bolsa de valores do Brasil, em São Paulo. Lá são negociadas ações e outros papéis."
+  "text": "É a bolsa de valores do Brasil, em São Paulo, onde se negociam ações."
  },
  {
-  "term": "pregão",
+  "term": "Boletim Focus",
   "aliases": [
-   "sessão da bolsa"
+   "Focus"
   ],
   "section": "mercado",
-  "text": "É o período do dia em que a bolsa funciona e as ações são compradas e vendidas."
+  "text": "É uma pesquisa semanal do Banco Central com as previsões dos economistas para inflação, juros e PIB."
  },
  {
-  "term": "IPCA-15",
+  "term": "Liquidez",
   "aliases": [
-   "prévia da inflação"
+   "volume",
+   "baixa liquidez"
   ],
-  "section": "noticias",
-  "text": "É uma prévia da inflação oficial, feita pelo IBGE. Mede os preços de meados do mês anterior a meados do mês atual."
+  "section": "mercado",
+  "text": "É a facilidade de comprar e vender. Com pouca liquidez, poucas operações podem mexer muito nos preços."
  },
  {
-  "term": "IPCA",
+  "term": "CoinGecko",
   "aliases": [
-   "inflação oficial"
+   "Coin Gecko"
   ],
-  "section": "noticias",
-  "text": "É o índice oficial de inflação do Brasil, calculado pelo IBGE. A meta do governo é medida por ele."
+  "section": "mercado",
+  "text": "É um site que reúne preços de criptomoedas de várias corretoras."
  },
  {
-  "term": "teto da meta",
+  "term": "Mt. Gox",
   "aliases": [
-   "meta de inflação",
-   "limite da meta"
+   "Mt Gox",
+   "Mount Gox"
+  ],
+  "section": "mercado",
+  "text": "Foi uma corretora de bitcoin do Japão que quebrou em 2014. Suas carteiras ainda guardam moedas a devolver a clientes."
+ },
+ {
+  "term": "ETF",
+  "aliases": [
+   "fundo de índice",
+   "ETFs"
+  ],
+  "section": "mercado",
+  "text": "É um fundo negociado na bolsa como uma ação. Os ETFs de bitcoin compram a moeda para o investidor."
+ },
+ {
+  "term": "PNAD Contínua",
+  "aliases": [
+   "PNAD",
+   "pesquisa de emprego"
   ],
   "section": "noticias",
-  "text": "A meta de inflação é 3% ao ano, com tolerância de 1,5 ponto. Acima de 4,5%, a inflação passa do teto."
+  "text": "É a pesquisa do IBGE que mede emprego e desemprego no Brasil."
  },
  {
   "term": "IBGE",
@@ -73,132 +91,121 @@
    "Instituto Brasileiro de Geografia e Estatística"
   ],
   "section": "noticias",
-  "text": "É o órgão do governo que mede inflação, emprego, população e outros dados do país."
+  "text": "É o órgão oficial de estatísticas do Brasil. Mede inflação, emprego e população."
  },
  {
-  "term": "Tesouro Nacional",
+  "term": "Informalidade",
   "aliases": [
-   "Tesouro"
+   "trabalho informal"
   ],
   "section": "noticias",
-  "text": "É a área do governo que cuida do caixa federal e da dívida pública."
+  "text": "É o trabalho sem carteira assinada ou sem CNPJ. Quem é informal tem menos direitos."
  },
  {
-  "term": "Ministério da Fazenda",
+  "term": "Conselho de Segurança",
   "aliases": [
-   "Fazenda"
+   "Conselho de Segurança da ONU",
+   "CSNU"
   ],
   "section": "noticias",
-  "text": "É o ministério que cuida da economia do governo, como impostos, gastos e dívida."
+  "text": "É o órgão da ONU que cuida da paz mundial. EUA, China, Rússia, França e Reino Unido têm poder de veto."
  },
  {
-  "term": "Caricom",
+  "term": "Veto",
   "aliases": [
-   "Comunidade do Caribe"
+   "poder de veto"
   ],
   "section": "noticias",
-  "text": "É um bloco de 15 países do Caribe que coopera em economia e política."
+  "text": "Na ONU, é o poder dos cinco membros permanentes de barrar uma decisão sozinhos."
  },
  {
-  "term": "Hezbollah",
-  "aliases": [],
-  "section": "noticias",
-  "text": "É um grupo político e armado xiita do Líbano, apoiado pelo Irã."
- },
- {
-  "term": "cessar-fogo",
+  "term": "Bloqueio naval",
   "aliases": [
-   "trégua"
+   "bloqueio"
   ],
   "section": "noticias",
-  "text": "É um acordo para parar os combates por um tempo, sem encerrar a guerra de vez."
+  "text": "É quando navios militares impedem a passagem de barcos para um país."
  },
  {
   "term": "Estreito de Ormuz",
   "aliases": [
    "Ormuz"
   ],
+  "section": "geopolitica",
+  "text": "É um canal de mar entre o Irã e Omã. Por ali passa boa parte do petróleo do mundo."
+ },
+ {
+  "term": "Sanções",
+  "aliases": [
+   "sanções econômicas"
+  ],
   "section": "dossie",
-  "text": "É um canal estreito entre o Irã e a península Arábica. Por ele passa grande parte do petróleo do mundo."
+  "text": "São punições econômicas de um país a outro, como proibir comércio ou congelar dinheiro."
  },
  {
-  "term": "exportação de chips",
+  "term": "Decreto",
   "aliases": [
-   "controle de exportação",
-   "lei de chips"
+   "decreto presidencial"
   ],
   "section": "noticias",
-  "text": "São regras que limitam a venda de chips avançados a outros países, como a China."
+  "text": "É uma ordem assinada pelo presidente. Serve, por exemplo, para fixar o salário mínimo."
  },
  {
-  "term": "chip",
+  "term": "Agente de IA",
   "aliases": [
-   "semicondutor",
-   "processador"
-  ],
-  "section": "noticias",
-  "text": "É a peça eletrônica que processa dados em celulares, computadores e sistemas de IA."
- },
- {
-  "term": "TSMC",
-  "aliases": [
-   "Taiwan Semiconductor"
-  ],
-  "section": "noticias",
-  "text": "É a maior fabricante de chips sob encomenda do mundo, com sede em Taiwan."
- },
- {
-  "term": "bitcoin",
-  "aliases": [
-   "BTC"
-  ],
-  "section": "mercado",
-  "text": "É a maior criptomoeda do mundo. Funciona sem banco central, numa rede de computadores."
- },
- {
-  "term": "Claude",
-  "aliases": [
-   "Claude Opus",
-   "Claude Sonnet"
+   "agentes de IA",
+   "agente"
   ],
   "section": "ia",
-  "text": "É o assistente de inteligência artificial da empresa Anthropic."
+  "text": "É uma IA que faz tarefas sozinha, como comprar ou investir, em vez de só responder."
  },
  {
-  "term": "API",
+  "term": "FCA",
   "aliases": [
-   "interface de programação"
+   "Financial Conduct Authority"
   ],
   "section": "ia",
-  "text": "É a forma de um programa usar outro. Empresas pagam pela API para usar a IA em seus produtos."
+  "text": "É o órgão que fiscaliza o mercado financeiro no Reino Unido."
  },
  {
-  "term": "agente de IA",
+  "term": "Gemini",
   "aliases": [
-   "agente",
-   "agentes"
+   "Gemini 4"
   ],
   "section": "ia",
-  "text": "É uma IA que executa tarefas sozinha, como marcar compromissos ou fazer compras, em nome de alguém."
+  "text": "É a família de modelos de inteligência artificial do Google."
  },
  {
-  "term": "ByteDance",
-  "aliases": [],
-  "section": "ia",
-  "text": "É a empresa chinesa dona do TikTok. Ela também desenvolve modelos de inteligência artificial."
- },
- {
-  "term": "Casa Rosada",
-  "aliases": [],
-  "section": "dossie",
-  "text": "É a sede do governo da Argentina, em Buenos Aires."
- },
- {
-  "term": "Itamaraty",
+  "term": "Codex",
   "aliases": [
-   "Ministério das Relações Exteriores"
+   "Codex Cloud"
   ],
-  "section": "noticias",
-  "text": "É o ministério que cuida da diplomacia do Brasil."
+  "section": "ia",
+  "text": "É a ferramenta da OpenAI que escreve e testa programas com IA."
+ },
+ {
+  "term": "IPO",
+  "aliases": [
+   "abrir capital",
+   "oferta pública"
+  ],
+  "section": "ia",
+  "text": "É quando uma empresa vende ações na bolsa pela primeira vez."
+ },
+ {
+  "term": "Huawei Ascend",
+  "aliases": [
+   "Ascend"
+  ],
+  "section": "ia",
+  "text": "É a linha de chips de IA da chinesa Huawei, rival da Nvidia."
+ },
+ {
+  "term": "Claude Desktop",
+  "aliases": [
+   "aplicativo do Claude"
+  ],
+  "section": "ia",
+  "text": "É o aplicativo do Claude, da Anthropic, para computador."
  }
 ]

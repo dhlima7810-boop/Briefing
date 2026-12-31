@@ -1,25 +1,25 @@
 [
  {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "points": [
    {
-    "text": "Os EUA atacaram Havana, e a ONU fez reunião de emergência; Guterres disse que o ataque viola o direito internacional.",
-    "ref": "n1"
-   },
-   {
-    "text": "O desemprego caiu para 5%, o menor da série do IBGE.",
+    "text": "Trump reuniu a cúpula de segurança para discutir novos ataques ao Irã, segundo a Axios. Ele ainda não decidiu.",
     "ref": "n2"
    },
    {
-    "text": "O salário mínimo será de R$ 1.743 a partir de 1º de janeiro, alta de 7,53%.",
-    "ref": "n4"
+    "text": "Depois do ataque a Havana, Trump fala em conversas com Cuba, e Díaz-Canel diz que não se rende.",
+    "ref": "n1"
    },
    {
-    "text": "O Irã recusou conversa direta com os EUA sem o fim das sanções e do bloqueio naval.",
+    "text": "O Brasil fechou 12.751 vagas com carteira em novembro, o pior novembro desde 2020.",
     "ref": "n3"
    },
    {
-    "text": "A bolsa subiu 0,74%, para 168.224 pontos, e o dólar ficou em R$ 5,677; hoje é o último pregão do ano.",
+    "text": "O salário mínimo passa a R$ 1.743 amanhã, alta de 7,53%.",
+    "ref": "n4"
+   },
+   {
+    "text": "A bolsa fechou 2026 com alta de 4,33%, em 168.104 pontos, e o dólar terminou o ano em R$ 5,73.",
     "ref": "mercado"
    }
   ]

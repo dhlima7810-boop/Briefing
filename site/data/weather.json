@@ -1,33 +1,23 @@
 [
  {
   "day_label": "Hoje",
-  "date": "2026-12-30",
-  "weekday": "Quarta-feira",
-  "condition": "Poucas nuvens",
-  "high": 35,
-  "low": 23,
-  "precip": 10,
-  "tip": "Calor forte e sol. Beba água e evite o sol do meio do dia."
- },
- {
-  "day_label": "Amanhã",
   "date": "2026-12-31",
   "weekday": "Quinta-feira",
   "condition": "Poucas nuvens",
-  "high": 36,
-  "low": 22,
-  "precip": 10,
-  "tip": "Réveillon quente e seco. Bom para festa ao ar livre, com protetor solar."
+  "high": 35,
+  "low": 23,
+  "precip": 20,
+  "tip": "Calor de 35 graus. Pode cair uma pancada isolada no fim da tarde, perto das 17h. Água e protetor solar."
  },
  {
-  "day_label": "Sex",
+  "day_label": "Amanhã",
   "date": "2027-01-01",
   "weekday": "Sexta-feira",
   "condition": "Chuva",
-  "high": 32,
-  "low": 22,
-  "precip": 79,
-  "tip": "Ano novo com sol e pancadas com trovoadas. Leve guarda-chuva."
+  "high": 33,
+  "low": 23,
+  "precip": 60,
+  "tip": "Ano-Novo quente, com chance de temporal à tarde. Planeje passeios para a manhã."
  },
  {
   "day_label": "Sáb",
@@ -35,28 +25,38 @@
   "weekday": "Sábado",
   "condition": "Chuva",
   "high": 30,
-  "low": 21,
-  "precip": 91,
-  "tip": "Sol entre chuvas. Planeje passeios para a manhã."
+  "low": 22,
+  "precip": 60,
+  "tip": "Sol entre nuvens e pancadas com trovoada. Leve guarda-chuva."
  },
  {
   "day_label": "Dom",
   "date": "2027-01-03",
   "weekday": "Domingo",
   "condition": "Chuva",
-  "high": 28,
-  "low": 21,
-  "precip": 91,
-  "tip": "Pancadas com trovoadas. Evite áreas que alagam."
+  "high": 29,
+  "low": 20,
+  "precip": 70,
+  "tip": "Mais nuvens e chuva à tarde. Evite áreas que alagam."
  },
  {
   "day_label": "Seg",
   "date": "2027-01-04",
   "weekday": "Segunda-feira",
-  "condition": "Chuva forte",
-  "high": 26,
+  "condition": "Chuva",
+  "high": 30,
   "low": 21,
-  "precip": 88,
-  "tip": "Chuva mais forte, perto de 14 milímetros. Saia mais cedo para o trabalho."
+  "precip": 70,
+  "tip": "Volta ao trabalho com chance de temporal. Saia com antecedência."
+ },
+ {
+  "day_label": "Ter",
+  "date": "2027-01-05",
+  "weekday": "Terça-feira",
+  "condition": "Chuva forte",
+  "high": 29,
+  "low": 20,
+  "precip": 90,
+  "tip": "Dia mais chuvoso da semana. Guarda-chuva e atenção ao trânsito."
  }
 ]

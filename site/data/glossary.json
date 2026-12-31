@@ -20,135 +20,169 @@
   "term": "Ibovespa",
   "aliases": [
    "Ibov",
-   "bolsa"
+   "índice da bolsa"
   ],
   "section": "mercado",
-  "text": "É o principal índice da bolsa brasileira. Mostra a média das ações mais negociadas."
+  "text": "É o principal índice da bolsa brasileira. Mostra o desempenho médio das ações mais negociadas."
+ },
+ {
+  "term": "Ptax",
+  "aliases": [
+   "taxa Ptax"
+  ],
+  "section": "mercado",
+  "text": "É a cotação oficial média do dólar, calculada pelo Banco Central. Serve de base para contratos. A de fim de ano costuma mexer com o câmbio."
+ },
+ {
+  "term": "Pregão",
+  "aliases": [
+   "pregões",
+   "sessão da bolsa"
+  ],
+  "section": "mercado",
+  "text": "É o período em que a bolsa funciona e as ações são negociadas. A B3 só volta a abrir em 4 de janeiro."
  },
  {
   "term": "B3",
   "aliases": [
+   "Brasil Bolsa Balcão",
    "bolsa de valores"
   ],
   "section": "mercado",
-  "text": "É a bolsa de valores do Brasil, em São Paulo, onde se negociam ações."
+  "text": "É a bolsa de valores do Brasil, em São Paulo. É onde se negociam ações e outros ativos."
  },
  {
-  "term": "Boletim Focus",
+  "term": "Brent",
   "aliases": [
-   "Focus"
+   "petróleo Brent"
   ],
   "section": "mercado",
-  "text": "É uma pesquisa semanal do Banco Central com as previsões dos economistas para inflação, juros e PIB."
+  "text": "É o tipo de petróleo usado como referência de preço no mundo. É extraído no Mar do Norte."
  },
  {
-  "term": "Liquidez",
+  "term": "Liquidação de vendidos",
   "aliases": [
-   "volume",
-   "baixa liquidez"
+   "short squeeze",
+   "liquidação de shorts",
+   "vendidos"
   ],
   "section": "mercado",
-  "text": "É a facilidade de comprar e vender. Com pouca liquidez, poucas operações podem mexer muito nos preços."
+  "text": "Acontece quando quem apostou na queda de um ativo é forçado a recomprar porque o preço subiu. Essas recompras empurram o preço ainda mais para cima."
  },
  {
-  "term": "CoinGecko",
+  "term": "Caged",
   "aliases": [
-   "Coin Gecko"
+   "Cadastro Geral de Empregados e Desempregados",
+   "Novo Caged"
   ],
-  "section": "mercado",
-  "text": "É um site que reúne preços de criptomoedas de várias corretoras."
- },
- {
-  "term": "Mt. Gox",
-  "aliases": [
-   "Mt Gox",
-   "Mount Gox"
-  ],
-  "section": "mercado",
-  "text": "Foi uma corretora de bitcoin do Japão que quebrou em 2014. Suas carteiras ainda guardam moedas a devolver a clientes."
- },
- {
-  "term": "ETF",
-  "aliases": [
-   "fundo de índice",
-   "ETFs"
-  ],
-  "section": "mercado",
-  "text": "É um fundo negociado na bolsa como uma ação. Os ETFs de bitcoin compram a moeda para o investidor."
+  "section": "noticias",
+  "text": "É o registro do Ministério do Trabalho que conta as contratações e demissões com carteira assinada, mês a mês."
  },
  {
   "term": "PNAD Contínua",
   "aliases": [
    "PNAD",
-   "pesquisa de emprego"
+   "pesquisa do IBGE"
   ],
   "section": "noticias",
-  "text": "É a pesquisa do IBGE que mede emprego e desemprego no Brasil."
+  "text": "É a pesquisa do IBGE que mede o desemprego. Inclui também quem trabalha sem carteira."
  },
  {
-  "term": "IBGE",
+  "term": "Escala 6x1",
   "aliases": [
-   "Instituto Brasileiro de Geografia e Estatística"
+   "6x1",
+   "fim da escala 6x1"
   ],
   "section": "noticias",
-  "text": "É o órgão oficial de estatísticas do Brasil. Mede inflação, emprego e população."
+  "text": "É a jornada de seis dias de trabalho e um de folga. Uma mudança nessa regra está em vigor desde 16 de dezembro."
  },
  {
-  "term": "Informalidade",
+  "term": "Salário mínimo",
   "aliases": [
-   "trabalho informal"
+   "mínimo"
   ],
   "section": "noticias",
-  "text": "É o trabalho sem carteira assinada ou sem CNPJ. Quem é informal tem menos direitos."
+  "text": "É o menor salário que pode ser pago a um trabalhador com carteira. Em 2027, será de R$ 1.743."
  },
  {
-  "term": "Conselho de Segurança",
+  "term": "Mar-a-Lago",
   "aliases": [
-   "Conselho de Segurança da ONU",
-   "CSNU"
+   "Palm Beach"
   ],
   "section": "noticias",
-  "text": "É o órgão da ONU que cuida da paz mundial. EUA, China, Rússia, França e Reino Unido têm poder de veto."
- },
- {
-  "term": "Veto",
-  "aliases": [
-   "poder de veto"
-  ],
-  "section": "noticias",
-  "text": "Na ONU, é o poder dos cinco membros permanentes de barrar uma decisão sozinhos."
- },
- {
-  "term": "Bloqueio naval",
-  "aliases": [
-   "bloqueio"
-  ],
-  "section": "noticias",
-  "text": "É quando navios militares impedem a passagem de barcos para um país."
+  "text": "É o clube e residência de Donald Trump em Palm Beach, na Flórida. Ele usa o lugar para reuniões de governo."
  },
  {
   "term": "Estreito de Ormuz",
   "aliases": [
-   "Ormuz"
-  ],
-  "section": "geopolitica",
-  "text": "É um canal de mar entre o Irã e Omã. Por ali passa boa parte do petróleo do mundo."
- },
- {
-  "term": "Sanções",
-  "aliases": [
-   "sanções econômicas"
-  ],
-  "section": "dossie",
-  "text": "São punições econômicas de um país a outro, como proibir comércio ou congelar dinheiro."
- },
- {
-  "term": "Decreto",
-  "aliases": [
-   "decreto presidencial"
+   "Ormuz",
+   "Hormuz"
   ],
   "section": "noticias",
-  "text": "É uma ordem assinada pelo presidente. Serve, por exemplo, para fixar o salário mínimo."
+  "text": "É a passagem marítima entre o Irã e Omã. Por ela passa boa parte do petróleo exportado pelo Golfo."
+ },
+ {
+  "term": "UKMTO",
+  "aliases": [
+   "United Kingdom Maritime Trade Operations"
+  ],
+  "section": "noticias",
+  "text": "É o centro da Marinha britânica que registra ataques e incidentes com navios no Oriente Médio."
+ },
+ {
+  "term": "Axios",
+  "aliases": [],
+  "section": "noticias",
+  "text": "É um site de notícias americano, conhecido por furos sobre o governo dos EUA."
+ },
+ {
+  "term": "Rádio Rebelde",
+  "aliases": [
+   "Radio Rebelde"
+  ],
+  "section": "noticias",
+  "text": "É uma emissora estatal de Cuba."
+ },
+ {
+  "term": "Trégua",
+  "aliases": [
+   "cessar-fogo"
+  ],
+  "section": "noticias",
+  "text": "É uma pausa combinada nos combates, por um tempo determinado."
+ },
+ {
+  "term": "Programa de Langlands",
+  "aliases": [
+   "Langlands"
+  ],
+  "section": "ia",
+  "text": "É um conjunto de grandes problemas da matemática que liga áreas diferentes, como números e geometria. É chamado de teoria unificada da matemática."
+ },
+ {
+  "term": "Lean",
+  "aliases": [
+   "linguagem Lean"
+  ],
+  "section": "ia",
+  "text": "É uma linguagem de computador usada para escrever provas matemáticas que a máquina consegue conferir passo a passo."
+ },
+ {
+  "term": "Criptografia",
+  "aliases": [
+   "criptografia pós-quântica"
+  ],
+  "section": "ia",
+  "text": "É a técnica que embaralha dados para que só quem tem a chave consiga ler. Protege senhas, bancos e mensagens."
+ },
+ {
+  "term": "Sandbox",
+  "aliases": [
+   "sandboxes",
+   "ambiente isolado"
+  ],
+  "section": "ia",
+  "text": "É um ambiente separado do resto do sistema, usado para rodar programas com segurança."
  },
  {
   "term": "Agente de IA",
@@ -157,55 +191,21 @@
    "agente"
   ],
   "section": "ia",
-  "text": "É uma IA que faz tarefas sozinha, como comprar ou investir, em vez de só responder."
- },
- {
-  "term": "FCA",
-  "aliases": [
-   "Financial Conduct Authority"
-  ],
-  "section": "ia",
-  "text": "É o órgão que fiscaliza o mercado financeiro no Reino Unido."
+  "text": "É uma IA que executa tarefas sozinha, como acessar sistemas, escrever código ou fazer compras, e não só responde perguntas."
  },
  {
   "term": "Gemini",
   "aliases": [
-   "Gemini 4"
+   "Gemini 4",
+   "Gemini Carbon"
   ],
   "section": "ia",
   "text": "É a família de modelos de inteligência artificial do Google."
  },
  {
-  "term": "Codex",
-  "aliases": [
-   "Codex Cloud"
-  ],
+  "term": "Nvidia",
+  "aliases": [],
   "section": "ia",
-  "text": "É a ferramenta da OpenAI que escreve e testa programas com IA."
- },
- {
-  "term": "IPO",
-  "aliases": [
-   "abrir capital",
-   "oferta pública"
-  ],
-  "section": "ia",
-  "text": "É quando uma empresa vende ações na bolsa pela primeira vez."
- },
- {
-  "term": "Huawei Ascend",
-  "aliases": [
-   "Ascend"
-  ],
-  "section": "ia",
-  "text": "É a linha de chips de IA da chinesa Huawei, rival da Nvidia."
- },
- {
-  "term": "Claude Desktop",
-  "aliases": [
-   "aplicativo do Claude"
-  ],
-  "section": "ia",
-  "text": "É o aplicativo do Claude, da Anthropic, para computador."
+  "text": "É a empresa americana que mais vende chips para treinar e rodar inteligência artificial."
  }
 ]

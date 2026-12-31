@@ -3,22 +3,22 @@
   "block": "A",
   "country": "EUA",
   "title": "Bloco A — Trump, Irã e instrumentos executivos",
-  "summary": "O Irã recusou conversa direta sem fim das sanções. Trump voltou a ameaçar um alvo nuclear, mas não deu ordem de ataque.",
+  "summary": "Trump reuniu a cúpula de segurança para discutir novos ataques ao Irã, sem decisão. Em Cuba, fala em conversas depois do ataque.",
   "events": [
    {
+    "date": "30/12/2026",
+    "headline": "Reunião em Mar-a-Lago",
+    "detail": "Segundo a Axios, Vance, Rubio, Hegseth e a CIA discutiram retomar ataques ao Irã. Trump não decidiu."
+   },
+   {
     "date": "29/12/2026",
-    "headline": "Teerã põe condições",
-    "detail": "O porta-voz Esmaeil Baqaei disse que conversar é inútil sem tirar sanções e o bloqueio naval."
+    "headline": "Recado pela rede social",
+    "detail": "Trump escreveu que o Irã quer um acordo. Teerã diz que só conversa sem sanções e sem bloqueio naval."
    },
    {
-    "date": "28/12/2026",
-    "headline": "Ameaça à montanha Pickaxe",
-    "detail": "Trump disse que viu pouca atividade no local, mas que pouca já é demais, segundo o Jerusalem Post."
-   },
-   {
-    "date": "28/12/2026",
-    "headline": "Cuba no mesmo pacote",
-    "detail": "Trump disse que os drones de Cuba poderiam ser do Irã. Não apresentou provas."
+    "date": "30/12/2026",
+    "headline": "Cuba",
+    "detail": "Trump disse que há conversas muito boas com Havana. Díaz-Canel respondeu que Cuba não se rende."
    }
   ]
  },
@@ -26,7 +26,7 @@
   "block": "B",
   "country": "Brasil",
   "title": "Bloco B — Planalto em tensão diplomática com a Argentina",
-  "summary": "Sem fato novo desde 22/12, quando Lula deixou Milei fora da posse. O Planalto agora concentra a diplomacia em Cuba.",
+  "summary": "Sem fato novo com a Argentina desde 22/12. Milei foi a Mar-a-Lago, no encontro de aliados de Trump, enquanto Lula ligou para Díaz-Canel.",
   "events": [
    {
     "date": "22/12/2026",
@@ -34,9 +34,14 @@
     "detail": "Lula convidou a vice Victoria Villarruel, e não Milei, para a posse."
    },
    {
-    "date": "28/12/2026",
-    "headline": "Foco em Cuba",
-    "detail": "Lula pediu reunião urgente do Conselho de Segurança da ONU sobre o ataque americano."
+    "date": "29/12/2026",
+    "headline": "Lados opostos",
+    "detail": "Milei viajou a Palm Beach para o encontro com Trump, segundo a CNN."
+   },
+   {
+    "date": "30/12/2026",
+    "headline": "Lula e Cuba",
+    "detail": "Lula telefonou a Díaz-Canel e criticou a inação da ONU, segundo a Europa Press."
    }
   ]
  },
@@ -44,22 +49,22 @@
   "block": "C",
   "country": "Análise",
   "title": "Bloco C — Leitura cruzada",
-  "summary": "Nossa leitura: os EUA passaram da ameaça à ação em Cuba e mantêm pressão sobre o Irã. O Brasil escolheu a ONU como palco.",
+  "summary": "Nossa leitura: Washington alterna ameaça e conversa com Cuba e Irã. Brasil e Argentina ficam em lados opostos dessa disputa.",
   "events": [
    {
-    "date": "28/12/2026",
-    "headline": "Da ameaça ao ataque",
-    "detail": "O ataque a Havana tirou a dúvida que o briefing anterior registrava."
+    "date": "30/12/2026",
+    "headline": "Pressão e diálogo",
+    "detail": "A mesma semana teve ataque a Cuba, conversa com Havana e reunião sobre o Irã."
    },
    {
-    "date": "29/12/2026",
-    "headline": "Mercado calmo",
-    "detail": "A bolsa subiu 0,74% e o dólar ficou parado, um dia depois do susto."
+    "date": "30/12/2026",
+    "headline": "Mercado",
+    "detail": "O dólar subiu 0,92% no último pregão. Analistas citaram a Ptax e as contas públicas, não a geopolítica."
    },
    {
-    "date": "29/12/2026",
-    "headline": "Isolamento parcial",
-    "detail": "China, Rússia e França criticaram o ataque, e a Colômbia apoiou, segundo a Al Jazeera."
+    "date": "30/12/2026",
+    "headline": "Ormuz",
+    "detail": "Mais um petroleiro foi atingido. Em dezembro, a UKMTO registrou 11 incidentes com petroleiros."
    }
   ]
  }

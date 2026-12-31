@@ -9,13 +9,7 @@
   "label": "Mínima do ano",
   "date": "14/12/2026",
   "points": 163550.43,
-  "note": "Queda de 0,98%, menor fechamento desde 13 de janeiro, segundo a Reuters."
- },
- {
-  "label": "Antes do Natal",
-  "date": "23/12/2026",
-  "points": 166987.43,
-  "note": "Alta de 0,63%, com a nova equipe da Fazenda."
+  "note": "Menor fechamento desde 13 de janeiro, segundo a Reuters."
  },
  {
   "label": "Ataque a Cuba",
@@ -24,9 +18,9 @@
   "note": "Estável, com alta de 0,01%, segundo a B3."
  },
  {
-  "label": "Último fechamento",
-  "date": "29/12/2026",
-  "points": 168224,
-  "note": "Alta de 0,74%, com emprego recorde e Banco do Brasil."
+  "label": "Último fechamento de 2026",
+  "date": "30/12/2026",
+  "points": 168104.04,
+  "note": "Queda de 0,07% no dia. Alta de 4,33% no ano, segundo a Suno."
  }
 ]

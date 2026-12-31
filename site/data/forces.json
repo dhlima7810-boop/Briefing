@@ -1,38 +1,38 @@
 [
  {
-  "front": "Ataque dos EUA a Cuba",
+  "front": "Ptax de fim de ano",
   "asset": "Dólar",
   "effect": "sobe",
-  "note": "Subiu 0,56% na segunda, para R$ 5,68, e devolveu um pouco na terça."
+  "note": "Segundo a AGK, a formação da Ptax foi o principal fator da alta de 0,92%."
  },
  {
-  "front": "Ataque dos EUA a Cuba",
-  "asset": "Bitcoin",
-  "effect": "cai",
-  "note": "Caiu perto de 3% na segunda, para cerca de 48 mil dólares."
- },
- {
-  "front": "Desemprego recorde de baixa",
+  "front": "Contas públicas",
   "asset": "Ibovespa",
+  "effect": "cai",
+  "note": "A Manchester Investimentos citou a preocupação fiscal entre os pesos do dia."
+ },
+ {
+  "front": "Queda do petróleo",
+  "asset": "Ações de petróleo",
+  "effect": "perdem",
+  "note": "O Brent caiu 3,28%, e Petrobras e Brava recuaram, segundo a Suno."
+ },
+ {
+  "front": "Caged negativo",
+  "asset": "Juros futuros",
+  "effect": "caem",
+  "note": "O fechamento de 12.751 vagas reduziu as taxas, segundo a Suno."
+ },
+ {
+  "front": "Liquidação de vendidos",
+  "asset": "Bitcoin",
   "effect": "sobe",
-  "note": "Analista da Nomad disse que os dados vieram como esperado e ajudaram a bolsa."
+  "note": "Cerca de 118 milhões de dólares em apostas na queda foram liquidados, segundo a TokenPost."
  },
  {
-  "front": "Troca no Banco do Brasil",
-  "asset": "Ações do Banco do Brasil",
-  "effect": "sobem",
-  "note": "Alta de 2,54% com a escolha de Rossano Maranhão, segundo a Folha."
- },
- {
-  "front": "Irã recusa conversa",
+  "front": "Tensão com o Irã",
   "asset": "Petróleo",
   "effect": "fica sensível",
-  "note": "Ormuz e o bloqueio naval seguem no centro do risco."
- },
- {
-  "front": "Inflação acima do teto",
-  "asset": "Selic",
-  "effect": "fica parada",
-  "note": "Juros em 13,75%, e o Focus subiu a inflação de 2026 para 5,21%."
+  "note": "Novo petroleiro atingido em Ormuz e reunião sobre ataques nos EUA."
  }
 ]

@@ -2,151 +2,159 @@
  {
   "id": "n1",
   "tag": "Américas",
-  "headline": "EUA atacam Havana, e a ONU discute o caso em reunião de emergência",
-  "summary": "Trump anunciou um ataque a instalações militares em Havana. Guterres disse que a ação viola o direito internacional.",
-  "what": "Na madrugada de 28/12, os EUA atingiram uma instalação militar e um estaleiro naval em Havana. No dia 29, o Conselho de Segurança da ONU fez reunião de emergência.",
+  "headline": "Depois do ataque a Havana, Trump fala em conversas com Cuba",
+  "summary": "Trump disse que há conversas muito boas com Havana. Díaz-Canel respondeu que Cuba não vai se render.",
+  "what": "Os EUA atacaram um estaleiro naval em Havana na madrugada de 28/12. Desde então, os dois lados trocam recados, e aliados de Trump se reuniram na Flórida.",
   "since": "28/12",
-  "changed": "No último briefing, Trump ainda dizia que decidiria nas próximas semanas. Agora o ataque aconteceu, e o caso chegou à ONU.",
+  "changed": "No último briefing, Trump ainda dizia que decidiria nas próximas semanas. O ataque aconteceu no dia 28, e agora há relatos de conversa, sem acordo.",
   "known": [
    {
-    "text": "Trump disse que o alvo era um programa cubano de drones e mísseis. Ele não apresentou provas.",
-    "kind": "Alegação",
-    "source": "ONU News"
-   },
-   {
-    "text": "O secretário-geral da ONU, António Guterres, disse que o ataque viola o direito internacional e pediu contenção.",
+    "text": "Na quarta, 30, Díaz-Canel disse na Rádio Rebelde que Cuba não vai se ajoelhar diante do império.",
     "kind": "Fato",
-    "source": "ONU News"
+    "source": "Euronews"
    },
    {
-    "text": "Segundo a Al Jazeera, China, Rússia e França também criticaram o ataque, e a Colômbia apoiou os EUA. Não houve votação.",
+    "text": "Segundo o New York Times, citado pela Euronews, Marco Rubio falou por telefone com um neto de Raúl Castro, sem avanço.",
     "kind": "Relato",
-    "source": "Al Jazeera"
+    "source": "Euronews"
    },
    {
-    "text": "Lula pediu, em carta, que o Conselho se reunisse com urgência. Ele disse que o ataque afronta a América Latina.",
-    "kind": "Fato",
-    "source": "Agência Brasil"
+    "text": "Na terça, 29, Trump recebeu aliados latino-americanos em Mar-a-Lago. Segundo a CNN, vários presidentes não foram e mandaram representantes.",
+    "kind": "Relato",
+    "source": "CNN Brasil"
+   },
+   {
+    "text": "Lula telefonou a Díaz-Canel para prestar solidariedade e criticou a inação do Conselho de Segurança da ONU, segundo a Europa Press.",
+    "kind": "Relato",
+    "source": "Infobae (Europa Press)"
    }
   ],
-  "why": "Uma guerra perto do continente mexe com dólar, petróleo e com a diplomacia do Brasil.",
-  "uncertain": "Não há número de vítimas divulgado. Trump diz que Marco Rubio entregou termos a Cuba, mas eles não foram tornados públicos.",
+  "why": "Um conflito perto do continente mexe com a diplomacia do Brasil e com o humor do mercado.",
+  "uncertain": "Não se sabe o que está sendo negociado nem se haverá novos ataques. Rubio teria avisado que eles podem acontecer.",
   "status": "Confirmado",
   "sources": [
    {
-    "name": "ONU News",
-    "url": "https://news.un.org/feed/view/pt/story/2026/12/1855260",
-    "published": "28/12/2026 12:00"
+    "name": "Euronews",
+    "url": "https://pt.euronews.com/2026/12/31/cuba-e-espanha-diaz-canel-insiste-em-resistir-trump-elogia-dialogo-e-esquerda-divide-se-em",
+    "published": "31/12/2026 03:36"
    },
    {
-    "name": "Agência Brasil",
-    "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/lula-pede-reuniao-do-conselho-de-seguranca-da-onu-para-tratar-de-cuba",
-    "published": "28/12/2026 21:23"
+    "name": "CNN Brasil",
+    "url": "https://cnnbrasil.com.br/internacional/com-muitas-ausencias-trump-recebe-aliados-da-america-latina-na-florida-apos-ataque-a-cuba",
+    "published": "29/12/2026 12:44"
    },
    {
-    "name": "Al Jazeera",
-    "url": "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law",
-    "published": "29/12/2026 16:15"
+    "name": "Infobae (Europa Press)",
+    "url": "https://www.infobae.com/america/agencias/2026/12/30/resumen-de-las-principales-noticias-transmitidas-este-miercoles-30-de-diciembre-por-el-servicio-de-internacional/",
+    "published": "30/12/2026 11:00"
    }
   ],
-  "source": "ONU News; Agência Brasil; Al Jazeera",
-  "date": "29/12/2026"
+  "source": "Euronews; CNN Brasil; Europa Press",
+  "date": "30/12/2026"
  },
  {
   "id": "n2",
-  "tag": "Brasil",
-  "headline": "Desemprego cai para 5%, o menor da série do IBGE",
-  "summary": "A taxa de desocupação ficou em 5,0% no trimestre até novembro, segundo o IBGE. É a menor desde 2012.",
-  "what": "No trimestre até agosto, a taxa era de 5,3%. O país tem 5,5 milhões de desempregados.",
+  "tag": "Oriente Médio",
+  "headline": "Trump reúne equipe para avaliar novos ataques ao Irã",
+  "summary": "Segundo a Axios, Trump discutiu com a cúpula de segurança retomar ataques de grande porte ao Irã. Ele ainda não decidiu.",
+  "what": "A reunião foi na noite de quarta, 30, em Mar-a-Lago. O Irã diz que só conversa se as sanções e o bloqueio naval entrarem na pauta.",
   "known": [
    {
-    "text": "São 103,8 milhões de pessoas ocupadas, recorde da pesquisa.",
-    "kind": "Fato",
-    "source": "Agência Gov"
+    "text": "Segundo a Axios, com duas autoridades americanas, participaram Vance, Rubio, Hegseth, o general Dan Caine e o diretor da CIA.",
+    "kind": "Relato",
+    "source": "Axios"
    },
    {
-    "text": "A renda média chegou a R$ 3.843, também recorde, com alta de 2,8% em um ano.",
-    "kind": "Fato",
-    "source": "Agência Gov"
+    "text": "Uma autoridade disse à Axios que a ideia seria atacar para forçar o Irã a negociar, e que Trump não decidiu.",
+    "kind": "Relato",
+    "source": "Axios"
    },
    {
-    "text": "A informalidade ficou em 37,4% dos ocupados.",
-    "kind": "Fato",
-    "source": "Agência Gov"
+    "text": "Na terça, 29, Trump escreveu que o Irã quer um acordo e que os dois países estão na linha de chegada.",
+    "kind": "Alegação",
+    "source": "Metrópoles"
    },
    {
-    "text": "Para William Kratochwill, analista do IBGE, a queda reflete a sazonalidade típica do segundo semestre.",
-    "kind": "Análise",
-    "source": "Agência Gov"
+    "text": "Um petroleiro foi atingido por um projétil no Estreito de Ormuz na noite de 29, segundo a agência britânica UKMTO. A tripulação está bem.",
+    "kind": "Fato",
+    "source": "Gulf News"
    }
   ],
-  "why": "Mais gente empregada e renda maior sustentam o consumo. Isso também pesa nas decisões do Banco Central sobre juros.",
-  "uncertain": "Parte da queda é sazonal, de fim de ano. Não se sabe se o nível se mantém em 2027.",
+  "why": "Ormuz é rota de boa parte do petróleo do mundo. Ataques ali mexem com combustíveis e com o dólar.",
+  "uncertain": "Não se sabe se haverá ataque nem quando. A UKMTO não disse quem disparou contra o petroleiro.",
+  "status": "Reportado",
+  "sources": [
+   {
+    "name": "Axios",
+    "url": "https://www.axios.com/2026/12/30/trump-iran-meeting-national-security-team",
+    "published": "30/12/2026 18:13"
+   },
+   {
+    "name": "Gulf News",
+    "url": "https://gulfnews.com/business/energy/another-tanker-hit-in-hormuz-ukmto-issues-fresh-warning-as-gulf-shipping-risks-mount-1.500800033",
+    "published": "29/12/2026 20:31"
+   },
+   {
+    "name": "Metrópoles",
+    "url": "https://www.metropoles.com/mundo/trump-diz-que-ira-esta-perto-de-acordo-e-culpa-democratas-por-impasse",
+    "published": "29/12/2026 12:41"
+   }
+  ],
+  "source": "Axios; Gulf News; Metrópoles",
+  "date": "30/12/2026"
+ },
+ {
+  "id": "n3",
+  "tag": "Brasil",
+  "headline": "Brasil fecha 12.751 vagas formais em novembro",
+  "summary": "Foi o primeiro saldo negativo de 2026 e o pior novembro desde 2020, segundo o Caged.",
+  "what": "O Ministério do Trabalho divulgou o dado na quarta, 30. Houve 1,91 milhão de admissões e 1,92 milhão de demissões.",
+  "known": [
+   {
+    "text": "Comércio abriu 55.969 vagas e serviços, 29.232. Construção fechou 41.933, indústria 36.691 e agropecuária 19.323.",
+    "kind": "Fato",
+    "source": "Ministério do Trabalho"
+   },
+   {
+    "text": "No ano, até novembro, o saldo é de 1,25 milhão de vagas, 34,3% menos que em 2025.",
+    "kind": "Fato",
+    "source": "Ministério do Trabalho"
+   },
+   {
+    "text": "O ministro Luiz Marinho atribuiu o resultado à economia mais lenta e aos juros altos. Disse que não tem ligação com o fim da escala 6x1.",
+    "kind": "Análise",
+    "source": "Ministério do Trabalho"
+   },
+   {
+    "text": "Na véspera, o IBGE mostrou desemprego de 5%, o menor da série. O IBGE conta também o trabalho informal; o Caged, só o com carteira.",
+    "kind": "Fato",
+    "source": "IBGE"
+   }
+  ],
+  "why": "O emprego com carteira é um termômetro da economia. Menos vagas podem pesar nas decisões de juros em 2027.",
+  "uncertain": "Não se sabe se é um mês isolado ou o começo de uma tendência. Dezembro costuma ter mais demissões.",
   "status": "Confirmado",
   "sources": [
+   {
+    "name": "Cardinot (dados do Ministério do Trabalho)",
+    "url": "https://cardinot.com.br/noticias/economia/caged-novembro-menos-12751-vagas/",
+    "published": "30/12/2026 18:39"
+   },
    {
     "name": "Agência Gov (IBGE)",
     "url": "https://agenciagov.ebc.com.br/noticias/202612/ibge-desocupacao-cai-para-5-e-atinge-menor-taxa-da-serie-historica",
     "published": "29/12/2026 09:00"
-   },
-   {
-    "name": "Bem Paraná (Folhapress)",
-    "url": "https://www.bemparana.com.br/noticias/economia/dolar-fecha-em-leve-queda-em-dia-de-cautela-e-baixa-liquidez-bolsa-sobe/",
-    "published": "29/12/2026 18:54"
    }
   ],
-  "source": "Agência Gov (IBGE); Folhapress",
-  "date": "29/12/2026"
- },
- {
-  "id": "n3",
-  "tag": "Oriente Médio",
-  "headline": "Irã recusa conversa direta com os EUA sem fim das sanções",
-  "summary": "O Irã confirmou a proposta americana, mas diz que conversar é inútil sem tirar sanções e o bloqueio naval.",
-  "what": "O porta-voz da chancelaria iraniana, Esmaeil Baqaei, falou no dia 29. Trump voltou a ameaçar uma instalação nuclear iraniana.",
-  "since": "28/12",
-  "changed": "No último briefing, Teerã ainda não tinha respondido. Agora respondeu: só conversa se as sanções e o bloqueio entrarem na pauta.",
-  "known": [
-   {
-    "text": "Baqaei disse que a proposta veio de JD Vance e Scott Bessent, por intermediários, em 5 de dezembro.",
-    "kind": "Fato",
-    "source": "The Defense Post"
-   },
-   {
-    "text": "Segundo o Jerusalem Post, citado pelo Defense Post, Trump ameaçou atacar a montanha Pickaxe, ligada ao programa nuclear.",
-    "kind": "Relato",
-    "source": "The Defense Post"
-   },
-   {
-    "text": "O Irã afirma que ataques a ele ou aliados terão um preço bem mais alto. Não detalhou o que faria.",
-    "kind": "Alegação",
-    "source": "The Defense Post"
-   }
-  ],
-  "why": "O Irã fica perto do Estreito de Ormuz, rota de boa parte do petróleo do mundo. Tensão ali mexe no preço do combustível.",
-  "uncertain": "Não se sabe se os EUA aceitam incluir as sanções. Trump não anunciou ordem de ataque.",
-  "status": "Confirmado",
-  "sources": [
-   {
-    "name": "IRNA, via Anadolu e The Defense Post",
-    "url": "https://thedefensepost.com/2026/12/29/iran-us-talks-sanctions/",
-    "published": "29/12/2026 09:54"
-   },
-   {
-    "name": "Haaretz",
-    "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-29/ty-article/iran-rejects-u-s-direct-talks-offer-unless-sanctions-and-naval-blockade-end/000001a2-c04f-d347-a7a3-c5cf11a60000",
-    "published": "29/12/2026 08:00"
-   }
-  ],
-  "source": "IRNA; The Defense Post; Haaretz",
-  "date": "29/12/2026"
+  "source": "Ministério do Trabalho; IBGE",
+  "date": "30/12/2026"
  },
  {
   "id": "n4",
   "tag": "Brasil",
-  "headline": "Salário mínimo será de R$ 1.743 a partir de 1º de janeiro",
-  "summary": "Um decreto fixou o mínimo de 2027 em R$ 1.743. Hoje ele é de R$ 1.621.",
-  "what": "O aumento é de 7,53%. O decreto saiu no Diário Oficial da União em 23 de dezembro.",
+  "headline": "Salário mínimo sobe para R$ 1.743 a partir de amanhã",
+  "summary": "O novo mínimo vale em 1º de janeiro de 2027. A alta é de 7,53% sobre os R$ 1.621 atuais.",
+  "what": "O valor foi fixado por decreto publicado no Diário Oficial da União em 23 de dezembro.",
   "known": [
    {
     "text": "O novo valor vale a partir de 1º de janeiro de 2027.",
@@ -174,43 +182,43 @@
  },
  {
   "id": "n5",
-  "tag": "Brasil",
-  "headline": "Rossano Maranhão deve voltar ao comando do Banco do Brasil",
-  "summary": "Lula escolheu Rossano Maranhão para substituir Tarciana Medeiros, segundo a Folha. As ações do banco subiram 2,54%.",
-  "what": "Segundo a Folha, Lula avisou Tarciana numa reunião no Planalto, no dia 28. Maranhão já presidiu o banco no primeiro governo Lula.",
+  "tag": "Europa",
+  "headline": "Rússia e Ucrânia trocam prisioneiros em trégua de Ano-Novo",
+  "summary": "Em 30 de dezembro, cada lado devolveu 350 prisioneiros, segundo o Kyiv Independent. Horas antes, mísseis atingiram Kiev.",
+  "what": "A troca acontece durante uma das tréguas curtas de fim de ano, mediadas pelos EUA. Uma nova etapa está prevista para 7 de janeiro.",
   "known": [
    {
-    "text": "Segundo fontes ouvidas pela Folha de S.Paulo, citadas pela Exame, Maranhão vai assumir a presidência do banco.",
+    "text": "O negociador ucraniano David Arakhamia disse que 700 ucranianos voltariam para casa nesta rodada.",
+    "kind": "Fato",
+    "source": "Kyiv Independent"
+   },
+   {
+    "text": "Segundo o Kyiv Independent, a primeira etapa, no dia 30, trocou 350 prisioneiros de cada lado.",
     "kind": "Relato",
-    "source": "Exame"
+    "source": "Kyiv Independent"
    },
    {
-    "text": "As ações do Banco do Brasil subiram 2,54% no dia 29.",
-    "kind": "Fato",
-    "source": "Folhapress"
-   },
-   {
-    "text": "O Banco do Brasil não comentou, segundo a Exame.",
-    "kind": "Fato",
-    "source": "Exame"
+    "text": "Zelensky alertou para um grande ataque antes da trégua. Segundo a AFP, houve ao menos quatro explosões em Kiev depois da meia-noite.",
+    "kind": "Relato",
+    "source": "SCMP (AFP)"
    }
   ],
-  "why": "O Banco do Brasil é o maior banco público do país. Quem o comanda influencia crédito, juros e o preço da ação.",
-  "uncertain": "Não há data de posse nem anúncio oficial do banco.",
-  "status": "Reportado",
+  "why": "A guerra afeta grãos, energia e o humor dos mercados na Europa.",
+  "uncertain": "Não se sabe se a trégua vai se manter nem se a troca será concluída em 7 de janeiro.",
+  "status": "Confirmado",
   "sources": [
    {
-    "name": "Exame (citando a Folha)",
-    "url": "https://exame.com/invest/mercados/banco-do-brasil-lidera-alta-entre-bancos-apos-noticia-sobre-troca-no-comando/",
-    "published": "29/12/2026 14:16"
+    "name": "Kyiv Independent",
+    "url": "https://kyivindependent.com/700-ukrainian-pows-to-return-home-in-dec-30-exchange-top-negotiator-says/",
+    "published": "29/12/2026 12:00"
    },
    {
-    "name": "Bem Paraná (Folhapress)",
-    "url": "https://www.bemparana.com.br/noticias/economia/dolar-fecha-em-leve-queda-em-dia-de-cautela-e-baixa-liquidez-bolsa-sobe/",
-    "published": "29/12/2026 18:54"
+    "name": "SCMP (AFP)",
+    "url": "https://scmp.com/news/world/russia-central-asia/article/3379724/russia-and-ukraine-swap-pows-kyiv-warns-major-missile-strike-ceasefire",
+    "published": "29/12/2026 13:51"
    }
   ],
-  "source": "Folha de S.Paulo, via Exame; Folhapress",
-  "date": "29/12/2026"
+  "source": "Kyiv Independent; SCMP (AFP)",
+  "date": "30/12/2026"
  }
 ]

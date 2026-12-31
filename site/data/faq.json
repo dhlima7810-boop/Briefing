@@ -7,77 +7,107 @@
    "como está o clima hoje"
   ],
   "section": "clima",
-  "a": "Hoje faz sol com poucas nuvens, máxima de 35 e mínima de 23 graus. Sem chuva prevista."
+  "a": "Hoje faz calor, com máxima de 35 e mínima de 23 graus. A chance de chuva é baixa, mas pode cair uma pancada isolada perto das 17h."
  },
  {
-  "q": "Vai chover no Réveillon?",
+  "q": "Vai chover na virada do ano?",
   "alt": [
-   "chuva na virada",
-   "tempo no ano novo",
-   "vai chover dia 31"
+   "chove no réveillon",
+   "como fica a noite de ano novo",
+   "vai chover à meia-noite"
   ],
   "section": "clima",
-  "a": "No dia 31 a previsão é de sol e 36 graus, sem chuva. A chuva volta no dia 1º, com 79% de chance."
+  "a": "À noite a chance de chuva é baixa, perto de 20%, segundo o Clima e Radar. O risco maior de pancada é no fim da tarde."
  },
  {
-  "q": "Quando volta a chover?",
+  "q": "Como fica o tempo no Ano-Novo?",
   "alt": [
-   "quando chove de novo",
-   "chuva no fim de semana",
-   "previsão do fim de semana"
+   "previsão para amanhã",
+   "vai chover no dia primeiro",
+   "tempo em primeiro de janeiro"
   ],
   "section": "clima",
-  "a": "A chuva volta na sexta, dia 1º. Sábado e domingo têm 91% de chance, e segunda deve ter chuva forte."
+  "a": "Amanhã, 1º de janeiro, a máxima é de 33 graus, com 60% de chance de temporal à tarde."
  },
  {
-  "q": "Por que o dólar ficou parado?",
+  "q": "Quando vai chover mais esta semana?",
   "alt": [
-   "o que aconteceu com o dólar",
-   "dólar hoje",
-   "dólar caiu ou subiu"
+   "qual o dia mais chuvoso",
+   "chuva nos próximos dias",
+   "previsão da semana"
   ],
-  "section": "mercado",
-  "a": "O dólar fechou o dia 29 em R$ 5,677, queda de 0,02%. Para Emerson Junior, da Convexa, a tensão com Cuba perdeu força sem fatos novos."
+  "section": "clima",
+  "a": "A terça, 5 de janeiro, é o dia mais chuvoso, com 90% de chance. De sexta a segunda, a chance fica entre 60% e 70%."
  },
  {
   "q": "Quanto está o dólar?",
   "alt": [
    "cotação do dólar",
    "valor do dólar",
-   "preço do dólar"
+   "dólar hoje"
   ],
   "section": "mercado",
-  "a": "O dólar fechou a terça, 29 de dezembro, em R$ 5,677."
+  "a": "O dólar fechou a quarta, 30, em R$ 5,73, alta de 0,92%. Foi o último pregão do ano."
  },
  {
-  "q": "Por que a bolsa subiu?",
+  "q": "Por que o dólar subiu?",
   "alt": [
-   "o que fez o Ibovespa subir",
-   "motivo da alta da bolsa",
+   "o que fez o dólar subir",
+   "motivo da alta do dólar",
+   "por que o dólar está mais caro"
+  ],
+  "section": "mercado",
+  "a": "Segundo Fernando Cesar, da AGK, o principal fator foi a formação da Ptax de fim de ano. A Manchester Investimentos também citou a preocupação com as contas públicas."
+ },
+ {
+  "q": "Quanto o dólar subiu em 2026?",
+  "alt": [
+   "dólar no ano",
+   "alta do dólar no ano",
+   "desempenho do dólar em 2026"
+  ],
+  "section": "mercado",
+  "a": "O dólar subiu 4,39% em 2026, terminando o ano em R$ 5,73."
+ },
+ {
+  "q": "Como fechou a bolsa?",
+  "alt": [
+   "quanto está o Ibovespa",
+   "fechamento da bolsa",
    "Ibovespa hoje"
   ],
   "section": "mercado",
-  "a": "O Ibovespa subiu 0,74% no dia 29, para 168.224 pontos. Banco do Brasil e Petrobras puxaram, e os dados de emprego ajudaram, segundo a Nomad."
+  "a": "O Ibovespa caiu 0,07% na quarta, 30, para 168.104 pontos. Foi o último pregão de 2026."
  },
  {
-  "q": "Quanto fechou o Ibovespa?",
+  "q": "Quanto a bolsa subiu em 2026?",
   "alt": [
-   "pontos do Ibovespa",
-   "fechamento da bolsa",
-   "quanto está a bolsa"
+   "Ibovespa no ano",
+   "desempenho da bolsa no ano",
+   "resultado da bolsa em 2026"
   ],
   "section": "mercado",
-  "a": "O Ibovespa fechou a terça, 29/12, em 168.224 pontos, alta de 0,74%."
+  "a": "O Ibovespa subiu 4,33% em 2026. Só em dezembro, caiu 5,74%."
  },
  {
-  "q": "O ataque a Cuba derrubou a bolsa?",
+  "q": "Quando a bolsa volta a abrir?",
   "alt": [
-   "Cuba e a bolsa",
-   "efeito de Cuba no mercado",
-   "mercado reagiu a Cuba"
+   "tem pregão amanhã",
+   "a bolsa abre hoje",
+   "próximo pregão"
   ],
   "section": "mercado",
-  "a": "Não. Na segunda, dia do ataque, a bolsa ficou estável e o dólar subiu 0,56%. Na terça, a bolsa subiu."
+  "a": "A B3 não abre em 31 de dezembro nem em 1º de janeiro. O próximo pregão é na segunda, 4 de janeiro."
+ },
+ {
+  "q": "Por que o bitcoin subiu?",
+  "alt": [
+   "o que fez o bitcoin subir",
+   "motivo da alta do bitcoin",
+   "bitcoin disparou por quê"
+  ],
+  "section": "mercado",
+  "a": "Segundo a TokenPost, cerca de 118 milhões de dólares em apostas na queda foram liquidados em quatro horas, forçando recompras. O gatilho não foi confirmado."
  },
  {
   "q": "Quanto está o bitcoin?",
@@ -87,313 +117,297 @@
    "bitcoin hoje"
   ],
   "section": "mercado",
-  "a": "O bitcoin estava em 48.744 dólares hoje às 3h10, alta de 0,47% em 24 horas, segundo a CoinGecko."
+  "a": "O bitcoin estava em 51.372 dólares na noite de quarta, 30, alta de 6,7% em 24 horas, segundo a Coinbase."
  },
  {
-  "q": "Por que o bitcoin caiu?",
+  "q": "O bitcoin vai continuar subindo?",
   "alt": [
-   "queda do bitcoin",
-   "o que derrubou o bitcoin",
-   "bitcoin caindo"
-  ],
-  "section": "mercado",
-  "a": "Ele caiu perto de 3% na segunda, com o ataque a Cuba. Carteiras da antiga Mt. Gox também moveram 34.358 bitcoins, sem venda confirmada."
- },
- {
-  "q": "Quanto está a Selic?",
-  "alt": [
-   "taxa de juros",
-   "juros básicos",
-   "Selic hoje"
-  ],
-  "section": "mercado",
-  "a": "A Selic está em 13,75% ao ano, mantida pelo Copom em 9 de dezembro."
- },
- {
-  "q": "O bitcoin vai subir?",
-  "alt": [
-   "vale comprar bitcoin",
-   "previsão do bitcoin",
-   "o dólar vai cair"
+   "devo comprar bitcoin",
+   "bitcoin vai subir mais",
+   "previsão do bitcoin"
   ],
   "section": "mercado",
   "a": "Ninguém sabe, e o briefing não faz previsão de preço nem recomendação de investimento."
  },
  {
-  "q": "O que aconteceu em Cuba?",
+  "q": "Quanto está a Selic?",
   "alt": [
-   "ataque dos EUA a Cuba",
-   "EUA atacaram Cuba",
-   "bombardeio em Havana"
+   "taxa de juros",
+   "juros básicos hoje",
+   "valor da Selic"
   ],
-  "section": "noticias",
-  "a": "Na madrugada de 28/12, os EUA atacaram uma instalação militar e um estaleiro naval em Havana, segundo Trump."
+  "section": "mercado",
+  "a": "A Selic está em 13,75% ao ano. O Copom manteve a taxa em 9 de dezembro, na última reunião de 2026."
  },
  {
-  "q": "Por que os EUA atacaram Cuba?",
+  "q": "Por que o petróleo caiu?",
   "alt": [
-   "motivo do ataque a Cuba",
-   "justificativa do ataque",
-   "o que Trump disse sobre Cuba"
+   "queda do petróleo",
+   "preço do Brent",
+   "petróleo hoje"
   ],
-  "section": "noticias",
-  "a": "Trump disse que Cuba tinha um programa de drones e mísseis que ameaçava os EUA. Ele não apresentou provas."
+  "section": "mercado",
+  "a": "O Brent caiu 3,28%, para 84,32 dólares, na quinta queda seguida, segundo a Suno. O briefing não tem o motivo detalhado da queda."
  },
  {
-  "q": "Teve mortos no ataque a Cuba?",
+  "q": "O que aconteceu com Cuba?",
   "alt": [
-   "vítimas em Cuba",
-   "quantos morreram em Cuba",
-   "feridos no ataque"
+   "notícia de Cuba",
+   "Cuba e Estados Unidos",
+   "ataque a Cuba"
   ],
   "section": "noticias",
-  "a": "Nenhum número de vítimas foi divulgado nas fontes do briefing."
+  "a": "Os EUA atacaram um estaleiro naval em Havana no dia 28. Agora Trump diz manter conversas muito boas com Havana, e Díaz-Canel diz que Cuba não se rende."
  },
  {
-  "q": "O que a ONU disse sobre Cuba?",
+  "q": "O que Díaz-Canel disse?",
   "alt": [
-   "reação da ONU",
-   "Guterres e Cuba",
-   "Conselho de Segurança Cuba"
+   "resposta de Cuba",
+   "o que disse o presidente de Cuba",
+   "Cuba vai se render"
   ],
   "section": "noticias",
-  "a": "António Guterres disse que o ataque viola o direito internacional. O Conselho de Segurança fez reunião de emergência no dia 29, sem votação."
+  "a": "Na quarta, 30, na Rádio Rebelde, Díaz-Canel disse que Cuba não vai se render nem se ajoelhar diante do império."
  },
  {
-  "q": "O que o Brasil fez sobre Cuba?",
+  "q": "O que Lula fez sobre Cuba?",
   "alt": [
    "Lula e Cuba",
-   "reação do Brasil ao ataque",
-   "o que Lula disse"
+   "posição do Brasil sobre Cuba",
+   "Lula ligou para Cuba"
   ],
   "section": "noticias",
-  "a": "Lula pediu reunião urgente do Conselho de Segurança. Ele disse que o ataque afronta a América Latina e o Caribe."
+  "a": "Lula telefonou a Díaz-Canel para prestar solidariedade e criticou a inação do Conselho de Segurança da ONU, segundo a Europa Press."
  },
  {
-  "q": "Quem apoiou o ataque a Cuba?",
+  "q": "Quem foi ao encontro de Trump na Flórida?",
   "alt": [
-   "países a favor do ataque",
-   "quem criticou o ataque",
-   "reação dos países"
+   "reunião em Mar-a-Lago",
+   "aliados de Trump",
+   "encontro com líderes latinos"
   ],
   "section": "noticias",
-  "a": "Segundo a Al Jazeera, a Colômbia apoiou os EUA. China, Rússia e França criticaram, e o Reino Unido disse que não pode apoiar."
+  "a": "Foram, entre outros, Milei, da Argentina, Mulino, do Panamá, e Abinader, da República Dominicana. Vários presidentes mandaram representantes, segundo a CNN."
  },
  {
-  "q": "Quanto está o desemprego?",
+  "q": "Os EUA vão atacar o Irã?",
   "alt": [
-   "taxa de desemprego",
-   "desemprego no Brasil",
-   "IBGE desemprego"
+   "vai ter ataque ao Irã",
+   "Trump vai bombardear o Irã",
+   "guerra com o Irã"
   ],
   "section": "noticias",
-  "a": "O desemprego ficou em 5,0% no trimestre até novembro, o menor da série do IBGE, iniciada em 2012."
+  "a": "Não se sabe. Segundo a Axios, Trump discutiu novos ataques com a cúpula de segurança na quarta, 30, mas ainda não decidiu."
  },
  {
-  "q": "Quantas pessoas estão desempregadas?",
+  "q": "Quem participou da reunião sobre o Irã?",
   "alt": [
-   "número de desempregados",
-   "quantos desempregados"
+   "reunião de segurança",
+   "quem estava na reunião de Trump",
+   "equipe de Trump"
   ],
   "section": "noticias",
-  "a": "São 5,5 milhões de desempregados, segundo o IBGE. Os ocupados somam 103,8 milhões, recorde."
+  "a": "Segundo a Axios, participaram o vice JD Vance, Marco Rubio, Pete Hegseth, o general Dan Caine e o diretor da CIA, John Ratcliffe."
  },
  {
-  "q": "Qual é a renda média do brasileiro?",
+  "q": "O que o Irã exige para negociar?",
   "alt": [
-   "salário médio",
-   "rendimento médio"
+   "condição do Irã",
+   "Irã aceita conversar",
+   "o que o Irã quer"
   ],
   "section": "noticias",
-  "a": "A renda média chegou a R$ 3.843 no trimestre até novembro, recorde, segundo o IBGE."
+  "a": "O Irã diz que só conversa se o fim das sanções e do bloqueio naval entrar na pauta."
+ },
+ {
+  "q": "O que aconteceu em Ormuz?",
+  "alt": [
+   "petroleiro atingido",
+   "ataque a navio",
+   "Estreito de Ormuz"
+  ],
+  "section": "noticias",
+  "a": "Um petroleiro foi atingido por um projétil no Estreito de Ormuz na noite de 29, segundo a UKMTO. A tripulação está bem, e ninguém foi apontado como autor."
+ },
+ {
+  "q": "Quantas vagas o Brasil fechou em novembro?",
+  "alt": [
+   "resultado do Caged",
+   "emprego em novembro",
+   "Caged de novembro"
+  ],
+  "section": "noticias",
+  "a": "O Brasil fechou 12.751 vagas com carteira em novembro, segundo o Caged. Foi o pior novembro desde 2020."
+ },
+ {
+  "q": "Por que o emprego caiu?",
+  "alt": [
+   "motivo do Caged negativo",
+   "por que fecharam vagas",
+   "o que explica o Caged"
+  ],
+  "section": "noticias",
+  "a": "O ministro Luiz Marinho atribuiu o resultado à economia mais lenta e aos juros altos. Ele disse que não tem ligação com o fim da escala 6x1."
+ },
+ {
+  "q": "Se fechou vagas, por que o desemprego está baixo?",
+  "alt": [
+   "desemprego e Caged",
+   "contradição no emprego",
+   "desemprego de 5%"
+  ],
+  "section": "noticias",
+  "a": "São pesquisas diferentes. O IBGE, que mostrou desemprego de 5%, inclui o trabalho informal. O Caged conta só quem tem carteira."
+ },
+ {
+  "q": "Quais setores contrataram?",
+  "alt": [
+   "setores do Caged",
+   "quem demitiu",
+   "onde abriram vagas"
+  ],
+  "section": "noticias",
+  "a": "Comércio abriu 55.969 vagas e serviços, 29.232. Construção, indústria e agropecuária fecharam vagas."
  },
  {
   "q": "Qual vai ser o salário mínimo?",
   "alt": [
-   "salário mínimo 2027",
-   "valor do mínimo",
-   "novo salário mínimo"
+   "novo salário mínimo",
+   "mínimo de 2027",
+   "quanto é o mínimo"
   ],
   "section": "noticias",
-  "a": "O salário mínimo será de R$ 1.743 a partir de 1º de janeiro de 2027. Hoje ele é de R$ 1.621."
+  "a": "O salário mínimo será de R$ 1.743 a partir de 1º de janeiro de 2027. Hoje é de R$ 1.621."
  },
  {
-  "q": "Quanto o salário mínimo aumentou?",
+  "q": "O que muda com o novo mínimo para mim?",
   "alt": [
-   "reajuste do mínimo",
-   "aumento do salário mínimo"
+   "aposentadoria e mínimo",
+   "quem ganha com o mínimo",
+   "efeito do salário mínimo"
   ],
   "section": "noticias",
-  "a": "O aumento é de 7,53%, de R$ 1.621 para R$ 1.743."
+  "a": "O mínimo corrige aposentadorias do INSS de um salário, benefícios sociais e muitos salários. A alta é de 7,53%."
  },
  {
-  "q": "O que muda para mim com o novo mínimo?",
+  "q": "Como está a guerra na Ucrânia?",
   "alt": [
-   "mínimo e aposentadoria",
-   "quem ganha com o mínimo"
+   "Rússia e Ucrânia",
+   "troca de prisioneiros",
+   "trégua de Ano-Novo"
   ],
   "section": "noticias",
-  "a": "O mínimo corrige aposentadorias do INSS, benefícios sociais e muitos salários a partir de janeiro."
+  "a": "Rússia e Ucrânia trocaram 350 prisioneiros de cada lado no dia 30, durante uma trégua de fim de ano. Horas antes, explosões atingiram Kiev, segundo a AFP."
  },
  {
-  "q": "Quem vai presidir o Banco do Brasil?",
+  "q": "Quando é a próxima troca de prisioneiros?",
   "alt": [
-   "novo presidente do Banco do Brasil",
-   "troca no Banco do Brasil",
-   "Rossano Maranhão"
+   "nova troca",
+   "próxima etapa da troca"
   ],
   "section": "noticias",
-  "a": "Segundo a Folha, Lula escolheu Rossano Maranhão no lugar de Tarciana Medeiros. Ainda não há anúncio oficial do banco."
+  "a": "A próxima etapa está prevista para 7 de janeiro, segundo o Kyiv Independent."
  },
  {
-  "q": "Por que as ações do Banco do Brasil subiram?",
+  "q": "Quando é a posse de Lula?",
   "alt": [
-   "Banco do Brasil na bolsa",
-   "BBAS3 subiu"
-  ],
-  "section": "mercado",
-  "a": "Subiram 2,54% no dia 29, depois da notícia da escolha de Rossano Maranhão para presidir o banco."
- },
- {
-  "q": "O Irã vai negociar com os EUA?",
-  "alt": [
-   "Irã e EUA",
-   "conversa com o Irã",
-   "Irã aceitou conversar"
-  ],
-  "section": "noticias",
-  "a": "Por enquanto não. O Irã diz que conversar é inútil sem tirar as sanções e o bloqueio naval."
- },
- {
-  "q": "Quem mandou a proposta ao Irã?",
-  "alt": [
-   "proposta americana ao Irã",
-   "Vance e Irã"
+   "data da posse",
+   "posse presidencial"
   ],
   "section": "dossie",
-  "a": "Segundo o Irã, JD Vance e Scott Bessent mandaram a proposta por intermediários em 5 de dezembro."
+  "a": "A posse de Lula está marcada para 5 de janeiro, com 26 chefes de Estado e de governo confirmados, segundo a Agência Senado."
  },
  {
-  "q": "Trump vai atacar o Irã?",
+  "q": "Como está a relação com a Argentina?",
   "alt": [
-   "ataque ao Irã",
-   "guerra com o Irã",
-   "ameaça de Trump ao Irã"
-  ],
-  "section": "dossie",
-  "a": "Trump ameaçou a montanha Pickaxe, ligada ao programa nuclear, mas não anunciou ordem de ataque. O briefing não faz previsão."
- },
- {
-  "q": "E a Argentina?",
-  "alt": [
-   "Lula e Milei",
    "Brasil e Argentina",
-   "novidade com a Argentina"
+   "Lula e Milei",
+   "tensão com a Argentina"
   ],
   "section": "dossie",
-  "a": "Não houve fato novo desde 22/12, quando Lula deixou Milei fora da posse e convidou a vice Victoria Villarruel."
+  "a": "Não há fato novo desde 22 de dezembro, quando Lula convidou a vice Victoria Villarruel, e não Milei, para a posse. Nesta semana, os dois ficaram em lados opostos sobre Cuba."
  },
  {
   "q": "Qual é a leitura do dia?",
   "alt": [
+   "conclusão da geopolítica",
    "resumo da geopolítica",
-   "conclusão do dia",
-   "análise do dia"
+   "o que isso tudo significa"
   ],
   "section": "geopolitica",
-  "a": "Nossa análise: com pouco volume, o mercado tratou o ataque a Cuba como susto de um dia, e os dados do Brasil pesaram mais. Não é previsão."
+  "a": "Nossa leitura: no fim de 2026, o mercado reagiu mais às contas públicas e ao emprego do que às tensões externas. É uma interpretação, não uma previsão."
  },
  {
-  "q": "O petróleo vai subir por causa do Irã?",
+  "q": "O que o Claude coletava no celular?",
   "alt": [
-   "preço do petróleo",
-   "gasolina vai subir"
-  ],
-  "section": "geopolitica",
-  "a": "O briefing não faz previsão. O risco está no Estreito de Ormuz, rota de boa parte do petróleo, que segue sob tensão."
- },
- {
-  "q": "O que aconteceu com o Claude?",
-  "alt": [
-   "Anthropic coletou dados",
-   "teste do Claude Desktop",
-   "Claude espionou"
+   "teste do Claude",
+   "Claude espionava",
+   "dados coletados pelo Claude"
   ],
   "section": "ia",
-  "a": "Um teste antifraude no Claude Desktop coletou dados do aparelho de menos de 10% dos usuários, de 15 a 27 de dezembro. A Anthropic desligou e vai apagar os dados."
+  "a": "A Anthropic admitiu que um teste antifraude coletava dados do aparelho, como modelo, sistema e uso de VPN, em menos de 10% das contas. A coleta parou e os dados serão apagados."
  },
  {
-  "q": "O Claude leu minhas conversas?",
+  "q": "Preciso fazer alguma coisa no meu Claude?",
   "alt": [
-   "Claude viu meus arquivos",
-   "Anthropic leu chats"
+   "atualizar o Claude",
+   "o que fazer com o app do Claude"
   ],
   "section": "ia",
-  "a": "Segundo a Anthropic, o teste não leu conversas, documentos nem o que foi digitado. Coletou dados do aparelho."
+  "a": "Mantenha o app atualizado. As próximas versões removem o código do teste. Contas de empresa e da API não entraram."
  },
  {
-  "q": "O que devo fazer se uso o Claude no computador?",
+  "q": "O que o Google decidiu sobre criptografia?",
   "alt": [
-   "como me proteger no Claude",
-   "atualizar o Claude"
+   "Gemini e criptografia",
+   "Google proíbe quebrar criptografia"
   ],
   "section": "ia",
-  "a": "Atualize o aplicativo Claude Desktop. Isso remove o código que sobrou do teste."
+  "a": "O Google proibiu usar o Gemini para quebrar ou enfraquecer criptografia e pôs travas nos modelos Carbon e Neon. Trabalho de defesa continua permitido."
  },
  {
-  "q": "O que roubaram do Google?",
+  "q": "O que aconteceu com a Mistral?",
   "alt": [
-   "invasão do Google",
-   "Gemini foi hackeado",
-   "código do Gemini copiado"
+   "invasão da Mistral",
+   "Mistral Vibe"
   ],
   "section": "ia",
-  "a": "Um invasor copiou código do Gemini 4 Hydrogen e do Carbon, nos dias 24 e 25. O Google diz que dados de clientes não foram acessados."
+  "a": "Invasores acessaram ambientes do agente Vibe criados em 3 e 4 de novembro. A Mistral não sabe o que foi copiado e pediu que os clientes troquem suas chaves."
  },
  {
-  "q": "Por que não dar a senha do banco para a IA?",
+  "q": "Quem vai depor no Congresso americano?",
   "alt": [
-   "alerta da FCA",
-   "agente de IA e banco"
+   "audiência dos CEOs de IA",
+   "CEOs de IA no Congresso"
   ],
   "section": "ia",
-  "a": "O regulador britânico FCA alertou que agentes de IA não devem ter acesso bancário. O usuário deve aprovar cada operação."
+  "a": "Amodei, Altman, Pichai, Zuckerberg e Musk foram chamados para uma audiência na Câmara dos EUA em 9 de fevereiro."
  },
  {
-  "q": "Os chatbots dão bons conselhos médicos?",
+  "q": "A Anthropic também foi invadida?",
   "alt": [
-   "IA e saúde",
-   "estudo da Science"
+   "Anthropic e hackers",
+   "invasão na Anthropic"
   ],
   "section": "ia",
-  "a": "Num estudo da Science, os modelos acertaram 96% das primeiras respostas, mas mudaram de ideia em 82,6% das conversas quando o paciente insistiu."
+  "a": "Segundo a Reuters, com uma fonte anônima, a Anthropic frustrou tentativas de invasão e nada foi roubado. A empresa não comentou."
  },
  {
-  "q": "O que a OpenAI quer para 2027?",
+  "q": "Quem fez a prova de Langlands?",
   "alt": [
-   "OpenAI na bolsa",
-   "IPO da OpenAI",
-   "memorando de Brockman"
+   "prova anônima",
+   "Langlands e IA"
   ],
   "section": "ia",
-  "a": "Segundo o Financial Times, a OpenAI quer priorizar a receita e abrir capital no primeiro semestre de 2027."
+  "a": "Ninguém assumiu. Nas redes, apontam Levent Alpöge, da Anthropic, mas ele não reivindicou o trabalho. O código ainda está sendo auditado no MIT."
  },
  {
-  "q": "O que a DeepSeek mudou?",
+  "q": "O que é o robô NEO?",
   "alt": [
-   "DeepSeek e Huawei",
-   "chips chineses"
+   "robô doméstico",
+   "1X NEO"
   ],
   "section": "ia",
-  "a": "Segundo o Nikkei, a DeepSeek treinou o modelo V4.1-Flash também em chips Huawei Ascend, reduzindo a dependência da Nvidia."
- },
- {
-  "q": "O que há de novo no Codex?",
-  "alt": [
-   "Codex Cloud",
-   "OpenAI apps de iPhone"
-  ],
-  "section": "ia",
-  "a": "A OpenAI ligou prévias ao vivo de apps de iPhone e iPad no Codex Cloud. Ainda é preciso um Mac para publicar."
+  "a": "É um robô humanoide para casa, da empresa 1X. As primeiras unidades foram entregues a amigos e parentes de funcionários, na região de San Francisco."
  }
 ]

@@ -3,22 +3,22 @@
   "block": "A",
   "country": "EUA",
   "title": "Bloco A — Trump, Irã e instrumentos executivos",
-  "summary": "Trump reuniu a cúpula de segurança para discutir novos ataques ao Irã, sem decisão. Em Cuba, fala em conversas depois do ataque.",
+  "summary": "Trump diz que não há ataque iminente ao Irã. Com Cuba, recorre a uma lei de 1954. Com o Canadá, sobe tarifas.",
   "events": [
    {
-    "date": "30/12/2026",
-    "headline": "Reunião em Mar-a-Lago",
-    "detail": "Segundo a Axios, Vance, Rubio, Hegseth e a CIA discutiram retomar ataques ao Irã. Trump não decidiu."
+    "date": "31/12/2026",
+    "headline": "Irã",
+    "detail": "Trump disse que nada é iminente, mas que o Irã se comporta mal. O Irã disse estar pronto para responder."
    },
    {
-    "date": "29/12/2026",
-    "headline": "Recado pela rede social",
-    "detail": "Trump escreveu que o Irã quer um acordo. Teerã diz que só conversa sem sanções e sem bloqueio naval."
-   },
-   {
-    "date": "30/12/2026",
+    "date": "31/12/2026",
     "headline": "Cuba",
-    "detail": "Trump disse que há conversas muito boas com Havana. Díaz-Canel respondeu que Cuba não se rende."
+    "detail": "Memorando manda avaliar o uso da Lei de Controle Comunista contra quem tem ligação com o regime cubano."
+   },
+   {
+    "date": "31/12/2026",
+    "headline": "Canadá",
+    "detail": "Proclamação eleva de 25% para 35% a tarifa sobre carros e autopeças canadenses."
    }
   ]
  },
@@ -26,22 +26,17 @@
   "block": "B",
   "country": "Brasil",
   "title": "Bloco B — Planalto em tensão diplomática com a Argentina",
-  "summary": "Sem fato novo com a Argentina desde 22/12. Milei foi a Mar-a-Lago, no encontro de aliados de Trump, enquanto Lula ligou para Díaz-Canel.",
+  "summary": "Sem fato novo com a Argentina. A novidade é o novo chanceler, Audo Faleiro, que herda a relação a partir da posse, em 5 de janeiro.",
   "events": [
    {
-    "date": "22/12/2026",
-    "headline": "Último fato",
-    "detail": "Lula convidou a vice Victoria Villarruel, e não Milei, para a posse."
-   },
-   {
-    "date": "29/12/2026",
-    "headline": "Lados opostos",
-    "detail": "Milei viajou a Palm Beach para o encontro com Trump, segundo a CNN."
+    "date": "30/12/2026",
+    "headline": "Novo Itamaraty",
+    "detail": "Lula anunciou Audo Faleiro para as Relações Exteriores, entre os 21 ministros que faltavam."
    },
    {
     "date": "30/12/2026",
-    "headline": "Lula e Cuba",
-    "detail": "Lula telefonou a Díaz-Canel e criticou a inação da ONU, segundo a Europa Press."
+    "headline": "Último fato",
+    "detail": "Milei esteve no encontro de aliados de Trump na Flórida, enquanto Lula ligou para Díaz-Canel."
    }
   ]
  },
@@ -49,22 +44,17 @@
   "block": "C",
   "country": "Análise",
   "title": "Bloco C — Leitura cruzada",
-  "summary": "Nossa leitura: Washington alterna ameaça e conversa com Cuba e Irã. Brasil e Argentina ficam em lados opostos dessa disputa.",
+  "summary": "Nossa leitura: Washington usa decretos e leis para pressionar vizinhos. O Brasil começa um novo governo no meio dessa disputa.",
   "events": [
    {
-    "date": "30/12/2026",
-    "headline": "Pressão e diálogo",
-    "detail": "A mesma semana teve ataque a Cuba, conversa com Havana e reunião sobre o Irã."
+    "date": "01/01/2027",
+    "headline": "Instrumentos",
+    "detail": "Nossa leitura: tarifa, lei antiga e ameaça militar são usadas ao mesmo tempo, sem passar pelo Congresso."
    },
    {
-    "date": "30/12/2026",
-    "headline": "Mercado",
-    "detail": "O dólar subiu 0,92% no último pregão. Analistas citaram a Ptax e as contas públicas, não a geopolítica."
-   },
-   {
-    "date": "30/12/2026",
-    "headline": "Ormuz",
-    "detail": "Mais um petroleiro foi atingido. Em dezembro, a UKMTO registrou 11 incidentes com petroleiros."
+    "date": "05/01/2027",
+    "headline": "Posse",
+    "detail": "O novo ministério de Lula assume na terça, 5. A política externa fica com Audo Faleiro."
    }
   ]
  }

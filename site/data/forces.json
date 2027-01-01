@@ -1,38 +1,38 @@
 [
  {
-  "front": "Ptax de fim de ano",
-  "asset": "Dólar",
-  "effect": "sobe",
-  "note": "Segundo a AGK, a formação da Ptax foi o principal fator da alta de 0,92%."
+  "front": "Tarifa de 35% dos EUA",
+  "asset": "Carros e autopeças do Canadá",
+  "effect": "ficam mais caros nos EUA",
+  "note": "A tarifa sobe de 25% para 35%, segundo a ABC News."
  },
  {
-  "front": "Contas públicas",
-  "asset": "Ibovespa",
-  "effect": "cai",
-  "note": "A Manchester Investimentos citou a preocupação fiscal entre os pesos do dia."
+  "front": "Lei de chips dos EUA",
+  "asset": "Chips Blackwell da Nvidia",
+  "effect": "vendas à China barradas",
+  "note": "A lei entrou em vigor hoje, segundo o Chip Dispatch."
  },
  {
-  "front": "Queda do petróleo",
-  "asset": "Ações de petróleo",
-  "effect": "perdem",
-  "note": "O Brent caiu 3,28%, e Petrobras e Brava recuaram, segundo a Suno."
- },
- {
-  "front": "Caged negativo",
-  "asset": "Juros futuros",
-  "effect": "caem",
-  "note": "O fechamento de 12.751 vagas reduziu as taxas, segundo a Suno."
- },
- {
-  "front": "Liquidação de vendidos",
+  "front": "Fim do rali de fim de ano",
   "asset": "Bitcoin",
-  "effect": "sobe",
-  "note": "Cerca de 118 milhões de dólares em apostas na queda foram liquidados, segundo a TokenPost."
+  "effect": "cai",
+  "note": "Queda de 4,2% em 24 horas, com 258 milhões de dólares em liquidações, segundo a CoinGlass."
  },
  {
-  "front": "Tensão com o Irã",
-  "asset": "Petróleo",
-  "effect": "fica sensível",
-  "note": "Novo petroleiro atingido em Ormuz e reunião sobre ataques nos EUA."
+  "front": "Ataques perto de Ormuz",
+  "asset": "Rota do petróleo",
+  "effect": "sob risco",
+  "note": "Um centro marítimo contou 22 navios atingidos em dezembro, segundo o The Defense Post."
+ },
+ {
+  "front": "Estreia da CBS",
+  "asset": "Cesta básica",
+  "effect": "fica sem CBS",
+  "note": "A alíquota é zero para os itens da Cesta Básica Nacional, segundo a Receita."
+ },
+ {
+  "front": "Carros ligados à China",
+  "asset": "Montadoras chinesas nos EUA",
+  "effect": "perdem acesso",
+  "note": "Lei assinada em 31/12 proíbe esses carros por pelo menos 15 anos, segundo o Particle News."
  }
 ]

@@ -1,211 +1,188 @@
 [
  {
-  "term": "Selic",
+  "term": "CBS",
   "aliases": [
-   "taxa Selic",
-   "juros básicos"
-  ],
-  "section": "mercado",
-  "text": "É a taxa básica de juros do Brasil. Serve de referência para empréstimos e investimentos."
- },
- {
-  "term": "Copom",
-  "aliases": [
-   "Comitê de Política Monetária"
-  ],
-  "section": "mercado",
-  "text": "É o grupo do Banco Central que decide a Selic. Ele se reúne oito vezes por ano."
- },
- {
-  "term": "Ibovespa",
-  "aliases": [
-   "Ibov",
-   "índice da bolsa"
-  ],
-  "section": "mercado",
-  "text": "É o principal índice da bolsa brasileira. Mostra o desempenho médio das ações mais negociadas."
- },
- {
-  "term": "Ptax",
-  "aliases": [
-   "taxa Ptax"
-  ],
-  "section": "mercado",
-  "text": "É a cotação oficial média do dólar, calculada pelo Banco Central. Serve de base para contratos. A de fim de ano costuma mexer com o câmbio."
- },
- {
-  "term": "Pregão",
-  "aliases": [
-   "pregões",
-   "sessão da bolsa"
-  ],
-  "section": "mercado",
-  "text": "É o período em que a bolsa funciona e as ações são negociadas. A B3 só volta a abrir em 4 de janeiro."
- },
- {
-  "term": "B3",
-  "aliases": [
-   "Brasil Bolsa Balcão",
-   "bolsa de valores"
-  ],
-  "section": "mercado",
-  "text": "É a bolsa de valores do Brasil, em São Paulo. É onde se negociam ações e outros ativos."
- },
- {
-  "term": "Brent",
-  "aliases": [
-   "petróleo Brent"
-  ],
-  "section": "mercado",
-  "text": "É o tipo de petróleo usado como referência de preço no mundo. É extraído no Mar do Norte."
- },
- {
-  "term": "Liquidação de vendidos",
-  "aliases": [
-   "short squeeze",
-   "liquidação de shorts",
-   "vendidos"
-  ],
-  "section": "mercado",
-  "text": "Acontece quando quem apostou na queda de um ativo é forçado a recomprar porque o preço subiu. Essas recompras empurram o preço ainda mais para cima."
- },
- {
-  "term": "Caged",
-  "aliases": [
-   "Cadastro Geral de Empregados e Desempregados",
-   "Novo Caged"
+   "Contribuição sobre Bens e Serviços"
   ],
   "section": "noticias",
-  "text": "É o registro do Ministério do Trabalho que conta as contratações e demissões com carteira assinada, mês a mês."
+  "text": "É o novo imposto federal sobre o consumo. Substitui o PIS e a Cofins a partir de 2027."
  },
  {
-  "term": "PNAD Contínua",
+  "term": "PIS e Cofins",
   "aliases": [
-   "PNAD",
-   "pesquisa do IBGE"
+   "PIS",
+   "Cofins"
   ],
   "section": "noticias",
-  "text": "É a pesquisa do IBGE que mede o desemprego. Inclui também quem trabalha sem carteira."
+  "text": "Eram contribuições federais cobradas sobre o faturamento das empresas. Deixam de existir com a CBS."
  },
  {
-  "term": "Escala 6x1",
+  "term": "IPI",
   "aliases": [
-   "6x1",
-   "fim da escala 6x1"
+   "Imposto sobre Produtos Industrializados"
   ],
   "section": "noticias",
-  "text": "É a jornada de seis dias de trabalho e um de folga. Uma mudança nessa regra está em vigor desde 16 de dezembro."
+  "text": "É o imposto federal sobre produtos industrializados. Vai a zero para quase todos os produtos em 2027."
  },
  {
-  "term": "Salário mínimo",
+  "term": "IBS",
   "aliases": [
-   "mínimo"
+   "Imposto sobre Bens e Serviços"
   ],
   "section": "noticias",
-  "text": "É o menor salário que pode ser pago a um trabalhador com carteira. Em 2027, será de R$ 1.743."
+  "text": "É o imposto sobre consumo de estados e municípios criado pela reforma. Em 2027 ainda tem alíquota de teste, de 0,1%."
+ },
+ {
+  "term": "Cashback",
+  "aliases": [
+   "devolução de imposto"
+  ],
+  "section": "noticias",
+  "text": "É a devolução de parte do imposto pago. Na CBS, vale para famílias de baixa renda do CadÚnico."
+ },
+ {
+  "term": "CadÚnico",
+  "aliases": [
+   "Cadastro Único"
+  ],
+  "section": "noticias",
+  "text": "É o cadastro do governo federal para famílias de baixa renda. Serve de base para vários programas sociais."
+ },
+ {
+  "term": "Reforma tributária",
+  "aliases": [
+   "reforma do consumo"
+  ],
+  "section": "noticias",
+  "text": "É a mudança nos impostos sobre consumo aprovada pelo Congresso. Troca cinco tributos por três até 2033."
+ },
+ {
+  "term": "Casa Civil",
+  "aliases": [],
+  "section": "noticias",
+  "text": "É o ministério que coordena o governo e a relação entre os outros ministérios."
+ },
+ {
+  "term": "Lei de Controle Comunista",
+  "aliases": [
+   "Communist Control Act"
+  ],
+  "section": "noticias",
+  "text": "É uma lei americana de 1954 que proibiu o Partido Comunista nos EUA. Quase nunca foi aplicada."
+ },
+ {
+  "term": "Memorando presidencial",
+  "aliases": [
+   "memorando"
+  ],
+  "section": "noticias",
+  "text": "É uma ordem escrita do presidente dos EUA para órgãos do governo. Não precisa passar pelo Congresso."
  },
  {
   "term": "Mar-a-Lago",
-  "aliases": [
-   "Palm Beach"
-  ],
+  "aliases": [],
   "section": "noticias",
-  "text": "É o clube e residência de Donald Trump em Palm Beach, na Flórida. Ele usa o lugar para reuniões de governo."
+  "text": "É o clube e residência de Donald Trump em Palm Beach, na Flórida."
  },
  {
   "term": "Estreito de Ormuz",
   "aliases": [
-   "Ormuz",
-   "Hormuz"
+   "Ormuz"
   ],
   "section": "noticias",
-  "text": "É a passagem marítima entre o Irã e Omã. Por ela passa boa parte do petróleo exportado pelo Golfo."
+  "text": "É a passagem estreita entre o Irã e a Península Arábica. Por ali passa boa parte do petróleo do mundo."
  },
  {
-  "term": "UKMTO",
-  "aliases": [
-   "United Kingdom Maritime Trade Operations"
-  ],
-  "section": "noticias",
-  "text": "É o centro da Marinha britânica que registra ataques e incidentes com navios no Oriente Médio."
- },
- {
-  "term": "Axios",
+  "term": "Bandar Abbas",
   "aliases": [],
   "section": "noticias",
-  "text": "É um site de notícias americano, conhecido por furos sobre o governo dos EUA."
+  "text": "É a principal cidade portuária do Irã, no Estreito de Ormuz."
  },
  {
-  "term": "Rádio Rebelde",
+  "term": "Tarifa",
   "aliases": [
-   "Radio Rebelde"
+   "tarifa de importação"
   ],
   "section": "noticias",
-  "text": "É uma emissora estatal de Cuba."
+  "text": "É um imposto cobrado sobre produtos que vêm de outro país. Costuma encarecer esses produtos."
  },
  {
-  "term": "Trégua",
+  "term": "Federal Register",
   "aliases": [
-   "cessar-fogo"
+   "diário oficial americano"
   ],
   "section": "noticias",
-  "text": "É uma pausa combinada nos combates, por um tempo determinado."
- },
- {
-  "term": "Programa de Langlands",
-  "aliases": [
-   "Langlands"
-  ],
-  "section": "ia",
-  "text": "É um conjunto de grandes problemas da matemática que liga áreas diferentes, como números e geometria. É chamado de teoria unificada da matemática."
- },
- {
-  "term": "Lean",
-  "aliases": [
-   "linguagem Lean"
-  ],
-  "section": "ia",
-  "text": "É uma linguagem de computador usada para escrever provas matemáticas que a máquina consegue conferir passo a passo."
- },
- {
-  "term": "Criptografia",
-  "aliases": [
-   "criptografia pós-quântica"
-  ],
-  "section": "ia",
-  "text": "É a técnica que embaralha dados para que só quem tem a chave consiga ler. Protege senhas, bancos e mensagens."
- },
- {
-  "term": "Sandbox",
-  "aliases": [
-   "sandboxes",
-   "ambiente isolado"
-  ],
-  "section": "ia",
-  "text": "É um ambiente separado do resto do sistema, usado para rodar programas com segurança."
- },
- {
-  "term": "Agente de IA",
-  "aliases": [
-   "agentes de IA",
-   "agente"
-  ],
-  "section": "ia",
-  "text": "É uma IA que executa tarefas sozinha, como acessar sistemas, escrever código ou fazer compras, e não só responde perguntas."
- },
- {
-  "term": "Gemini",
-  "aliases": [
-   "Gemini 4",
-   "Gemini Carbon"
-  ],
-  "section": "ia",
-  "text": "É a família de modelos de inteligência artificial do Google."
+  "text": "É o diário oficial do governo dos EUA, onde regras e tarifas são publicadas."
  },
  {
   "term": "Nvidia",
   "aliases": [],
   "section": "ia",
-  "text": "É a empresa americana que mais vende chips para treinar e rodar inteligência artificial."
+  "text": "É a empresa americana que mais vende chips usados para treinar e rodar inteligência artificial."
+ },
+ {
+  "term": "Blackwell",
+  "aliases": [
+   "chips Blackwell"
+  ],
+  "section": "ia",
+  "text": "É a linha de chips mais avançada da Nvidia para inteligência artificial."
+ },
+ {
+  "term": "Destilação",
+  "aliases": [
+   "distillation"
+  ],
+  "section": "ia",
+  "text": "É usar as respostas de um modelo de IA para treinar outro. Muitas empresas proíbem isso sem permissão."
+ },
+ {
+  "term": "Grok",
+  "aliases": [],
+  "section": "ia",
+  "text": "É o assistente de inteligência artificial da xAI, empresa de Elon Musk que hoje faz parte da SpaceX."
+ },
+ {
+  "term": "Claude",
+  "aliases": [],
+  "section": "ia",
+  "text": "É o assistente de inteligência artificial da Anthropic."
+ },
+ {
+  "term": "Pesos do modelo",
+  "aliases": [
+   "pesos",
+   "weights"
+  ],
+  "section": "ia",
+  "text": "São os números que guardam o que uma IA aprendeu no treinamento. É a parte mais valiosa de um modelo."
+ },
+ {
+  "term": "Hipótese de Riemann",
+  "aliases": [
+   "Riemann"
+  ],
+  "section": "ia",
+  "text": "É um dos problemas mais famosos da matemática, sobre a distribuição dos números primos."
+ },
+ {
+  "term": "Ptax",
+  "aliases": [],
+  "section": "mercado",
+  "text": "É a taxa de câmbio oficial calculada pelo Banco Central. Serve de referência para contratos em dólar."
+ },
+ {
+  "term": "Liquidação",
+  "aliases": [
+   "liquidações"
+  ],
+  "section": "mercado",
+  "text": "Acontece quando uma aposta feita com dinheiro emprestado é fechada à força porque o preço andou contra."
+ },
+ {
+  "term": "CoinGecko",
+  "aliases": [],
+  "section": "mercado",
+  "text": "É um site que reúne as cotações de criptomoedas em várias corretoras."
  }
 ]

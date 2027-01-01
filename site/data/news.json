@@ -1,224 +1,236 @@
 [
  {
   "id": "n1",
-  "tag": "Américas",
-  "headline": "Depois do ataque a Havana, Trump fala em conversas com Cuba",
-  "summary": "Trump disse que há conversas muito boas com Havana. Díaz-Canel respondeu que Cuba não vai se render.",
-  "what": "Os EUA atacaram um estaleiro naval em Havana na madrugada de 28/12. Desde então, os dois lados trocam recados, e aliados de Trump se reuniram na Flórida.",
-  "since": "28/12",
-  "changed": "No último briefing, Trump ainda dizia que decidiria nas próximas semanas. O ataque aconteceu no dia 28, e agora há relatos de conversa, sem acordo.",
+  "tag": "Brasil",
+  "headline": "Lula fecha o ministério, com Trabuco na Fazenda",
+  "summary": "Lula anunciou os 21 ministros que faltavam. O novo governo terá 41 pastas e toma posse em 5 de janeiro.",
+  "what": "O anúncio foi na quarta, 30, em transmissão nas redes sociais. O banqueiro Luiz Carlos Trabuco, ex-presidente do Bradesco, vai para a Fazenda.",
   "known": [
    {
-    "text": "Na quarta, 30, Díaz-Canel disse na Rádio Rebelde que Cuba não vai se ajoelhar diante do império.",
+    "text": "Camilo Santana vai para a Casa Civil, e Bruno Moretti segue no Planejamento.",
     "kind": "Fato",
-    "source": "Euronews"
+    "source": "Jornal GGN"
    },
    {
-    "text": "Segundo o New York Times, citado pela Euronews, Marco Rubio falou por telefone com um neto de Raúl Castro, sem avanço.",
-    "kind": "Relato",
-    "source": "Euronews"
+    "text": "Márcio Elias Rosa vai para a Defesa, e Audo Faleiro para as Relações Exteriores.",
+    "kind": "Fato",
+    "source": "Click Guarulhos"
    },
    {
-    "text": "Na terça, 29, Trump recebeu aliados latino-americanos em Mar-a-Lago. Segundo a CNN, vários presidentes não foram e mandaram representantes.",
+    "text": "Segundo o Jornal GGN, Jorge Viana substitui Marina Silva no Meio Ambiente, apesar de mobilização pela permanência dela.",
     "kind": "Relato",
-    "source": "CNN Brasil"
+    "source": "Jornal GGN"
    },
    {
-    "text": "Lula telefonou a Díaz-Canel para prestar solidariedade e criticou a inação do Conselho de Segurança da ONU, segundo a Europa Press.",
+    "text": "Segundo o Jornal GGN, a lista inclui nomes de centro e centro-direita, como Gilberto Kassab, do PSD, nas Cidades.",
     "kind": "Relato",
-    "source": "Infobae (Europa Press)"
+    "source": "Jornal GGN"
    }
   ],
-  "why": "Um conflito perto do continente mexe com a diplomacia do Brasil e com o humor do mercado.",
-  "uncertain": "Não se sabe o que está sendo negociado nem se haverá novos ataques. Rubio teria avisado que eles podem acontecer.",
+  "why": "O ministro da Fazenda comanda as contas públicas, um dos temas que mais pesaram na bolsa em 2026.",
+  "uncertain": "A bolsa estava fechada e ainda não reagiu aos nomes. Ela reabre na segunda, 4.",
   "status": "Confirmado",
   "sources": [
    {
-    "name": "Euronews",
-    "url": "https://pt.euronews.com/2026/12/31/cuba-e-espanha-diaz-canel-insiste-em-resistir-trump-elogia-dialogo-e-esquerda-divide-se-em",
-    "published": "31/12/2026 03:36"
+    "name": "Jornal GGN",
+    "url": "https://jornalggn.com.br/noticia/lula-completa-equipe-do-quarto-mandato-confira-todos-os-ministros/",
+    "published": "31/12/2026 11:41"
    },
    {
-    "name": "CNN Brasil",
-    "url": "https://cnnbrasil.com.br/internacional/com-muitas-ausencias-trump-recebe-aliados-da-america-latina-na-florida-apos-ataque-a-cuba",
-    "published": "29/12/2026 12:44"
-   },
-   {
-    "name": "Infobae (Europa Press)",
-    "url": "https://www.infobae.com/america/agencias/2026/12/30/resumen-de-las-principales-noticias-transmitidas-este-miercoles-30-de-diciembre-por-el-servicio-de-internacional/",
-    "published": "30/12/2026 11:00"
+    "name": "Click Guarulhos",
+    "url": "https://www.clickguarulhos.com.br/2026/12/31/lula-anuncia-21-novos-ministros-e-completa-equipe-do-quarto-mandato-veja-lista/",
+    "published": "31/12/2026 11:17"
    }
   ],
-  "source": "Euronews; CNN Brasil; Europa Press",
-  "date": "30/12/2026"
+  "source": "Jornal GGN, Click Guarulhos",
+  "date": "31/12/2026"
  },
  {
   "id": "n2",
-  "tag": "Oriente Médio",
-  "headline": "Trump reúne equipe para avaliar novos ataques ao Irã",
-  "summary": "Segundo a Axios, Trump discutiu com a cúpula de segurança retomar ataques de grande porte ao Irã. Ele ainda não decidiu.",
-  "what": "A reunião foi na noite de quarta, 30, em Mar-a-Lago. O Irã diz que só conversa se as sanções e o bloqueio naval entrarem na pauta.",
+  "tag": "Brasil",
+  "headline": "Começa a CBS, o novo imposto federal sobre o consumo",
+  "summary": "Desde hoje, a CBS substitui o PIS e a Cofins. A alíquota-padrão em 2027 é de 10,4%, e a cesta básica fica isenta.",
+  "what": "É a primeira grande etapa da reforma tributária do consumo. O IPI vai a zero para quase todos os produtos.",
   "known": [
    {
-    "text": "Segundo a Axios, com duas autoridades americanas, participaram Vance, Rubio, Hegseth, o general Dan Caine e o diretor da CIA.",
-    "kind": "Relato",
-    "source": "Axios"
-   },
-   {
-    "text": "Uma autoridade disse à Axios que a ideia seria atacar para forçar o Irã a negociar, e que Trump não decidiu.",
-    "kind": "Relato",
-    "source": "Axios"
-   },
-   {
-    "text": "Na terça, 29, Trump escreveu que o Irã quer um acordo e que os dois países estão na linha de chegada.",
-    "kind": "Alegação",
-    "source": "Metrópoles"
-   },
-   {
-    "text": "Um petroleiro foi atingido por um projétil no Estreito de Ormuz na noite de 29, segundo a agência britânica UKMTO. A tripulação está bem.",
+    "text": "A CBS entra no lugar do PIS e da Cofins, que deixam de existir. Ela não se soma a eles.",
     "kind": "Fato",
-    "source": "Gulf News"
+    "source": "Receita Federal"
+   },
+   {
+    "text": "Arroz, feijão, leite e os demais itens da Cesta Básica Nacional têm alíquota zero de CBS.",
+    "kind": "Fato",
+    "source": "Receita Federal"
+   },
+   {
+    "text": "Famílias do CadÚnico com renda de até meio salário mínimo por pessoa recebem parte da CBS de volta, se pedirem nota com CPF.",
+    "kind": "Fato",
+    "source": "Receita Federal"
+   },
+   {
+    "text": "Segundo o Congresso em Foco, alíquota zero não significa queda automática de preço. Depende do imposto anterior e do repasse.",
+    "kind": "Análise",
+    "source": "Congresso em Foco"
    }
   ],
-  "why": "Ormuz é rota de boa parte do petróleo do mundo. Ataques ali mexem com combustíveis e com o dólar.",
-  "uncertain": "Não se sabe se haverá ataque nem quando. A UKMTO não disse quem disparou contra o petroleiro.",
-  "status": "Reportado",
+  "why": "O novo imposto aparece em todas as compras. Ele muda notas fiscais, preços e o dia a dia de empresas e autônomos.",
+  "uncertain": "Segundo o Campo Grande News, o recolhimento efetivo só começa em 1º de março. Até lá, o imposto aparece na nota sem ser pago. A cartilha da Receita diz que a cobrança começa hoje.",
+  "status": "Confirmado",
   "sources": [
    {
-    "name": "Axios",
-    "url": "https://www.axios.com/2026/12/30/trump-iran-meeting-national-security-team",
-    "published": "30/12/2026 18:13"
+    "name": "Receita Federal",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/cartilhas-e-folhetos/cartilhas-da-reforma-tributaria-do-consumo/cartilha_receita_federal_cbs.pdf/@@download/file",
+    "published": "16/12/2026 00:00"
    },
    {
-    "name": "Gulf News",
-    "url": "https://gulfnews.com/business/energy/another-tanker-hit-in-hormuz-ukmto-issues-fresh-warning-as-gulf-shipping-risks-mount-1.500800033",
-    "published": "29/12/2026 20:31"
+    "name": "Campo Grande News",
+    "url": "https://www.campograndenews.com.br/economia/governo-federal-lanca-cartilhas-e-detalha-regras-da-reforma-tributaria-para-2027",
+    "published": "31/12/2026 20:18"
    },
    {
-    "name": "Metrópoles",
-    "url": "https://www.metropoles.com/mundo/trump-diz-que-ira-esta-perto-de-acordo-e-culpa-democratas-por-impasse",
-    "published": "29/12/2026 12:41"
+    "name": "Congresso em Foco",
+    "url": "https://www.congressoemfoco.com.br/noticia/131680/reforma-tributaria-veja-o-calendario-e-o-que-muda-em-2027",
+    "published": "18/11/2026 10:04"
    }
   ],
-  "source": "Axios; Gulf News; Metrópoles",
-  "date": "30/12/2026"
+  "source": "Receita Federal, Campo Grande News, Congresso em Foco",
+  "date": "01/01/2027"
  },
  {
   "id": "n3",
-  "tag": "Brasil",
-  "headline": "Brasil fecha 12.751 vagas formais em novembro",
-  "summary": "Foi o primeiro saldo negativo de 2026 e o pior novembro desde 2020, segundo o Caged.",
-  "what": "O Ministério do Trabalho divulgou o dado na quarta, 30. Houve 1,91 milhão de admissões e 1,92 milhão de demissões.",
+  "tag": "Américas",
+  "headline": "Trump usa lei anticomunista de 1954 contra laços com Cuba",
+  "summary": "Um memorando da Casa Branca manda avaliar se a Lei de Controle Comunista pode punir quem tem ligação com o governo cubano.",
+  "what": "O memorando foi divulgado na quinta, 31. Ele não cita alvos.",
+  "since": "31/12",
+  "changed": "Depois do ataque a Havana, Trump passou a mirar quem tem ligação com Cuba dentro dos EUA. E disse que acha que a família Castro vai deixar a ilha.",
   "known": [
    {
-    "text": "Comércio abriu 55.969 vagas e serviços, 29.232. Construção fechou 41.933, indústria 36.691 e agropecuária 19.323.",
+    "text": "O memorando manda o procurador-geral avaliar o uso da lei contra pessoas e organizações ligadas ao regime cubano.",
     "kind": "Fato",
-    "source": "Ministério do Trabalho"
+    "source": "Al Jazeera"
    },
    {
-    "text": "No ano, até novembro, o saldo é de 1,25 milhão de vagas, 34,3% menos que em 2025.",
-    "kind": "Fato",
-    "source": "Ministério do Trabalho"
+    "text": "A lei, de 1954, quase nunca foi aplicada e já foi contestada na Justiça, segundo a Al Jazeera.",
+    "kind": "Relato",
+    "source": "Al Jazeera"
    },
    {
-    "text": "O ministro Luiz Marinho atribuiu o resultado à economia mais lenta e aos juros altos. Disse que não tem ligação com o fim da escala 6x1.",
-    "kind": "Análise",
-    "source": "Ministério do Trabalho"
+    "text": "Trump afirma, sem apresentar provas, que recebeu informações de Israel de que drones cubanos poderiam atingir Mar-a-Lago.",
+    "kind": "Alegação",
+    "source": "Al Jazeera"
    },
    {
-    "text": "Na véspera, o IBGE mostrou desemprego de 5%, o menor da série. O IBGE conta também o trabalho informal; o Caged, só o com carteira.",
+    "text": "Díaz-Canel disse que Cuba não vai atacar os EUA, mas não vai se ajoelhar. E defendeu um diálogo respeitoso.",
     "kind": "Fato",
-    "source": "IBGE"
+    "source": "AFP, via Channels TV"
    }
   ],
-  "why": "O emprego com carteira é um termômetro da economia. Menos vagas podem pesar nas decisões de juros em 2027.",
-  "uncertain": "Não se sabe se é um mês isolado ou o começo de uma tendência. Dezembro costuma ter mais demissões.",
-  "status": "Confirmado",
+  "why": "A pressão sobre Cuba mexe com a diplomacia da região, inclusive a do Brasil.",
+  "uncertain": "Não se sabe quem pode ser alvo nem se a lei resiste na Justiça.",
+  "status": "Reportado",
   "sources": [
    {
-    "name": "Cardinot (dados do Ministério do Trabalho)",
-    "url": "https://cardinot.com.br/noticias/economia/caged-novembro-menos-12751-vagas/",
-    "published": "30/12/2026 18:39"
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2027/1/1/trump-triggers-cold-war-era-anti-communist-law-to-target-ties-to-cuba",
+    "published": "31/12/2026 23:18"
    },
    {
-    "name": "Agência Gov (IBGE)",
-    "url": "https://agenciagov.ebc.com.br/noticias/202612/ibge-desocupacao-cai-para-5-e-atinge-menor-taxa-da-serie-historica",
-    "published": "29/12/2026 09:00"
+    "name": "AFP, via Channels TV",
+    "url": "https://www.channelstv.com/2027/01/01/cubans-celebrate-new-year-against-backdrop-of-trump-warning/",
+    "published": "01/01/2027 04:12"
    }
   ],
-  "source": "Ministério do Trabalho; IBGE",
-  "date": "30/12/2026"
+  "source": "Al Jazeera, AFP, via Channels TV",
+  "date": "01/01/2027"
  },
  {
   "id": "n4",
-  "tag": "Brasil",
-  "headline": "Salário mínimo sobe para R$ 1.743 a partir de amanhã",
-  "summary": "O novo mínimo vale em 1º de janeiro de 2027. A alta é de 7,53% sobre os R$ 1.621 atuais.",
-  "what": "O valor foi fixado por decreto publicado no Diário Oficial da União em 23 de dezembro.",
+  "tag": "Oriente Médio",
+  "headline": "Trump diz que não há ataque iminente ao Irã",
+  "summary": "Trump disse que nada é iminente, mas que o Irã está se comportando mal. O Irã respondeu que está pronto.",
+  "what": "A fala foi na noite de quinta, 31, na festa de Ano-Novo em Mar-a-Lago.",
+  "since": "31/12",
+  "changed": "Depois da reunião de quarta, Trump disse que nada é iminente. Ele ainda não anunciou decisão.",
   "known": [
    {
-    "text": "O novo valor vale a partir de 1º de janeiro de 2027.",
+    "text": "Trump disse: nada iminente, mas o Irã está se comportando mal.",
     "kind": "Fato",
-    "source": "Agência Senado"
+    "source": "ABC News"
    },
    {
-    "text": "A alta fica acima da inflação esperada para 2026, de cerca de 5%, segundo a Agência Senado.",
+    "text": "O chanceler iraniano, Abbas Araghchi, disse que as forças armadas estão prontas e que qualquer agressão terá resposta rápida.",
     "kind": "Fato",
-    "source": "Agência Senado"
+    "source": "The Defense Post"
+   },
+   {
+    "text": "A mídia iraniana relatou explosões perto de Bandar Abbas. Segundo o Jerusalem Post, oficiais americanos negam ataques.",
+    "kind": "Relato",
+    "source": "The Defense Post"
+   },
+   {
+    "text": "Um centro marítimo regional contou 22 navios atingidos em dezembro perto de Ormuz, segundo o The Defense Post.",
+    "kind": "Relato",
+    "source": "The Defense Post"
    }
   ],
-  "why": "O mínimo corrige aposentadorias do INSS, benefícios sociais e muitos salários. Também pesa nas contas do governo.",
-  "uncertain": "A Agência Senado não detalhou a conta usada para chegar ao valor.",
+  "why": "Ormuz é rota de boa parte do petróleo do mundo. Tensão ali mexe com combustíveis e com o dólar.",
+  "uncertain": "A causa das explosões relatadas não foi confirmada de forma independente.",
   "status": "Confirmado",
   "sources": [
    {
-    "name": "Agência Senado",
-    "url": "https://www12.senado.leg.br/noticias/materias/2026/12/28/salario-minimo-sera-de-r-1-743-em-2027",
-    "published": "28/12/2026 13:52"
+    "name": "ABC News",
+    "url": "https://abcnews.com/International/live-updates/iran-live-updates-bulk-carrier-hit-projectile-strait/?id=139085063",
+    "published": "31/12/2026 23:46"
+   },
+   {
+    "name": "The Defense Post",
+    "url": "https://thedefensepost.com/2026/12/31/trump-says-no-new-iran-strike-is-imminent/",
+    "published": "01/01/2027 01:14"
    }
   ],
-  "source": "Agência Senado",
-  "date": "28/12/2026"
+  "source": "ABC News, The Defense Post",
+  "date": "31/12/2026"
  },
  {
   "id": "n5",
-  "tag": "Europa",
-  "headline": "Rússia e Ucrânia trocam prisioneiros em trégua de Ano-Novo",
-  "summary": "Em 30 de dezembro, cada lado devolveu 350 prisioneiros, segundo o Kyiv Independent. Horas antes, mísseis atingiram Kiev.",
-  "what": "A troca acontece durante uma das tréguas curtas de fim de ano, mediadas pelos EUA. Uma nova etapa está prevista para 7 de janeiro.",
+  "tag": "Américas",
+  "headline": "EUA sobem para 35% a tarifa sobre carros do Canadá",
+  "summary": "Trump assinou uma proclamação que eleva de 25% para 35% a tarifa sobre carros e autopeças canadenses.",
+  "what": "A medida foi assinada na quinta, 31. Vale uma semana depois de publicada no diário oficial americano.",
   "known": [
    {
-    "text": "O negociador ucraniano David Arakhamia disse que 700 ucranianos voltariam para casa nesta rodada.",
+    "text": "A tarifa sobe de 25% para 35% sobre carros de passeio e autopeças do Canadá.",
     "kind": "Fato",
-    "source": "Kyiv Independent"
+    "source": "ABC News"
    },
    {
-    "text": "Segundo o Kyiv Independent, a primeira etapa, no dia 30, trocou 350 prisioneiros de cada lado.",
-    "kind": "Relato",
-    "source": "Kyiv Independent"
+    "text": "A Casa Branca diz que ações do Canadá prejudicam a segurança nacional da indústria automotiva americana.",
+    "kind": "Alegação",
+    "source": "The Canadian Press, via CTV"
    },
    {
-    "text": "Zelensky alertou para um grande ataque antes da trégua. Segundo a AFP, houve ao menos quatro explosões em Kiev depois da meia-noite.",
-    "kind": "Relato",
-    "source": "SCMP (AFP)"
+    "text": "O primeiro-ministro canadense, Mark Carney, chamou a alta de totalmente injustificada e disse que o Canadá vai reagir se ela entrar em vigor.",
+    "kind": "Fato",
+    "source": "ABC News"
    }
   ],
-  "why": "A guerra afeta grãos, energia e o humor dos mercados na Europa.",
-  "uncertain": "Não se sabe se a trégua vai se manter nem se a troca será concluída em 7 de janeiro.",
+  "why": "Mostra que a guerra de tarifas continua em 2027. Isso afeta cadeias de produção e preços de carros.",
+  "uncertain": "A data exata de início depende da publicação do aviso. Não se sabe como o Canadá vai responder.",
   "status": "Confirmado",
   "sources": [
    {
-    "name": "Kyiv Independent",
-    "url": "https://kyivindependent.com/700-ukrainian-pows-to-return-home-in-dec-30-exchange-top-negotiator-says/",
-    "published": "29/12/2026 12:00"
+    "name": "The Canadian Press, via CTV",
+    "url": "https://www.ctvnews.ca/world/trumps-tariffs/article/trump-to-hit-canada-with-35-per-cent-tariff-on-vehicles-auto-parts/",
+    "published": "31/12/2026 17:26"
    },
    {
-    "name": "SCMP (AFP)",
-    "url": "https://scmp.com/news/world/russia-central-asia/article/3379724/russia-and-ukraine-swap-pows-kyiv-warns-major-missile-strike-ceasefire",
-    "published": "29/12/2026 13:51"
+    "name": "ABC News",
+    "url": "https://abcnews.com/Politics/trump-raises-tariffs-canadian-cars-auto-parts-35/story?id=139289412",
+    "published": "31/12/2026 21:09"
    }
   ],
-  "source": "Kyiv Independent; SCMP (AFP)",
-  "date": "30/12/2026"
+  "source": "The Canadian Press, via CTV, ABC News",
+  "date": "31/12/2026"
  }
 ]

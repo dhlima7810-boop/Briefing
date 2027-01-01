@@ -1,33 +1,23 @@
 [
  {
   "day_label": "Hoje",
-  "date": "2026-12-31",
-  "weekday": "Quinta-feira",
-  "condition": "Poucas nuvens",
-  "high": 35,
-  "low": 23,
-  "precip": 20,
-  "tip": "Calor de 35 graus. Pode cair uma pancada isolada no fim da tarde, perto das 17h. Água e protetor solar."
- },
- {
-  "day_label": "Amanhã",
   "date": "2027-01-01",
   "weekday": "Sexta-feira",
   "condition": "Chuva",
   "high": 33,
   "low": 23,
   "precip": 60,
-  "tip": "Ano-Novo quente, com chance de temporal à tarde. Planeje passeios para a manhã."
+  "tip": "Ano-Novo quente, com chance de temporal à tarde. Deixe passeios para a manhã e leve guarda-chuva."
  },
  {
-  "day_label": "Sáb",
+  "day_label": "Amanhã",
   "date": "2027-01-02",
   "weekday": "Sábado",
   "condition": "Chuva",
   "high": 30,
   "low": 22,
   "precip": 60,
-  "tip": "Sol entre nuvens e pancadas com trovoada. Leve guarda-chuva."
+  "tip": "Sol entre nuvens e pancadas com trovoada. Guarda-chuva na bolsa."
  },
  {
   "day_label": "Dom",
@@ -37,7 +27,7 @@
   "high": 29,
   "low": 20,
   "precip": 70,
-  "tip": "Mais nuvens e chuva à tarde. Evite áreas que alagam."
+  "tip": "Mais nuvens e chuva à tarde. Evite ruas que costumam alagar."
  },
  {
   "day_label": "Seg",
@@ -57,6 +47,16 @@
   "high": 29,
   "low": 20,
   "precip": 90,
-  "tip": "Dia mais chuvoso da semana. Guarda-chuva e atenção ao trânsito."
+  "tip": "Dia muito chuvoso. Atenção ao trânsito e a áreas de alagamento."
+ },
+ {
+  "day_label": "Qua",
+  "date": "2027-01-06",
+  "weekday": "Quarta-feira",
+  "condition": "Chuva forte",
+  "high": 27,
+  "low": 21,
+  "precip": 90,
+  "tip": "Chuva forte e temperatura mais amena. Guarda-chuva e calçado fechado."
  }
 ]

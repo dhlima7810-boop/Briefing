@@ -7,407 +7,427 @@
    "como está o clima hoje"
   ],
   "section": "clima",
-  "a": "Hoje faz calor, com máxima de 35 e mínima de 23 graus. A chance de chuva é baixa, mas pode cair uma pancada isolada perto das 17h."
+  "a": "Hoje faz calor, com máxima de 33 e mínima de 23 graus. A chance de chuva é de 60%, com risco de temporal à tarde."
  },
  {
-  "q": "Vai chover na virada do ano?",
+  "q": "Vai chover no fim de semana?",
   "alt": [
-   "chove no réveillon",
-   "como fica a noite de ano novo",
-   "vai chover à meia-noite"
+   "chove sábado",
+   "previsão do domingo",
+   "como fica o fim de semana"
   ],
   "section": "clima",
-  "a": "À noite a chance de chuva é baixa, perto de 20%, segundo o Clima e Radar. O risco maior de pancada é no fim da tarde."
+  "a": "Sim. Sábado tem 60% de chance de chuva, com máxima de 30 graus. Domingo tem 70%, com máxima de 29."
  },
  {
-  "q": "Como fica o tempo no Ano-Novo?",
+  "q": "Qual o dia mais chuvoso da semana?",
   "alt": [
-   "previsão para amanhã",
-   "vai chover no dia primeiro",
-   "tempo em primeiro de janeiro"
+   "quando chove mais",
+   "dia de chuva forte"
   ],
   "section": "clima",
-  "a": "Amanhã, 1º de janeiro, a máxima é de 33 graus, com 60% de chance de temporal à tarde."
+  "a": "Terça e quarta, dias 5 e 6, com 90% de chance de chuva forte."
  },
  {
-  "q": "Quando vai chover mais esta semana?",
+  "q": "Como fica o tempo na volta ao trabalho?",
   "alt": [
-   "qual o dia mais chuvoso",
-   "chuva nos próximos dias",
-   "previsão da semana"
+   "previsão de segunda",
+   "vai chover segunda-feira"
   ],
   "section": "clima",
-  "a": "A terça, 5 de janeiro, é o dia mais chuvoso, com 90% de chance. De sexta a segunda, a chance fica entre 60% e 70%."
+  "a": "Segunda, dia 4, tem 70% de chance de chuva, com máxima de 30 graus. Saia com antecedência."
  },
  {
   "q": "Quanto está o dólar?",
   "alt": [
    "cotação do dólar",
-   "valor do dólar",
-   "dólar hoje"
+   "valor do dólar hoje",
+   "preço do dólar"
   ],
   "section": "mercado",
-  "a": "O dólar fechou a quarta, 30, em R$ 5,73, alta de 0,92%. Foi o último pregão do ano."
- },
- {
-  "q": "Por que o dólar subiu?",
-  "alt": [
-   "o que fez o dólar subir",
-   "motivo da alta do dólar",
-   "por que o dólar está mais caro"
-  ],
-  "section": "mercado",
-  "a": "Segundo Fernando Cesar, da AGK, o principal fator foi a formação da Ptax de fim de ano. A Manchester Investimentos também citou a preocupação com as contas públicas."
+  "a": "O dólar fechou a R$ 5,73 na quarta, 30 de dezembro. Não houve negócios desde então, e o mercado volta na segunda, 4."
  },
  {
   "q": "Quanto o dólar subiu em 2026?",
   "alt": [
    "dólar no ano",
-   "alta do dólar no ano",
-   "desempenho do dólar em 2026"
+   "alta do dólar no ano passado"
   ],
   "section": "mercado",
-  "a": "O dólar subiu 4,39% em 2026, terminando o ano em R$ 5,73."
+  "a": "O dólar subiu 4,39% em 2026, segundo a Suno."
  },
  {
-  "q": "Como fechou a bolsa?",
+  "q": "Quanto está a bolsa?",
   "alt": [
-   "quanto está o Ibovespa",
-   "fechamento da bolsa",
-   "Ibovespa hoje"
+   "Ibovespa hoje",
+   "pontos do Ibovespa",
+   "como fechou a bolsa"
   ],
   "section": "mercado",
-  "a": "O Ibovespa caiu 0,07% na quarta, 30, para 168.104 pontos. Foi o último pregão de 2026."
+  "a": "O Ibovespa fechou 2026 em 168.104 pontos, na quarta, 30. A bolsa reabre na segunda, 4 de janeiro."
  },
  {
-  "q": "Quanto a bolsa subiu em 2026?",
+  "q": "Quanto a bolsa rendeu em 2026?",
   "alt": [
    "Ibovespa no ano",
-   "desempenho da bolsa no ano",
-   "resultado da bolsa em 2026"
+   "resultado da bolsa no ano"
   ],
   "section": "mercado",
-  "a": "O Ibovespa subiu 4,33% em 2026. Só em dezembro, caiu 5,74%."
+  "a": "O Ibovespa subiu 4,33% em 2026, segundo a Suno."
  },
  {
-  "q": "Quando a bolsa volta a abrir?",
+  "q": "Por que a bolsa não mexeu hoje?",
   "alt": [
-   "tem pregão amanhã",
    "a bolsa abre hoje",
-   "próximo pregão"
+   "tem pregão hoje",
+   "quando a bolsa abre"
   ],
   "section": "mercado",
-  "a": "A B3 não abre em 31 de dezembro nem em 1º de janeiro. O próximo pregão é na segunda, 4 de janeiro."
- },
- {
-  "q": "Por que o bitcoin subiu?",
-  "alt": [
-   "o que fez o bitcoin subir",
-   "motivo da alta do bitcoin",
-   "bitcoin disparou por quê"
-  ],
-  "section": "mercado",
-  "a": "Segundo a TokenPost, cerca de 118 milhões de dólares em apostas na queda foram liquidados em quatro horas, forçando recompras. O gatilho não foi confirmado."
+  "a": "Porque não há pregão em 31 de dezembro nem no Ano-Novo. A B3 reabre na segunda, 4 de janeiro."
  },
  {
   "q": "Quanto está o bitcoin?",
   "alt": [
    "preço do bitcoin",
-   "cotação do bitcoin",
-   "bitcoin hoje"
+   "cotação do bitcoin"
   ],
   "section": "mercado",
-  "a": "O bitcoin estava em 51.372 dólares na noite de quarta, 30, alta de 6,7% em 24 horas, segundo a Coinbase."
+  "a": "O bitcoin estava em cerca de 49.105 dólares às 2h45 de hoje, segundo a CoinGecko. Caiu 4,2% em 24 horas."
  },
  {
-  "q": "O bitcoin vai continuar subindo?",
+  "q": "Por que o bitcoin caiu?",
   "alt": [
-   "devo comprar bitcoin",
-   "bitcoin vai subir mais",
-   "previsão do bitcoin"
+   "motivo da queda do bitcoin",
+   "o que derrubou o bitcoin"
   ],
   "section": "mercado",
-  "a": "Ninguém sabe, e o briefing não faz previsão de preço nem recomendação de investimento."
+  "a": "Ele devolveu a alta de fim de ano, quando passou de 51 mil dólares. Cerca de 258 milhões de dólares em apostas foram liquidadas, segundo a CoinGlass. Não há uma causa única apontada."
  },
  {
-  "q": "Quanto está a Selic?",
+  "q": "Qual é a Selic?",
   "alt": [
    "taxa de juros",
-   "juros básicos hoje",
-   "valor da Selic"
+   "quanto está a Selic"
   ],
   "section": "mercado",
-  "a": "A Selic está em 13,75% ao ano. O Copom manteve a taxa em 9 de dezembro, na última reunião de 2026."
+  "a": "A Selic está em 13,75% ao ano, mantida pelo Copom em 9 de dezembro."
  },
  {
-  "q": "Por que o petróleo caiu?",
+  "q": "O bitcoin vai subir?",
   "alt": [
-   "queda do petróleo",
-   "preço do Brent",
-   "petróleo hoje"
+   "vale comprar bitcoin",
+   "o dólar vai cair"
   ],
   "section": "mercado",
-  "a": "O Brent caiu 3,28%, para 84,32 dólares, na quinta queda seguida, segundo a Suno. O briefing não tem o motivo detalhado da queda."
+  "a": "Ninguém sabe, e o briefing não faz previsão de preço nem recomenda investimento."
  },
  {
-  "q": "O que aconteceu com Cuba?",
+  "q": "Quem vai ser o ministro da Fazenda?",
   "alt": [
-   "notícia de Cuba",
-   "Cuba e Estados Unidos",
-   "ataque a Cuba"
+   "novo ministro da Fazenda",
+   "quem substitui Haddad",
+   "Trabuco"
   ],
   "section": "noticias",
-  "a": "Os EUA atacaram um estaleiro naval em Havana no dia 28. Agora Trump diz manter conversas muito boas com Havana, e Díaz-Canel diz que Cuba não se rende."
+  "a": "Luiz Carlos Trabuco, banqueiro e ex-presidente do Bradesco. Lula anunciou o nome na quarta, 30."
  },
  {
-  "q": "O que Díaz-Canel disse?",
+  "q": "Quantos ministérios terá o novo governo?",
   "alt": [
-   "resposta de Cuba",
-   "o que disse o presidente de Cuba",
-   "Cuba vai se render"
+   "quantos ministros",
+   "tamanho do ministério"
   ],
   "section": "noticias",
-  "a": "Na quarta, 30, na Rádio Rebelde, Díaz-Canel disse que Cuba não vai se render nem se ajoelhar diante do império."
+  "a": "Serão 41 ministérios e órgãos com status de ministério. Lula anunciou os 21 nomes que faltavam na quarta, 30."
  },
  {
-  "q": "O que Lula fez sobre Cuba?",
+  "q": "Quando é a posse do novo governo?",
   "alt": [
-   "Lula e Cuba",
-   "posição do Brasil sobre Cuba",
-   "Lula ligou para Cuba"
+   "data da posse",
+   "quando os ministros assumem"
   ],
   "section": "noticias",
-  "a": "Lula telefonou a Díaz-Canel para prestar solidariedade e criticou a inação do Conselho de Segurança da ONU, segundo a Europa Press."
+  "a": "A posse é na terça, 5 de janeiro, no Palácio do Planalto."
  },
  {
-  "q": "Quem foi ao encontro de Trump na Flórida?",
+  "q": "Quem vai para a Casa Civil?",
   "alt": [
-   "reunião em Mar-a-Lago",
-   "aliados de Trump",
-   "encontro com líderes latinos"
+   "ministro da Casa Civil"
   ],
   "section": "noticias",
-  "a": "Foram, entre outros, Milei, da Argentina, Mulino, do Panamá, e Abinader, da República Dominicana. Vários presidentes mandaram representantes, segundo a CNN."
+  "a": "Camilo Santana, do PT."
  },
  {
-  "q": "Os EUA vão atacar o Irã?",
+  "q": "Quem é o novo chanceler?",
   "alt": [
-   "vai ter ataque ao Irã",
-   "Trump vai bombardear o Irã",
+   "ministro das Relações Exteriores",
+   "quem comanda o Itamaraty"
+  ],
+  "section": "noticias",
+  "a": "Audo Faleiro foi anunciado para as Relações Exteriores."
+ },
+ {
+  "q": "Marina Silva sai do Meio Ambiente?",
+  "alt": [
+   "quem vai para o Meio Ambiente"
+  ],
+  "section": "noticias",
+  "a": "Sim, segundo o Jornal GGN. Jorge Viana assume o Meio Ambiente no lugar dela."
+ },
+ {
+  "q": "O que é a CBS?",
+  "alt": [
+   "novo imposto",
+   "imposto que começa hoje"
+  ],
+  "section": "noticias",
+  "a": "É o novo imposto federal sobre o consumo. Desde hoje, ele substitui o PIS e a Cofins."
+ },
+ {
+  "q": "Qual a alíquota da CBS?",
+  "alt": [
+   "quanto é a CBS",
+   "porcentagem do novo imposto"
+  ],
+  "section": "noticias",
+  "a": "A alíquota-padrão em 2027 é de 10,4%, segundo a Receita Federal. Alguns itens têm alíquota zero ou reduzida."
+ },
+ {
+  "q": "A cesta básica paga CBS?",
+  "alt": [
+   "arroz e feijão pagam imposto",
+   "comida fica isenta"
+  ],
+  "section": "noticias",
+  "a": "Não. Os itens da Cesta Básica Nacional, como arroz, feijão e leite, têm alíquota zero."
+ },
+ {
+  "q": "Os preços vão cair com a CBS?",
+  "alt": [
+   "a reforma baixa preços",
+   "vai ficar mais barato"
+  ],
+  "section": "noticias",
+  "a": "Não necessariamente. Segundo o Congresso em Foco, depende do imposto anterior e do repasse ao consumidor."
+ },
+ {
+  "q": "Quem recebe o cashback da CBS?",
+  "alt": [
+   "devolução de imposto",
+   "quem tem direito ao cashback"
+  ],
+  "section": "noticias",
+  "a": "Famílias do CadÚnico com renda de até meio salário mínimo por pessoa. É preciso pedir nota com CPF."
+ },
+ {
+  "q": "Quando a CBS começa a ser paga de verdade?",
+  "alt": [
+   "recolhimento da CBS",
+   "cobrança em março"
+  ],
+  "section": "noticias",
+  "a": "Há divergência. A Receita diz que a cobrança começa hoje. O Campo Grande News relata que o recolhimento efetivo só começa em 1º de março."
+ },
+ {
+  "q": "O que Trump fez contra Cuba agora?",
+  "alt": [
+   "nova medida contra Cuba",
+   "lei contra Cuba"
+  ],
+  "section": "noticias",
+  "a": "Mandou avaliar o uso da Lei de Controle Comunista, de 1954, contra pessoas e grupos ligados ao governo cubano. O memorando não cita alvos."
+ },
+ {
+  "q": "Cuba vai atacar os Estados Unidos?",
+  "alt": [
+   "Cuba ameaça os EUA",
+   "drones cubanos"
+  ],
+  "section": "noticias",
+  "a": "Díaz-Canel disse que Cuba não vai atacar os EUA. Trump afirma, sem apresentar provas, que recebeu alerta de Israel sobre drones cubanos."
+ },
+ {
+  "q": "O que Trump disse sobre a família Castro?",
+  "alt": [
+   "Castro vai sair de Cuba"
+  ],
+  "section": "noticias",
+  "a": "Trump disse que acha que a família Castro vai deixar Cuba. Ele não apresentou base para isso."
+ },
+ {
+  "q": "Os Estados Unidos vão atacar o Irã?",
+  "alt": [
+   "ataque ao Irã",
    "guerra com o Irã"
   ],
   "section": "noticias",
-  "a": "Não se sabe. Segundo a Axios, Trump discutiu novos ataques com a cúpula de segurança na quarta, 30, mas ainda não decidiu."
+  "a": "Trump disse na noite de 31 que nada é iminente, mas que o Irã se comporta mal. Ele não anunciou decisão."
  },
  {
-  "q": "Quem participou da reunião sobre o Irã?",
+  "q": "O que o Irã respondeu?",
   "alt": [
-   "reunião de segurança",
-   "quem estava na reunião de Trump",
-   "equipe de Trump"
+   "resposta do Irã",
+   "Araghchi"
   ],
   "section": "noticias",
-  "a": "Segundo a Axios, participaram o vice JD Vance, Marco Rubio, Pete Hegseth, o general Dan Caine e o diretor da CIA, John Ratcliffe."
+  "a": "O chanceler Abbas Araghchi disse que as forças armadas estão prontas e que qualquer agressão terá resposta rápida."
  },
  {
-  "q": "O que o Irã exige para negociar?",
+  "q": "Houve explosões no Irã?",
   "alt": [
-   "condição do Irã",
-   "Irã aceita conversar",
-   "o que o Irã quer"
+   "Bandar Abbas",
+   "ataque em Bandar Abbas"
   ],
   "section": "noticias",
-  "a": "O Irã diz que só conversa se o fim das sanções e do bloqueio naval entrar na pauta."
+  "a": "A mídia iraniana relatou explosões perto de Bandar Abbas. Oficiais americanos negaram ataques, e a causa não foi confirmada."
  },
  {
-  "q": "O que aconteceu em Ormuz?",
+  "q": "Quantos navios foram atingidos em Ormuz?",
   "alt": [
-   "petroleiro atingido",
-   "ataque a navio",
-   "Estreito de Ormuz"
+   "ataques a navios",
+   "Ormuz em dezembro"
   ],
   "section": "noticias",
-  "a": "Um petroleiro foi atingido por um projétil no Estreito de Ormuz na noite de 29, segundo a UKMTO. A tripulação está bem, e ninguém foi apontado como autor."
+  "a": "Um centro marítimo regional contou 22 navios atingidos em dezembro, segundo o The Defense Post."
  },
  {
-  "q": "Quantas vagas o Brasil fechou em novembro?",
+  "q": "Qual a nova tarifa sobre carros do Canadá?",
   "alt": [
-   "resultado do Caged",
-   "emprego em novembro",
-   "Caged de novembro"
+   "tarifa do Canadá",
+   "Trump e o Canadá"
   ],
   "section": "noticias",
-  "a": "O Brasil fechou 12.751 vagas com carteira em novembro, segundo o Caged. Foi o pior novembro desde 2020."
+  "a": "Trump elevou de 25% para 35% a tarifa sobre carros e autopeças canadenses, na quinta, 31."
  },
  {
-  "q": "Por que o emprego caiu?",
+  "q": "Quando a tarifa sobre o Canadá começa?",
   "alt": [
-   "motivo do Caged negativo",
-   "por que fecharam vagas",
-   "o que explica o Caged"
+   "vigência da tarifa"
   ],
   "section": "noticias",
-  "a": "O ministro Luiz Marinho atribuiu o resultado à economia mais lenta e aos juros altos. Ele disse que não tem ligação com o fim da escala 6x1."
+  "a": "Uma semana depois da publicação do aviso no diário oficial americano. A data ainda não foi divulgada."
  },
  {
-  "q": "Se fechou vagas, por que o desemprego está baixo?",
+  "q": "O que o Canadá disse?",
   "alt": [
-   "desemprego e Caged",
-   "contradição no emprego",
-   "desemprego de 5%"
+   "reação do Canadá",
+   "Carney"
   ],
   "section": "noticias",
-  "a": "São pesquisas diferentes. O IBGE, que mostrou desemprego de 5%, inclui o trabalho informal. O Caged conta só quem tem carteira."
+  "a": "O primeiro-ministro Mark Carney chamou a alta de totalmente injustificada e disse que o Canadá vai reagir se ela entrar em vigor."
  },
  {
-  "q": "Quais setores contrataram?",
+  "q": "O que muda com a lei de chips dos EUA?",
   "alt": [
-   "setores do Caged",
-   "quem demitiu",
-   "onde abriram vagas"
+   "lei de exportação de chips",
+   "chips para a China"
   ],
-  "section": "noticias",
-  "a": "Comércio abriu 55.969 vagas e serviços, 29.232. Construção, indústria e agropecuária fecharam vagas."
+  "section": "ia",
+  "a": "Desde hoje, fica proibido vender à China os chips Blackwell da Nvidia. A lei também exige verificar onde os chips exportados estão."
  },
  {
-  "q": "Qual vai ser o salário mínimo?",
+  "q": "O ChatGPT vai acabar?",
   "alt": [
-   "novo salário mínimo",
-   "mínimo de 2027",
-   "quanto é o mínimo"
+   "fim do ChatGPT Classic",
+   "ChatGPT Classic"
   ],
-  "section": "noticias",
-  "a": "O salário mínimo será de R$ 1.743 a partir de 1º de janeiro de 2027. Hoje é de R$ 1.621."
+  "section": "ia",
+  "a": "Não. Só a versão Classic sai do ar, em 30 de janeiro, segundo o TechCrunch. O ChatGPT continua."
  },
  {
-  "q": "O que muda com o novo mínimo para mim?",
+  "q": "O que a IA fez na matemática?",
   "alt": [
-   "aposentadoria e mínimo",
-   "quem ganha com o mínimo",
-   "efeito do salário mínimo"
+   "Riemann",
+   "geometria tensorial"
   ],
-  "section": "noticias",
-  "a": "O mínimo corrige aposentadorias do INSS de um salário, benefícios sociais e muitos salários. A alta é de 7,53%."
+  "section": "ia",
+  "a": "Agentes da OpenAI usaram um método chamado geometria tensorial na hipótese de Riemann, segundo o New York Times. Especialistas dizem que ainda não entendem bem."
  },
  {
-  "q": "Como está a guerra na Ucrânia?",
+  "q": "O que Amodei prometeu?",
   "alt": [
-   "Rússia e Ucrânia",
-   "troca de prisioneiros",
-   "trégua de Ano-Novo"
+   "Anthropic e segurança",
+   "prioridade da Anthropic"
   ],
-  "section": "noticias",
-  "a": "Rússia e Ucrânia trocaram 350 prisioneiros de cada lado no dia 30, durante uma trégua de fim de ano. Horas antes, explosões atingiram Kiev, segundo a AFP."
+  "section": "ia",
+  "a": "Dario Amodei disse que segurança será a prioridade da Anthropic em 2027 e que os esforços aumentam em janeiro."
  },
  {
-  "q": "Quando é a próxima troca de prisioneiros?",
+  "q": "O que os robôs da Xiaomi fizeram?",
   "alt": [
-   "nova troca",
-   "próxima etapa da troca"
+   "robô da Xiaomi",
+   "XR-2"
   ],
-  "section": "noticias",
-  "a": "A próxima etapa está prevista para 7 de janeiro, segundo o Kyiv Independent."
+  "section": "ia",
+  "a": "Dois robôs com o modelo XR-2 dobraram 3.294 caixas em 20 horas na fábrica da Xiaomi, segundo a empresa."
  },
  {
-  "q": "Quando é a posse de Lula?",
+  "q": "A SpaceX usou o Claude para treinar o Grok?",
   "alt": [
-   "data da posse",
-   "posse presidencial"
+   "Grok e Claude",
+   "Musk e Anthropic"
   ],
-  "section": "dossie",
-  "a": "A posse de Lula está marcada para 5 de janeiro, com 26 chefes de Estado e de governo confirmados, segundo a Agência Senado."
+  "section": "ia",
+  "a": "O New York Times diz que sim, por mais de um ano. Elon Musk contesta e diz que o volume foi mínimo."
  },
  {
-  "q": "Como está a relação com a Argentina?",
+  "q": "A Tesla fechou acordo com a Anthropic?",
+  "alt": [
+   "Tesla e Anthropic"
+  ],
+  "section": "ia",
+  "a": "Musk diz que sim, mas nenhuma das empresas anunciou o acordo. Por enquanto é só a palavra dele."
+ },
+ {
+  "q": "Que aplicativo de IA vai fechar?",
+  "alt": [
+   "Anything sai do ar"
+  ],
+  "section": "ia",
+  "a": "O criador de aplicativos Anything sai do ar em 4 de janeiro, segundo o TechCrunch."
+ },
+ {
+  "q": "O que mudou na relação com a Argentina?",
   "alt": [
    "Brasil e Argentina",
-   "Lula e Milei",
-   "tensão com a Argentina"
+   "Lula e Milei"
   ],
   "section": "dossie",
-  "a": "Não há fato novo desde 22 de dezembro, quando Lula convidou a vice Victoria Villarruel, e não Milei, para a posse. Nesta semana, os dois ficaram em lados opostos sobre Cuba."
+  "a": "Nada de novo desde 30 de dezembro. A novidade é o novo chanceler, Audo Faleiro, que assume em 5 de janeiro."
  },
  {
-  "q": "Qual é a leitura do dia?",
+  "q": "Qual é a leitura do dossiê?",
   "alt": [
-   "conclusão da geopolítica",
-   "resumo da geopolítica",
-   "o que isso tudo significa"
+   "resumo do dossiê",
+   "leitura cruzada"
+  ],
+  "section": "dossie",
+  "a": "Nossa leitura: Washington usa tarifa, lei e ameaça militar ao mesmo tempo. O Brasil começa um novo governo no meio disso. É interpretação, não previsão."
+ },
+ {
+  "q": "O que observar na próxima semana?",
+  "alt": [
+   "agenda da semana",
+   "datas importantes"
+  ],
+  "section": "dossie",
+  "a": "Segunda, 4, a bolsa reabre. Terça, 5, o novo governo toma posse. No sábado, 3, faz um ano da captura de Maduro."
+ },
+ {
+  "q": "Qual é a leitura geopolítica do dia?",
+  "alt": [
+   "geopolítica de hoje",
+   "conclusão do dia"
   ],
   "section": "geopolitica",
-  "a": "Nossa leitura: no fim de 2026, o mercado reagiu mais às contas públicas e ao emprego do que às tensões externas. É uma interpretação, não uma previsão."
+  "a": "Nossa leitura: os EUA misturam pressão econômica, lei e ameaça militar. O efeito no Brasil só aparece quando o mercado reabrir. É interpretação, não previsão."
  },
  {
-  "q": "O que o Claude coletava no celular?",
+  "q": "Por que as tarifas importam para mim?",
   "alt": [
-   "teste do Claude",
-   "Claude espionava",
-   "dados coletados pelo Claude"
+   "efeito das tarifas no Brasil"
   ],
-  "section": "ia",
-  "a": "A Anthropic admitiu que um teste antifraude coletava dados do aparelho, como modelo, sistema e uso de VPN, em menos de 10% das contas. A coleta parou e os dados serão apagados."
- },
- {
-  "q": "Preciso fazer alguma coisa no meu Claude?",
-  "alt": [
-   "atualizar o Claude",
-   "o que fazer com o app do Claude"
-  ],
-  "section": "ia",
-  "a": "Mantenha o app atualizado. As próximas versões removem o código do teste. Contas de empresa e da API não entraram."
- },
- {
-  "q": "O que o Google decidiu sobre criptografia?",
-  "alt": [
-   "Gemini e criptografia",
-   "Google proíbe quebrar criptografia"
-  ],
-  "section": "ia",
-  "a": "O Google proibiu usar o Gemini para quebrar ou enfraquecer criptografia e pôs travas nos modelos Carbon e Neon. Trabalho de defesa continua permitido."
- },
- {
-  "q": "O que aconteceu com a Mistral?",
-  "alt": [
-   "invasão da Mistral",
-   "Mistral Vibe"
-  ],
-  "section": "ia",
-  "a": "Invasores acessaram ambientes do agente Vibe criados em 3 e 4 de novembro. A Mistral não sabe o que foi copiado e pediu que os clientes troquem suas chaves."
- },
- {
-  "q": "Quem vai depor no Congresso americano?",
-  "alt": [
-   "audiência dos CEOs de IA",
-   "CEOs de IA no Congresso"
-  ],
-  "section": "ia",
-  "a": "Amodei, Altman, Pichai, Zuckerberg e Musk foram chamados para uma audiência na Câmara dos EUA em 9 de fevereiro."
- },
- {
-  "q": "A Anthropic também foi invadida?",
-  "alt": [
-   "Anthropic e hackers",
-   "invasão na Anthropic"
-  ],
-  "section": "ia",
-  "a": "Segundo a Reuters, com uma fonte anônima, a Anthropic frustrou tentativas de invasão e nada foi roubado. A empresa não comentou."
- },
- {
-  "q": "Quem fez a prova de Langlands?",
-  "alt": [
-   "prova anônima",
-   "Langlands e IA"
-  ],
-  "section": "ia",
-  "a": "Ninguém assumiu. Nas redes, apontam Levent Alpöge, da Anthropic, mas ele não reivindicou o trabalho. O código ainda está sendo auditado no MIT."
- },
- {
-  "q": "O que é o robô NEO?",
-  "alt": [
-   "robô doméstico",
-   "1X NEO"
-  ],
-  "section": "ia",
-  "a": "É um robô humanoide para casa, da empresa 1X. As primeiras unidades foram entregues a amigos e parentes de funcionários, na região de San Francisco."
+  "section": "geopolitica",
+  "a": "Tarifas encarecem produtos e mexem com cadeias de produção e com o dólar. O briefing não prevê o efeito exato."
  }
 ]
